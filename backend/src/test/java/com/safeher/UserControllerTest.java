@@ -64,7 +64,7 @@ class UserControllerTest {
     @Test
     void testProtectedEndpointWithoutAuthentication() throws Exception {
         mockMvc.perform(get("/api/users/me"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
     }
 
     @Test
@@ -81,7 +81,7 @@ class UserControllerTest {
     void testInvalidJwt() throws Exception {
         mockMvc.perform(get("/api/users/me")
                 .header("Authorization", "Bearer " + "invalid.jwt.token"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
     }
 
     @Test

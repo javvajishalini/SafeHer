@@ -11,7 +11,9 @@ import {
   Activity, 
   Clock, 
   CheckCircle,
-  RefreshCw
+  RefreshCw,
+  Radio,
+  ShieldAlert
 } from 'lucide-react';
 
 export const SafetyInsights: React.FC = () => {
@@ -19,6 +21,7 @@ export const SafetyInsights: React.FC = () => {
   const [diaryCount, setDiaryCount] = useState(0);
   const [sosCount, setSosCount] = useState(0);
   const [categoryBreakdown, setCategoryBreakdown] = useState<{ [key: string]: number }>({});
+  const [sosTypeBreakdown, setSosTypeBreakdown] = useState<{ [key: string]: number }>({});
   const [loading, setLoading] = useState(true);
   const [analyzing, setAnalyzing] = useState(false);
 
@@ -39,6 +42,13 @@ export const SafetyInsights: React.FC = () => {
         breakdown[type] = (breakdown[type] || 0) + 1;
       });
       setCategoryBreakdown(breakdown);
+
+      const sosBreakdown: { [key: string]: number } = {};
+      sosHistory.forEach((s: any) => {
+        const type = s.sosType || 'STANDARD';
+        sosBreakdown[type] = (sosBreakdown[type] || 0) + 1;
+      });
+      setSosTypeBreakdown(sosBreakdown);
 
     } catch (e) {
       console.error("Failed to fetch analytics baseline", e);
@@ -257,6 +267,57 @@ export const SafetyInsights: React.FC = () => {
                   </div>
                   <div style={{ width: '100%', height: '8px', background: 'rgba(0,0,0,0.06)', borderRadius: '9999px', overflow: 'hidden' }}>
                     <div style={{ width: `${percentage}%`, height: '100%', background: 'var(--primary-gradient)', borderRadius: '9999px', transition: 'width 0.8s cubic-bezier(0.16, 1, 0.3, 1)' }}></div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* SOS Modes Distribution Breakdown */}
+      <div className="card" style={{ padding: '2rem', marginTop: '2rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+          <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Radio size={20} color="#ef4444" /> SOS Distress Mode Distribution
+          </h3>
+          <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+            {sosCount} Total Distress Beacons Triggered
+          </span>
+        </div>
+
+        {sosCount === 0 ? (
+          <div style={{ textAlign: 'center', padding: '3rem 1rem' }}>
+            <ShieldAlert size={36} color="var(--text-muted)" style={{ opacity: 0.5, marginBottom: '0.75rem' }} />
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>
+              No emergency SOS incidents logged yet. Your profile remains safe and secured.
+            </p>
+          </div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+            {Object.entries(sosTypeBreakdown).map(([type, count]) => {
+              const percentage = Math.round((count / sosCount) * 100);
+              const colorMap: Record<string, string> = {
+                STANDARD: '#ef4444',
+                ONE_TOUCH: '#ef4444',
+                SILENT: '#8b5cf6',
+                VOICE: '#06b6d4',
+                SHAKE: '#f97316',
+                HIDDEN: '#6366f1',
+                IN_JOURNEY: '#3b82f6',
+                OVERDUE: '#f59e0b',
+              };
+              const color = colorMap[type] || '#ef4444';
+              return (
+                <div key={type} style={{ background: `${color}08`, padding: '0.75rem 1rem', borderRadius: '12px', border: `1px solid ${color}33` }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.92rem', marginBottom: '0.5rem' }}>
+                    <span style={{ fontWeight: 700, color: 'var(--text-main)' }}>
+                      {type.replace('_', ' ')} SOS
+                    </span>
+                    <span style={{ color: color, fontWeight: 700 }}>{count} ({percentage}%)</span>
+                  </div>
+                  <div style={{ width: '100%', height: '8px', background: 'rgba(0,0,0,0.06)', borderRadius: '9999px', overflow: 'hidden' }}>
+                    <div style={{ width: `${percentage}%`, height: '100%', background: color, borderRadius: '9999px', transition: 'width 0.8s cubic-bezier(0.16, 1, 0.3, 1)' }}></div>
                   </div>
                 </div>
               );

@@ -146,6 +146,76 @@ class SOSIntegrationTest {
                 .andExpect(jsonPath("$.status").value("ACTIVE"));
     }
 
+    // ─── MULTI-MODE SOS FROM ABSTRACT: ONE_TOUCH, VOICE, SHAKE, HIDDEN ────────
+
+    @Test
+    void testONE_TOUCH_SOS_createsActiveIncident() throws Exception {
+        SOSRequest request = new SOSRequest();
+        request.setSosType(SOSType.ONE_TOUCH);
+        request.setLatitude(17.385044);
+        request.setLongitude(78.486671);
+
+        mockMvc.perform(post("/api/sos")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .header("Authorization", "Bearer " + authToken)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.sosType").value("ONE_TOUCH"))
+                .andExpect(jsonPath("$.status").value("ACTIVE"))
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("One-Touch SOS")));
+    }
+
+    @Test
+    void testVOICE_SOS_createsActiveIncident() throws Exception {
+        SOSRequest request = new SOSRequest();
+        request.setSosType(SOSType.VOICE);
+        request.setLatitude(17.385044);
+        request.setLongitude(78.486671);
+
+        mockMvc.perform(post("/api/sos")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .header("Authorization", "Bearer " + authToken)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.sosType").value("VOICE"))
+                .andExpect(jsonPath("$.status").value("ACTIVE"))
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("Voice-triggered SOS")));
+    }
+
+    @Test
+    void testSHAKE_SOS_createsActiveIncident() throws Exception {
+        SOSRequest request = new SOSRequest();
+        request.setSosType(SOSType.SHAKE);
+        request.setLatitude(17.385044);
+        request.setLongitude(78.486671);
+
+        mockMvc.perform(post("/api/sos")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .header("Authorization", "Bearer " + authToken)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.sosType").value("SHAKE"))
+                .andExpect(jsonPath("$.status").value("ACTIVE"))
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("Shake-triggered SOS")));
+    }
+
+    @Test
+    void testHIDDEN_SOS_createsActiveIncident() throws Exception {
+        SOSRequest request = new SOSRequest();
+        request.setSosType(SOSType.HIDDEN);
+        request.setLatitude(17.385044);
+        request.setLongitude(78.486671);
+
+        mockMvc.perform(post("/api/sos")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .header("Authorization", "Bearer " + authToken)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.sosType").value("HIDDEN"))
+                .andExpect(jsonPath("$.status").value("ACTIVE"))
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("Hidden SOS")));
+    }
+
     // ─── SOS RESOLUTION ────────────────────────────────────────────────────────
 
     @Test

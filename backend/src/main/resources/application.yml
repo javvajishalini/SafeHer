@@ -5,7 +5,7 @@ spring:
     url: ${DATABASE_URL:${DB_URL:jdbc:h2:mem:safeher;DB_CLOSE_DELAY=-1;MODE=PostgreSQL}}
     username: ${DATABASE_USERNAME:${DB_USERNAME:sa}}
     password: ${DATABASE_PASSWORD:${DB_PASSWORD:}}
-    driver-class-name: org.h2.Driver
+    driver-class-name: ${DB_DRIVER:${DATABASE_DRIVER:}}
   jpa:
     hibernate:
       ddl-auto: update

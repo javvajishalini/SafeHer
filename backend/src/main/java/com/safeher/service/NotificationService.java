@@ -268,6 +268,12 @@ public class NotificationService {
 
         if (incident.getSosType() == com.safeher.model.SOSType.SILENT) {
             sb.append("⚠️ NOTE: This alert was triggered in SILENT/STEALTH mode. The user may be in an unsafe situation where loud calls could endanger them. Send discreet messages or contact authorities.\n\n");
+        } else if (incident.getSosType() == com.safeher.model.SOSType.VOICE) {
+            sb.append("🎙️ NOTE: This alert was triggered via VOICE COMMAND ('Help SafeHer'). The user was unable to physically operate the screen and invoked voice distress.\n\n");
+        } else if (incident.getSosType() == com.safeher.model.SOSType.SHAKE) {
+            sb.append("📳 NOTE: This alert was triggered via RAPID PHYSICAL DEVICE SHAKE. Sudden erratic movement or physical struggle was detected.\n\n");
+        } else if (incident.getSosType() == com.safeher.model.SOSType.HIDDEN) {
+            sb.append("🔒 NOTE: This alert was triggered via HIDDEN/DISGUISED INTERFACE. The user discreetly dispatched distress without exposing a panic screen.\n\n");
         }
 
         if (incident.getMessage() != null && !incident.getMessage().isBlank()) {

@@ -26,7 +26,7 @@ export const SOSHistory: React.FC = () => {
   const [incidents, setIncidents] = useState<SOSResponse[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<'ALL' | 'ACTIVE' | 'RESOLVED' | 'CANCELLED'>('ALL');
-  const [typeFilter, setTypeFilter] = useState<'ALL' | 'STANDARD' | 'IN_JOURNEY' | 'SILENT' | 'OVERDUE'>('ALL');
+  const [typeFilter, setTypeFilter] = useState<'ALL' | 'STANDARD' | 'ONE_TOUCH' | 'SILENT' | 'VOICE' | 'SHAKE' | 'HIDDEN' | 'IN_JOURNEY' | 'OVERDUE'>('ALL');
   const [expandedNotifications, setExpandedNotifications] = useState<Record<number, NotificationRecord[]>>({});
   const [loadingNotifs, setLoadingNotifs] = useState<Record<number, boolean>>({});
 
@@ -139,8 +139,12 @@ export const SOSHistory: React.FC = () => {
           <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
             {([
               { value: 'ALL', label: 'All Types', color: 'var(--text-muted)' },
-              { value: 'STANDARD', label: '🚨 One-Touch', color: '#ef4444' },
+              { value: 'STANDARD', label: '🚨 Standard', color: '#ef4444' },
+              { value: 'ONE_TOUCH', label: '⚡ One-Touch', color: '#ef4444' },
               { value: 'SILENT', label: '🤫 Silent', color: '#8b5cf6' },
+              { value: 'VOICE', label: '🎙️ Voice', color: '#06b6d4' },
+              { value: 'SHAKE', label: '📳 Shake', color: '#f97316' },
+              { value: 'HIDDEN', label: '🔒 Hidden', color: '#6366f1' },
               { value: 'IN_JOURNEY', label: '🚗 In-Journey', color: '#3b82f6' },
               { value: 'OVERDUE', label: '⏰ Overdue', color: '#f59e0b' },
             ] as const).map(({ value, label, color }) => (
@@ -210,13 +214,17 @@ export const SOSHistory: React.FC = () => {
                     </span>
                     {/* SOS Type Badge */}
                     {(() => {
-                      const typeMap: Record<string, { label: string; color: string; icon: JSX.Element }> = {
+                      const typeMap: Record<string, { label: string; color: string; icon: React.ReactNode }> = {
                         STANDARD: { label: 'ONE-TOUCH', color: '#ef4444', icon: <ShieldAlert size={12} /> },
-                        IN_JOURNEY: { label: 'IN-JOURNEY', color: '#3b82f6', icon: <Navigation size={12} /> },
+                        ONE_TOUCH: { label: 'ONE-TOUCH', color: '#ef4444', icon: <ShieldAlert size={12} /> },
                         SILENT: { label: 'SILENT', color: '#8b5cf6', icon: <EyeOff size={12} /> },
+                        VOICE: { label: 'VOICE SOS', color: '#06b6d4', icon: <ShieldAlert size={12} /> },
+                        SHAKE: { label: 'SHAKE SOS', color: '#f97316', icon: <ShieldAlert size={12} /> },
+                        HIDDEN: { label: 'HIDDEN SOS', color: '#6366f1', icon: <ShieldAlert size={12} /> },
+                        IN_JOURNEY: { label: 'IN-JOURNEY', color: '#3b82f6', icon: <Navigation size={12} /> },
                         OVERDUE: { label: 'OVERDUE', color: '#f59e0b', icon: <Clock size={12} /> },
                       };
-                      const t = typeMap[incident.sosType || 'STANDARD'];
+                      const t = typeMap[incident.sosType || 'STANDARD'] || typeMap.STANDARD;
                       return (
                         <span style={{
                           display: 'inline-flex', alignItems: 'center', gap: '0.3rem',

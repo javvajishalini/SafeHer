@@ -17,6 +17,8 @@ export interface ActiveJourneySummary {
   status: string;
 }
 
+export type SOSType = 'STANDARD' | 'ONE_TOUCH' | 'SILENT' | 'VOICE' | 'SHAKE' | 'HIDDEN' | 'IN_JOURNEY' | 'OVERDUE';
+
 export interface SOSResponse {
   id: number;
   latitude?: number;
@@ -24,7 +26,7 @@ export interface SOSResponse {
   accuracy?: number;
   address?: string;
   timestamp?: string;
-  sosType?: 'STANDARD' | 'IN_JOURNEY' | 'SILENT' | 'OVERDUE';
+  sosType?: SOSType;
   journeyId?: number;
   status: 'ACTIVE' | 'RESOLVED' | 'CANCELLED';
   message?: string;
@@ -40,7 +42,7 @@ export interface ActivateSOSRequest {
   longitude?: number;
   accuracy?: number;
   address?: string;
-  sosType?: 'STANDARD' | 'IN_JOURNEY' | 'SILENT' | 'OVERDUE';
+  sosType?: SOSType;
   journeyId?: number;
   message?: string;
   emergencyContactIds?: number[];

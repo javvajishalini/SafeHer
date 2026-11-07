@@ -65,8 +65,16 @@ public class SOSService {
             incident.setMessage(request.getMessage());
         } else if (resolvedType == com.safeher.model.SOSType.SILENT) {
             incident.setMessage("SILENT DISTRESS: Stealth emergency beacon activated by user. Immediate discreet assistance requested.");
+        } else if (resolvedType == com.safeher.model.SOSType.VOICE) {
+            incident.setMessage("VOICE DISTRESS: Voice-triggered SOS distress beacon activated via emergency speech recognition ('Help SafeHer').");
+        } else if (resolvedType == com.safeher.model.SOSType.SHAKE) {
+            incident.setMessage("MOTION DISTRESS: Shake-triggered SOS distress beacon activated via rapid physical device shake detection.");
+        } else if (resolvedType == com.safeher.model.SOSType.HIDDEN) {
+            incident.setMessage("COVERT DISTRESS: Hidden SOS distress beacon activated via disguised interface trigger.");
         } else if (resolvedType == com.safeher.model.SOSType.IN_JOURNEY) {
             incident.setMessage("TRANSIT EMERGENCY: User activated SOS distress during an active Smart Journey.");
+        } else if (resolvedType == com.safeher.model.SOSType.ONE_TOUCH || resolvedType == com.safeher.model.SOSType.STANDARD) {
+            incident.setMessage("EMERGENCY: User activated One-Touch SOS distress beacon from SafeHer platform.");
         } else {
             incident.setMessage("EMERGENCY: User activated SOS distress beacon from SafeHer platform.");
         }

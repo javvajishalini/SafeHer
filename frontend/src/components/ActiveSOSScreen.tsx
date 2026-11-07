@@ -119,7 +119,7 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
               <span style={{
-                background: incident.sosType === 'SILENT' ? '#8b5cf6' : '#ef4444',
+                background: incident.sosType === 'SILENT' ? '#8b5cf6' : incident.sosType === 'VOICE' ? '#06b6d4' : incident.sosType === 'SHAKE' ? '#f97316' : incident.sosType === 'HIDDEN' ? '#6366f1' : '#ef4444',
                 color: '#ffffff',
                 fontSize: '0.8rem',
                 fontWeight: 900,
@@ -129,21 +129,32 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
                 textTransform: 'uppercase'
               }}>
                 {incident.sosType === 'SILENT' && '🤫 SILENT SOS ACTIVE'}
+                {incident.sosType === 'VOICE' && '🎙️ VOICE SOS ACTIVE'}
+                {incident.sosType === 'SHAKE' && '📳 SHAKE SOS ACTIVE'}
+                {incident.sosType === 'HIDDEN' && '🔒 HIDDEN SOS ACTIVE'}
                 {incident.sosType === 'IN_JOURNEY' && '🚗 IN-JOURNEY SOS ACTIVE'}
                 {incident.sosType === 'OVERDUE' && '⏰ OVERDUE SOS ALERT'}
-                {(!incident.sosType || incident.sosType === 'STANDARD') && '🚨 ONE-TOUCH SOS ACTIVE'}
+                {(!incident.sosType || incident.sosType === 'STANDARD' || incident.sosType === 'ONE_TOUCH') && '🚨 ONE-TOUCH SOS ACTIVE'}
               </span>
               <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>
                 Incident #{incident.id}
               </span>
             </div>
-            <h1 style={{ fontSize: '1.8rem', fontWeight: 900, color: incident.sosType === 'SILENT' ? '#8b5cf6' : '#ef4444', margin: '0.3rem 0 0' }}>
-              {incident.sosType === 'SILENT' ? 'Stealth Emergency Beacon Active' : 'Emergency Distress Alert Active'}
+            <h1 style={{ fontSize: '1.8rem', fontWeight: 900, color: incident.sosType === 'SILENT' ? '#8b5cf6' : incident.sosType === 'VOICE' ? '#06b6d4' : incident.sosType === 'SHAKE' ? '#f97316' : incident.sosType === 'HIDDEN' ? '#6366f1' : '#ef4444', margin: '0.3rem 0 0' }}>
+              {incident.sosType === 'SILENT' && 'Stealth Emergency Beacon Active'}
+              {incident.sosType === 'VOICE' && 'Voice-Activated Distress Alert Active'}
+              {incident.sosType === 'SHAKE' && 'Shake-Activated Distress Alert Active'}
+              {incident.sosType === 'HIDDEN' && 'Covert Hidden SOS Alert Active'}
+              {incident.sosType === 'IN_JOURNEY' && 'In-Journey Distress Alert Active'}
+              {incident.sosType === 'OVERDUE' && 'Automated Overdue Distress Alert Active'}
+              {(!incident.sosType || incident.sosType === 'STANDARD' || incident.sosType === 'ONE_TOUCH') && 'Emergency Distress Alert Active'}
             </h1>
             <p style={{ margin: '0.2rem 0 0', color: 'var(--text-muted)', fontSize: '0.95rem' }}>
-              {incident.sosType === 'SILENT' 
-                ? 'Covert emergency signal dispatched quietly. Visual and audio alarms are silenced to protect your safety.'
-                : 'Your selected emergency contacts have been notified with your current coordinates.'}
+              {incident.sosType === 'SILENT' && 'Covert emergency signal dispatched quietly. Visual and audio alarms are silenced to protect your safety.'}
+              {incident.sosType === 'VOICE' && 'Emergency alert dispatched via hands-free voice command. Coordinates shared with emergency contacts.'}
+              {incident.sosType === 'SHAKE' && 'Emergency alert dispatched via rapid physical device shake. Coordinates shared with emergency contacts.'}
+              {incident.sosType === 'HIDDEN' && 'Emergency distress dispatched covertly via disguised interface. Contacts and responders notified.'}
+              {incident.sosType !== 'SILENT' && incident.sosType !== 'VOICE' && incident.sosType !== 'SHAKE' && incident.sosType !== 'HIDDEN' && 'Your selected emergency contacts have been notified with your current coordinates.'}
             </p>
           </div>
         </div>

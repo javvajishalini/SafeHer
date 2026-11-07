@@ -3,19 +3,19 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { contactService } from '../services/contact.service';
-import { sosService, type SOSResponse } from '../services/sos.service';
+import { sosService, type SOSResponse, type SOSType } from '../services/sos.service';
 import { journeyService, JourneyStatus, type Journey } from '../services/journey.service';
 import { ActiveSOSScreen } from '../components/ActiveSOSScreen';
-import { 
-  ShieldAlert, 
-  PhoneCall, 
-  MapPin, 
-  Navigation, 
-  BookOpen, 
-  Users, 
-  CheckCircle, 
-  Activity, 
-  Radio, 
+import {
+  ShieldAlert,
+  PhoneCall,
+  MapPin,
+  Navigation,
+  BookOpen,
+  Users,
+  CheckCircle,
+  Activity,
+  Radio,
   Sparkles,
   ArrowRight,
   ShieldCheck,
@@ -27,7 +27,11 @@ import {
   ExternalLink,
   Share2,
   Plus,
-  EyeOff
+  EyeOff,
+  Smartphone,
+  Lock,
+  Calculator,
+  MicOff
 } from 'lucide-react';
 
 export const Dashboard: React.FC = () => {
@@ -45,9 +49,18 @@ export const Dashboard: React.FC = () => {
   const [locationStatus, setLocationStatus] = useState<string>('Ready');
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [completingJourney, setCompletingJourney] = useState(false);
+  const [isVoiceGuardActive, setIsVoiceGuardActive] = useState(false);
+  const [isShakeGuardActive, setIsShakeGuardActive] = useState(false);
+  const [showHiddenModal, setShowHiddenModal] = useState(false);
+  const [calcDisplay, setCalcDisplay] = useState('0');
+  const [calcSecretTaps, setCalcSecretTaps] = useState(0);
 
   const countdownTimerRef = useRef<number | null>(null);
   const pollingRef = useRef<number | null>(null);
+  const recognitionRef = useRef<any>(null);
+  const shakeDataRef = useRef<{ lastX: number; lastY: number; lastZ: number; lastTime: number; shakeCount: number }>({
+    lastX: 0, lastY: 0, lastZ: 0, lastTime: 0, shakeCount: 0
+  });
 
   // Dynamic time-based greeting
   const getGreeting = () => {
@@ -68,7 +81,7 @@ export const Dashboard: React.FC = () => {
         const sorted = [...active].sort((a: any, b: any) => (a.priority || 99) - (b.priority || 99));
         setPrimaryContact(`${sorted[0].name} (${sorted[0].relationship || 'Guardian'})`);
       }
-      
+
       const activeIncident = await sosService.getActiveSOS();
       setActiveSOS(activeIncident || null);
 
@@ -124,20 +137,49 @@ export const Dashboard: React.FC = () => {
   }, [activeJourney?.expectedArrivalAt]);
 
   const toggleSosContact = (id: number) => {
-    setSelectedSosContactIds(prev => 
+    setSelectedSosContactIds(prev =>
       prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
     );
   };
 
-  const triggerSOS = () => {
+  const triggerSOSMode = (type: SOSType = 'STANDARD', customMessage?: string) => {
     setShowConfirmModal(false);
     setIsActivating(true);
-    setLocationStatus('Acquiring high-accuracy GPS coordinates...');
+    setLocationStatus(`Acquiring GPS coordinates for ${type} SOS...`);
+
+    const defaultMessages: Record<string, string> = {
+      STANDARD: "EMERGENCY: User activated SOS distress beacon from SafeHer platform.",
+      ONE_TOUCH: "EMERGENCY: One-touch emergency distress beacon activated.",
+      SILENT: "COVERT ALERT: Silent SOS activated. User may be unable to speak or in immediate danger.",
+      VOICE: "VOICE SOS: Hands-free distress phrase detected ('Help SafeHer'). Immediate response required.",
+      SHAKE: "SHAKE SOS: Rapid physical distress shake detected on mobile device.",
+      HIDDEN: "COVERT DISTRESS: Hidden SOS triggered via covert disguised interface.",
+      IN_JOURNEY: "IN-JOURNEY DISTRESS: User activated emergency distress during active journey.",
+      OVERDUE: "OVERDUE SOS: Journey safety deadline passed without confirmation."
+    };
+
+    const message = customMessage || defaultMessages[type] || defaultMessages.STANDARD;
 
     const payloadBase = {
-      message: "EMERGENCY: User activated SOS distress beacon from SafeHer platform.",
+      sosType: type,
+      message,
+      journeyId: (type === 'IN_JOURNEY' && activeJourney) ? activeJourney.id : undefined,
       emergencyContactIds: selectedSosContactIds.length > 0 ? selectedSosContactIds : undefined,
       contactIds: selectedSosContactIds.length > 0 ? selectedSosContactIds : undefined
+    };
+
+    const finalize = (result: SOSResponse) => {
+      setActiveSOS(result);
+      if (type === 'SILENT') {
+        info("🤫 Silent SOS beacon active. Location covertly broadcast to emergency contacts.");
+      } else if (type === 'HIDDEN') {
+        info("🔒 Hidden SOS beacon dispatched covertly.");
+      } else {
+        toastError(`🚨 ${type.replace('_', ' ')} SOS BEACON ACTIVE: High-accuracy GPS coordinates broadcast to your emergency contacts.`);
+      }
+      fetchData();
+      setIsActivating(false);
+      setLocationStatus('Ready');
     };
 
     if (navigator.geolocation) {
@@ -151,29 +193,20 @@ export const Dashboard: React.FC = () => {
               longitude: position.coords.longitude,
               accuracy: position.coords.accuracy
             });
-            setActiveSOS(result);
-            toastError("🚨 EMERGENCY SOS BEACON ACTIVE: High-accuracy GPS coordinates broadcast to your emergency contacts.");
-            fetchData();
+            finalize(result);
           } catch (e: any) {
             toastError("Emergency beacon recorded locally. Contacts notification dispatched.");
-          } finally {
             setIsActivating(false);
             setLocationStatus('Ready');
           }
         },
-        async (geoErr) => {
+        async () => {
           try {
             setLocationStatus('Location access timed out. Triggering fallback distress signal...');
-            const result = await sosService.activateSOS({ 
-              ...payloadBase,
-              message: "EMERGENCY: User activated SOS (Location unavailable / permission denied)." 
-            });
-            setActiveSOS(result);
-            warning("🚨 SOS distress beacon dispatched (GPS location was unavailable).");
-            fetchData();
+            const result = await sosService.activateSOS(payloadBase);
+            finalize(result);
           } catch (e: any) {
             toastError("Emergency beacon recorded.");
-          } finally {
             setIsActivating(false);
             setLocationStatus('Ready');
           }
@@ -181,17 +214,178 @@ export const Dashboard: React.FC = () => {
         { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
       );
     } else {
-      sosService.activateSOS({ ...payloadBase, message: "EMERGENCY: User activated SOS (Browser GPS unsupported)." })
-        .then(res => {
-          setActiveSOS(res);
-          warning("🚨 SOS emergency distress beacon activated.");
-          fetchData();
-        })
-        .catch(() => toastError("Emergency alert recorded."))
-        .finally(() => {
+      sosService.activateSOS(payloadBase)
+        .then(finalize)
+        .catch(() => {
+          toastError("Emergency alert recorded.");
           setIsActivating(false);
           setLocationStatus('Ready');
         });
+    }
+  };
+
+  const triggerSOS = () => triggerSOSMode('ONE_TOUCH');
+
+  // Voice SOS Keyword Detection
+  const toggleVoiceGuard = () => {
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      toastError("Speech Recognition is not supported in this browser. You can use the Voice SOS button directly.");
+      return;
+    }
+
+    if (isVoiceGuardActive) {
+      if (recognitionRef.current) {
+        recognitionRef.current.stop();
+        recognitionRef.current = null;
+      }
+      setIsVoiceGuardActive(false);
+      info("Voice SOS Guard deactivated.");
+      return;
+    }
+
+    try {
+      const recognition = new SpeechRecognition();
+      recognition.continuous = true;
+      recognition.interimResults = false;
+      recognition.lang = 'en-US';
+
+      recognition.onresult = (event: any) => {
+        const last = event.results.length - 1;
+        const transcript = (event.results[last][0].transcript || '').toLowerCase().trim();
+
+        const keywords = ['help safeher', 'safeher help', 'safe her', 'help me', 'emergency', 'help help'];
+        if (keywords.some(k => transcript.includes(k))) {
+          warning(`🚨 Trigger phrase detected: "${transcript}". Dispatching Voice SOS!`);
+          recognition.stop();
+          recognitionRef.current = null;
+          setIsVoiceGuardActive(false);
+          triggerSOSMode('VOICE', `VOICE SOS: Hands-free voice trigger phrase detected ("${transcript}").`);
+        }
+      };
+
+      recognition.onerror = (event: any) => {
+        if (event.error === 'not-allowed') {
+          toastError("Microphone permission denied for Voice SOS Guard.");
+          setIsVoiceGuardActive(false);
+        }
+      };
+
+      recognition.onend = () => {
+        if (recognitionRef.current && isVoiceGuardActive) {
+          try { recognition.start(); } catch { }
+        }
+      };
+
+      recognition.start();
+      recognitionRef.current = recognition;
+      setIsVoiceGuardActive(true);
+      success("🎙️ Voice SOS Guard active! Say 'Help SafeHer' or 'Help me' anytime to auto-trigger SOS.");
+    } catch (err: any) {
+      toastError("Failed to initialize speech recognition: " + err.message);
+    }
+  };
+
+  // Shake SOS Detection
+  const handleDeviceMotion = (event: DeviceMotionEvent) => {
+    const current = event.accelerationIncludingGravity;
+    if (!current || current.x == null || current.y == null || current.z == null) return;
+
+    const now = Date.now();
+    const data = shakeDataRef.current;
+    if ((now - data.lastTime) > 100) {
+      const diffTime = now - data.lastTime;
+      data.lastTime = now;
+
+      const speed = Math.abs(current.x + current.y + current.z - data.lastX - data.lastY - data.lastZ) / diffTime * 10000;
+
+      if (speed > 800) {
+        data.shakeCount += 1;
+        if (data.shakeCount >= 3) {
+          data.shakeCount = 0;
+          window.removeEventListener('devicemotion', handleDeviceMotion);
+          setIsShakeGuardActive(false);
+          warning("📳 Rapid shake detected! Dispatching Shake SOS beacon.");
+          triggerSOSMode('SHAKE', "SHAKE SOS ACTIVATED: User rapidly shook their mobile device.");
+        }
+      } else if (now - data.lastTime > 1500) {
+        data.shakeCount = 0;
+      }
+
+      data.lastX = current.x;
+      data.lastY = current.y;
+      data.lastZ = current.z;
+    }
+  };
+
+  const toggleShakeGuard = async () => {
+    if (typeof window === 'undefined' || !window.DeviceMotionEvent) {
+      toastError("Device motion sensor is not supported on this device/browser.");
+      return;
+    }
+
+    if (isShakeGuardActive) {
+      window.removeEventListener('devicemotion', handleDeviceMotion);
+      setIsShakeGuardActive(false);
+      info("Shake SOS Detection deactivated.");
+      return;
+    }
+
+    if (typeof (DeviceMotionEvent as any).requestPermission === 'function') {
+      try {
+        const permissionState = await (DeviceMotionEvent as any).requestPermission();
+        if (permissionState !== 'granted') {
+          toastError("Device motion permission was not granted.");
+          return;
+        }
+      } catch {
+        toastError("Failed to request motion sensor permission.");
+        return;
+      }
+    }
+
+    window.addEventListener('devicemotion', handleDeviceMotion);
+    setIsShakeGuardActive(true);
+    success("📳 Shake SOS Detection active! Rapidly shaking your phone will auto-trigger SOS.");
+  };
+
+  // Hidden Calculator Logic
+  const handleCalcPress = (val: string) => {
+    if (val === 'C') {
+      setCalcDisplay('0');
+      return;
+    }
+    if (val === '=') {
+      if (calcDisplay === '911' || calcDisplay === '999' || calcDisplay === '0000') {
+        setShowHiddenModal(false);
+        setCalcDisplay('0');
+        triggerSOSMode('HIDDEN', 'HIDDEN SOS: Secret distress code entered into covert calculator.');
+        return;
+      }
+      try {
+        // Safe evaluation of basic math
+        const sanitized = calcDisplay.replace(/[^0-9+\-*/.]/g, '');
+        // eslint-disable-next-line no-eval
+        const result = Function(`'use strict'; return (${sanitized})`)();
+        setCalcDisplay(String(result));
+      } catch {
+        setCalcDisplay('Error');
+      }
+      return;
+    }
+
+    setCalcDisplay(prev => (prev === '0' || prev === 'Error' ? val : prev + val));
+  };
+
+  const handleCalcHeaderTap = () => {
+    const next = calcSecretTaps + 1;
+    if (next >= 5) {
+      setCalcSecretTaps(0);
+      setShowHiddenModal(false);
+      triggerSOSMode('HIDDEN', 'HIDDEN SOS: Covert 5-tap gesture triggered on disguised calculator screen.');
+    } else {
+      setCalcSecretTaps(next);
+      setTimeout(() => setCalcSecretTaps(0), 2000);
     }
   };
 
@@ -213,7 +407,7 @@ export const Dashboard: React.FC = () => {
   const handleShareJourney = async () => {
     if (!activeJourney) return;
     const shareText = `🛡️ SAFEHER SMART JOURNEY: I am traveling from ${activeJourney.startLocation?.address || 'Current Location'} to ${activeJourney.destination?.address || 'Destination'}. Status: ${activeJourney.status}. ETA remaining: ${journeyCountdown}.`;
-    
+
     if (navigator.share) {
       try {
         await navigator.share({
@@ -222,7 +416,7 @@ export const Dashboard: React.FC = () => {
           url: activeJourney.lastLocationUrl || window.location.href
         });
         success("Journey details shared.");
-      } catch (err) {}
+      } catch (err) { }
     } else {
       await navigator.clipboard.writeText(shareText);
       info("Journey status copied to clipboard!");
@@ -231,7 +425,7 @@ export const Dashboard: React.FC = () => {
 
   return (
     <div className="animate-fade-in" style={{ padding: '2.5rem 1.5rem', maxWidth: '1280px', margin: '0 auto' }}>
-      
+
       {/* Top Welcome & Safety Status Bar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1.25rem', marginBottom: '2.5rem' }}>
         <div>
@@ -249,12 +443,12 @@ export const Dashboard: React.FC = () => {
         {/* Real-Time Telemetry Bar */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.6rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', background: 'var(--card-bg)', backdropFilter: 'blur(20px)', border: 'var(--glass-border)', padding: '0.55rem 1.15rem', borderRadius: '9999px', boxShadow: 'var(--glass-shadow)' }}>
-            <span style={{ 
-              width: '9px', 
-              height: '9px', 
-              borderRadius: '50%', 
-              backgroundColor: activeSOS ? '#ef4444' : activeJourney ? (isJourneyOverdue ? '#ef4444' : '#3b82f6') : '#10b981', 
-              display: 'inline-block', 
+            <span style={{
+              width: '9px',
+              height: '9px',
+              borderRadius: '50%',
+              backgroundColor: activeSOS ? '#ef4444' : activeJourney ? (isJourneyOverdue ? '#ef4444' : '#3b82f6') : '#10b981',
+              display: 'inline-block',
               boxShadow: activeSOS ? '0 0 10px #ef4444' : activeJourney ? '0 0 10px #3b82f6' : '0 0 10px #10b981',
               animation: 'sosPulse 2s infinite'
             }}></span>
@@ -279,20 +473,20 @@ export const Dashboard: React.FC = () => {
 
       {/* ─── 1. DEDICATED ACTIVE SOS SCREEN (Requirement 6) ────────────────── */}
       {activeSOS ? (
-        <ActiveSOSScreen 
-          incident={activeSOS} 
+        <ActiveSOSScreen
+          incident={activeSOS}
           onResolved={() => {
             setActiveSOS(null);
             fetchData();
-          }} 
+          }}
         />
       ) : (
         /* PROMINENT SOS ACTIVATION BUTTON & HERO CARD (Requirement 1 & 5) */
-        <div className="card" style={{ 
-          marginBottom: '2rem', 
-          display: 'flex', 
-          flexDirection: 'column', 
-          alignItems: 'center', 
+        <div className="card" style={{
+          marginBottom: '2rem',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
           textAlign: 'center',
           background: 'linear-gradient(180deg, rgba(239, 68, 68, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%)',
           border: '1px solid rgba(239, 68, 68, 0.25)',
@@ -312,7 +506,7 @@ export const Dashboard: React.FC = () => {
           </div>
 
           {/* LARGE EASY-TO-PRESS SOS BUTTON */}
-          <button 
+          <button
             type="button"
             id="sos-main-btn"
             onClick={() => setShowConfirmModal(true)}
@@ -338,27 +532,7 @@ export const Dashboard: React.FC = () => {
               disabled={isActivating}
               onClick={() => {
                 if (!window.confirm("Activate SILENT SOS? This will quietly alert your emergency contacts without any loud alarm. Use this if making a visible distress signal could put you in more danger.")) return;
-                setIsActivating(true);
-                setLocationStatus('Acquiring location for stealth alert...');
-                const payload = {
-                  sosType: 'SILENT' as const,
-                  emergencyContactIds: selectedSosContactIds.length > 0 ? selectedSosContactIds : undefined,
-                };
-                const finalize = (result: any) => { setActiveSOS(result); fetchData(); setIsActivating(false); setLocationStatus('Ready'); };
-                if (navigator.geolocation) {
-                  navigator.geolocation.getCurrentPosition(
-                    async (pos) => {
-                      try {
-                        const res = await sosService.activateSOS({ ...payload, latitude: pos.coords.latitude, longitude: pos.coords.longitude, accuracy: pos.coords.accuracy });
-                        finalize(res);
-                      } catch { setIsActivating(false); }
-                    },
-                    async () => { try { const res = await sosService.activateSOS(payload); finalize(res); } catch { setIsActivating(false); } },
-                    { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
-                  );
-                } else {
-                  sosService.activateSOS(payload).then(finalize).catch(() => setIsActivating(false));
-                }
+                triggerSOSMode('SILENT');
               }}
               title="Silent/Discreet SOS – no visible alarm, covert alert"
               style={{
@@ -376,7 +550,132 @@ export const Dashboard: React.FC = () => {
               }}
             >
               <EyeOff size={16} />
-              Silent / Discreet SOS
+              Silent SOS
+            </button>
+
+            {/* Voice SOS */}
+            <button
+              id="sos-voice-btn"
+              type="button"
+              disabled={isActivating}
+              onClick={() => {
+                if (window.confirm("Activate VOICE SOS now? Click OK to broadcast hands-free voice distress alert.")) {
+                  triggerSOSMode('VOICE', "VOICE SOS: Hands-free voice distress signal dispatched.");
+                }
+              }}
+              title="Voice SOS – hands-free distress alert"
+              style={{
+                display: 'flex', alignItems: 'center', gap: '0.5rem',
+                background: isVoiceGuardActive ? 'rgba(6, 182, 212, 0.25)' : 'rgba(6, 182, 212, 0.12)',
+                color: '#06b6d4',
+                border: isVoiceGuardActive ? '1px solid #06b6d4' : '1px solid rgba(6, 182, 212, 0.4)',
+                borderRadius: '12px',
+                padding: '0.7rem 1.25rem',
+                fontSize: '0.88rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+                letterSpacing: '0.3px'
+              }}
+            >
+              <Mic size={16} />
+              Voice SOS
+            </button>
+
+            {/* Voice Guard Keyword Listener Toggle */}
+            <button
+              type="button"
+              onClick={toggleVoiceGuard}
+              title="Voice Guard continuously listens for 'Help SafeHer' keyword"
+              style={{
+                display: 'flex', alignItems: 'center', gap: '0.45rem',
+                background: isVoiceGuardActive ? 'rgba(6, 182, 212, 0.2)' : 'rgba(255, 255, 255, 0.04)',
+                color: isVoiceGuardActive ? '#06b6d4' : 'var(--text-muted)',
+                border: '1px solid rgba(6, 182, 212, 0.35)',
+                borderRadius: '12px',
+                padding: '0.7rem 1rem',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: isVoiceGuardActive ? '#06b6d4' : '#6b7280', display: 'inline-block' }}></span>
+              {isVoiceGuardActive ? 'Voice Guard Active' : 'Listen for "Help"'}
+            </button>
+
+            {/* Shake SOS */}
+            <button
+              id="sos-shake-btn"
+              type="button"
+              disabled={isActivating}
+              onClick={() => {
+                if (window.confirm("Activate SHAKE SOS now? Click OK to broadcast physical shake distress alert.")) {
+                  triggerSOSMode('SHAKE', "SHAKE SOS: Device motion distress alert dispatched.");
+                }
+              }}
+              title="Shake SOS – physical motion distress signal"
+              style={{
+                display: 'flex', alignItems: 'center', gap: '0.5rem',
+                background: isShakeGuardActive ? 'rgba(249, 115, 22, 0.25)' : 'rgba(249, 115, 22, 0.12)',
+                color: '#f97316',
+                border: isShakeGuardActive ? '1px solid #f97316' : '1px solid rgba(249, 115, 22, 0.4)',
+                borderRadius: '12px',
+                padding: '0.7rem 1.25rem',
+                fontSize: '0.88rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+                letterSpacing: '0.3px'
+              }}
+            >
+              <Smartphone size={16} />
+              Shake SOS
+            </button>
+
+            {/* Shake Guard Toggle */}
+            <button
+              type="button"
+              onClick={toggleShakeGuard}
+              title="Detect physical phone shake to auto-trigger SOS"
+              style={{
+                display: 'flex', alignItems: 'center', gap: '0.45rem',
+                background: isShakeGuardActive ? 'rgba(249, 115, 22, 0.2)' : 'rgba(255, 255, 255, 0.04)',
+                color: isShakeGuardActive ? '#f97316' : 'var(--text-muted)',
+                border: '1px solid rgba(249, 115, 22, 0.35)',
+                borderRadius: '12px',
+                padding: '0.7rem 1rem',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: isShakeGuardActive ? '#f97316' : '#6b7280', display: 'inline-block' }}></span>
+              {isShakeGuardActive ? 'Shake Guard Active' : 'Shake Sensor'}
+            </button>
+
+            {/* Hidden SOS (Covert Calculator) */}
+            <button
+              id="sos-hidden-btn"
+              type="button"
+              disabled={isActivating}
+              onClick={() => setShowHiddenModal(true)}
+              title="Hidden SOS – disguised covert interface"
+              style={{
+                display: 'flex', alignItems: 'center', gap: '0.5rem',
+                background: 'rgba(99, 102, 241, 0.12)',
+                color: '#6366f1',
+                border: '1px solid rgba(99, 102, 241, 0.4)',
+                borderRadius: '12px',
+                padding: '0.7rem 1.25rem',
+                fontSize: '0.88rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+                letterSpacing: '0.3px'
+              }}
+            >
+              <Lock size={16} />
+              Hidden SOS
             </button>
 
             {/* In-Journey SOS — shows when there's an active journey */}
@@ -387,28 +686,7 @@ export const Dashboard: React.FC = () => {
                 disabled={isActivating}
                 onClick={() => {
                   if (!window.confirm("Activate IN-JOURNEY SOS? This will immediately alert your emergency contacts with your current location and journey details.")) return;
-                  setIsActivating(true);
-                  setLocationStatus('Acquiring location...');
-                  const payload = {
-                    sosType: 'IN_JOURNEY' as const,
-                    journeyId: activeJourney.id,
-                    emergencyContactIds: selectedSosContactIds.length > 0 ? selectedSosContactIds : undefined,
-                  };
-                  const finalize = (result: any) => { setActiveSOS(result); fetchData(); setIsActivating(false); setLocationStatus('Ready'); };
-                  if (navigator.geolocation) {
-                    navigator.geolocation.getCurrentPosition(
-                      async (pos) => {
-                        try {
-                          const res = await sosService.activateSOS({ ...payload, latitude: pos.coords.latitude, longitude: pos.coords.longitude, accuracy: pos.coords.accuracy });
-                          finalize(res);
-                        } catch { setIsActivating(false); }
-                      },
-                      async () => { try { const res = await sosService.activateSOS(payload); finalize(res); } catch { setIsActivating(false); } },
-                      { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
-                    );
-                  } else {
-                    sosService.activateSOS(payload).then(finalize).catch(() => setIsActivating(false));
-                  }
+                  triggerSOSMode('IN_JOURNEY');
                 }}
                 title="In-Journey Emergency SOS – attach to active Smart Journey"
                 style={{
@@ -426,7 +704,7 @@ export const Dashboard: React.FC = () => {
                 }}
               >
                 <Navigation size={16} />
-                In-Journey Emergency SOS
+                In-Journey SOS
               </button>
             )}
           </div>
@@ -435,14 +713,14 @@ export const Dashboard: React.FC = () => {
 
       {/* ─── 2. SMART JOURNEY WIDGET ON DASHBOARD (Requirement 11, 12, 26) ──── */}
       {activeJourney ? (
-        <div 
-          className="card animate-slide-up" 
-          style={{ 
-            marginBottom: '2.5rem', 
+        <div
+          className="card animate-slide-up"
+          style={{
+            marginBottom: '2.5rem',
             padding: '2rem',
             border: isJourneyOverdue ? '2px solid #ef4444' : '2px solid var(--primary)',
-            background: isJourneyOverdue 
-              ? 'linear-gradient(180deg, rgba(239, 68, 68, 0.08) 0%, rgba(15, 23, 42, 0.02) 100%)' 
+            background: isJourneyOverdue
+              ? 'linear-gradient(180deg, rgba(239, 68, 68, 0.08) 0%, rgba(15, 23, 42, 0.02) 100%)'
               : 'linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(59, 130, 246, 0.04) 100%)',
             boxShadow: isJourneyOverdue ? '0 10px 35px rgba(239, 68, 68, 0.25)' : '0 10px 30px rgba(99, 102, 241, 0.15)',
             borderRadius: '18px'
@@ -451,9 +729,9 @@ export const Dashboard: React.FC = () => {
           {/* Header */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-              <div style={{ 
-                padding: '0.85rem', 
-                borderRadius: '14px', 
+              <div style={{
+                padding: '0.85rem',
+                borderRadius: '14px',
                 background: isJourneyOverdue ? 'rgba(239, 68, 68, 0.2)' : 'rgba(99, 102, 241, 0.15)',
                 color: isJourneyOverdue ? '#ef4444' : 'var(--primary)'
               }}>
@@ -461,10 +739,10 @@ export const Dashboard: React.FC = () => {
               </div>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span style={{ 
-                    padding: '0.2rem 0.65rem', 
-                    borderRadius: '9999px', 
-                    fontSize: '0.75rem', 
+                  <span style={{
+                    padding: '0.2rem 0.65rem',
+                    borderRadius: '9999px',
+                    fontSize: '0.75rem',
                     fontWeight: 800,
                     background: isJourneyOverdue ? '#ef4444' : '#10b981',
                     color: 'white'
@@ -530,7 +808,7 @@ export const Dashboard: React.FC = () => {
             <div>
               <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>👥 Guardians Watching</span>
               <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-main)' }}>
-                {activeJourney.emergencyContacts && activeJourney.emergencyContacts.length > 0 
+                {activeJourney.emergencyContacts && activeJourney.emergencyContacts.length > 0
                   ? activeJourney.emergencyContacts.map(c => c.name).join(', ')
                   : 'All Armed Contacts'}
               </div>
@@ -599,10 +877,10 @@ export const Dashboard: React.FC = () => {
         </div>
       ) : (
         /* NO ACTIVE JOURNEY CARD (Requirement 12) */
-        <div 
-          className="card" 
-          style={{ 
-            marginBottom: '2.5rem', 
+        <div
+          className="card"
+          style={{
+            marginBottom: '2.5rem',
             padding: '1.75rem 2rem',
             display: 'flex',
             justifyContent: 'space-between',
@@ -693,10 +971,10 @@ export const Dashboard: React.FC = () => {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.6rem', maxHeight: '130px', overflowY: 'auto' }}>
                   {contactsList.map(c => (
                     <label key={c.id} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.88rem', cursor: 'pointer', padding: '0.2rem 0' }}>
-                      <input 
-                        type="checkbox" 
-                        checked={selectedSosContactIds.includes(c.id)} 
-                        onChange={() => toggleSosContact(c.id)} 
+                      <input
+                        type="checkbox"
+                        checked={selectedSosContactIds.includes(c.id)}
+                        onChange={() => toggleSosContact(c.id)}
                         style={{ cursor: 'pointer' }}
                       />
                       <span><strong>{c.name}</strong> {c.relationship ? `(${c.relationship})` : ''} – {c.phoneNumber || c.email}</span>
@@ -711,7 +989,7 @@ export const Dashboard: React.FC = () => {
             )}
 
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
-              <button 
+              <button
                 type="button"
                 onClick={() => setShowConfirmModal(false)}
                 className="btn"
@@ -719,7 +997,7 @@ export const Dashboard: React.FC = () => {
               >
                 CANCEL
               </button>
-              <button 
+              <button
                 type="button"
                 onClick={triggerSOS}
                 className="btn btn-danger"
@@ -727,6 +1005,106 @@ export const Dashboard: React.FC = () => {
               >
                 <ShieldAlert size={18} /> ACTIVATE SOS
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─── COVERT HIDDEN SOS MODAL (Disguised Calculator Interface) ─────── */}
+      {showHiddenModal && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100vh',
+          background: 'rgba(0,0,0,0.75)',
+          backdropFilter: 'blur(10px)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 1000,
+          padding: '1.5rem'
+        }}>
+          <div className="card animate-slide-up" style={{ width: '100%', maxWidth: '340px', padding: '1.5rem', background: '#18181b', color: '#f4f4f5', borderRadius: '24px', border: '1px solid #3f3f46', boxShadow: '0 20px 40px rgba(0,0,0,0.5)' }}>
+
+            {/* Disguised Header: tapping 5 times triggers SOS secretly */}
+            <div
+              onClick={handleCalcHeaderTap}
+              style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', cursor: 'pointer', userSelect: 'none' }}
+              title="Disguised mode: Tap header 5 times or enter 911= to covertly activate SOS"
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem', color: '#a1a1aa' }}>
+                <Calculator size={15} />
+                <span>Standard Calculator</span>
+              </div>
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); setShowHiddenModal(false); }}
+                style={{ background: 'none', border: 'none', color: '#71717a', fontSize: '1rem', cursor: 'pointer' }}
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Secret Hint bar for user */}
+            <div style={{ background: '#27272a', borderRadius: '8px', padding: '0.4rem 0.6rem', fontSize: '0.72rem', color: '#a1a1aa', marginBottom: '0.85rem', textAlign: 'center' }}>
+              🔒 <em>Covert trigger: Type <strong>911</strong> or <strong>999</strong> and press <strong>=</strong>, or tap header 5 times.</em>
+            </div>
+
+            {/* Calculator Display */}
+            <div style={{ background: '#09090b', padding: '1.25rem 1rem', borderRadius: '14px', marginBottom: '1rem', textAlign: 'right', fontFamily: 'monospace', fontSize: '2rem', fontWeight: 700, color: '#fafafa', overflowX: 'auto', border: '1px solid #27272a' }}>
+              {calcDisplay}
+            </div>
+
+            {/* Calculator Keypad */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.5rem' }}>
+              {['C', '(', ')', '/'].map(k => (
+                <button key={k} type="button" onClick={() => handleCalcPress(k)} style={{ padding: '0.9rem', fontSize: '1.1rem', fontWeight: 600, borderRadius: '12px', background: '#3f3f46', color: '#f4f4f5', border: 'none', cursor: 'pointer' }}>
+                  {k}
+                </button>
+              ))}
+              {['7', '8', '9', '*'].map(k => (
+                <button key={k} type="button" onClick={() => handleCalcPress(k)} style={{ padding: '0.9rem', fontSize: '1.1rem', fontWeight: 600, borderRadius: '12px', background: k === '*' ? '#3f3f46' : '#27272a', color: '#f4f4f5', border: 'none', cursor: 'pointer' }}>
+                  {k}
+                </button>
+              ))}
+              {['4', '5', '6', '-'].map(k => (
+                <button key={k} type="button" onClick={() => handleCalcPress(k)} style={{ padding: '0.9rem', fontSize: '1.1rem', fontWeight: 600, borderRadius: '12px', background: k === '-' ? '#3f3f46' : '#27272a', color: '#f4f4f5', border: 'none', cursor: 'pointer' }}>
+                  {k}
+                </button>
+              ))}
+              {['1', '2', '3', '+'].map(k => (
+                <button key={k} type="button" onClick={() => handleCalcPress(k)} style={{ padding: '0.9rem', fontSize: '1.1rem', fontWeight: 600, borderRadius: '12px', background: k === '+' ? '#3f3f46' : '#27272a', color: '#f4f4f5', border: 'none', cursor: 'pointer' }}>
+                  {k}
+                </button>
+              ))}
+              {['0', '.', '=', 'SOS'].map(k => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => {
+                    if (k === 'SOS') {
+                      setShowHiddenModal(false);
+                      triggerSOSMode('HIDDEN', 'HIDDEN SOS: Instant trigger from covert screen.');
+                    } else {
+                      handleCalcPress(k);
+                    }
+                  }}
+                  style={{
+                    padding: '0.9rem',
+                    fontSize: '1rem',
+                    fontWeight: 700,
+                    borderRadius: '12px',
+                    background: k === '=' ? '#6366f1' : (k === 'SOS' ? '#ef4444' : '#27272a'),
+                    color: '#ffffff',
+                    border: 'none',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {k}
+                </button>
+              ))}
             </div>
           </div>
         </div>
@@ -781,7 +1159,7 @@ export const Dashboard: React.FC = () => {
         <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '1.25rem' }}>
           Personal Safety Suite &amp; Tools
         </h3>
-        
+
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
 
           {/* 1. Trusted Contacts */}

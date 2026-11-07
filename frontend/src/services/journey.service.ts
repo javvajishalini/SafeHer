@@ -6,13 +6,15 @@ export interface Location {
     longitude?: number;
 }
 
-export enum JourneyStatus {
-    PLANNED = 'PLANNED',
-    ACTIVE = 'ACTIVE',
-    OVERDUE = 'OVERDUE',
-    COMPLETED = 'COMPLETED',
-    CANCELLED = 'CANCELLED'
-}
+export const JourneyStatus = {
+    PLANNED: 'PLANNED',
+    ACTIVE: 'ACTIVE',
+    OVERDUE: 'OVERDUE',
+    COMPLETED: 'COMPLETED',
+    CANCELLED: 'CANCELLED'
+} as const;
+
+export type JourneyStatus = (typeof JourneyStatus)[keyof typeof JourneyStatus];
 
 export interface ContactSummary {
     id: number;
