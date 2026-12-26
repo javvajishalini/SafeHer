@@ -123,23 +123,23 @@ function getToastConfig(type: ToastType) {
     case 'success':
       return {
         icon: <CheckCircle2 size={20} />,
-        iconColor: '#10b981'
+        iconColor: 'var(--success)'
       };
     case 'error':
       return {
         icon: <AlertCircle size={20} />,
-        iconColor: '#ef4444'
+        iconColor: 'var(--error)'
       };
     case 'warning':
       return {
         icon: <AlertTriangle size={20} />,
-        iconColor: '#f59e0b'
+        iconColor: 'var(--warning)'
       };
     case 'info':
     default:
       return {
         icon: <Info size={20} />,
-        iconColor: '#6366f1'
+        iconColor: 'var(--primary)'
       };
   }
 }

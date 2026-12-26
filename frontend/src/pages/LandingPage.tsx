@@ -30,7 +30,7 @@ export const LandingPage: React.FC = () => {
         textAlign: 'center',
         position: 'relative'
       }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(99, 102, 241, 0.1)', color: 'var(--primary)', padding: '0.4rem 1rem', borderRadius: '9999px', fontSize: '0.9rem', fontWeight: 600, marginBottom: '1.5rem' }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'var(--primary-soft)', color: 'var(--primary)', border: '1px solid var(--primary-border)', padding: '0.4rem 1rem', borderRadius: '9999px', fontSize: '0.9rem', fontWeight: 600, marginBottom: '1.5rem' }}>
           <Sparkles size={16} /> AI-Powered Women Safety Platform
         </div>
 
@@ -45,7 +45,7 @@ export const LandingPage: React.FC = () => {
         }}>
           Your Safety. Your Power. <br />
           <span style={{ 
-            background: 'linear-gradient(135deg, #6366f1 0%, #ec4899 100%)', 
+            background: 'linear-gradient(135deg, var(--primary) 0%, var(--info) 100%)', 
             WebkitBackgroundClip: 'text', 
             WebkitTextFillColor: 'transparent' 
           }}>
@@ -93,12 +93,12 @@ export const LandingPage: React.FC = () => {
             maxWidth: '960px', 
             margin: '0 auto', 
             padding: '2rem', 
-            border: '2px solid rgba(99, 102, 241, 0.2)',
-            boxShadow: '0 20px 60px -15px rgba(99, 102, 241, 0.25)'
+            border: '1px solid var(--primary-border)',
+            boxShadow: 'var(--card-hover-shadow)'
           }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', textAlign: 'left' }}>
-              <div style={{ padding: '1rem', background: 'rgba(239, 68, 68, 0.08)', borderRadius: '16px', border: '1px solid rgba(239, 68, 68, 0.2)' }}>
-                <div style={{ color: '#ef4444', display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700 }}>
+              <div style={{ padding: '1.1rem', background: 'var(--danger-soft)', borderRadius: '14px', border: '1px solid var(--danger-border)' }}>
+                <div style={{ color: 'var(--error)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700 }}>
                   <ShieldAlert size={20} /> Instant SOS Beacon
                 </div>
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginTop: '0.4rem' }}>
@@ -106,7 +106,7 @@ export const LandingPage: React.FC = () => {
                 </p>
               </div>
 
-              <div style={{ padding: '1rem', background: 'rgba(99, 102, 241, 0.08)', borderRadius: '16px', border: '1px solid rgba(99, 102, 241, 0.2)' }}>
+              <div style={{ padding: '1.1rem', background: 'var(--primary-soft)', borderRadius: '14px', border: '1px solid var(--primary-border)' }}>
                 <div style={{ color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700 }}>
                   <Users size={20} /> Priority Safety Circle
                 </div>
@@ -115,8 +115,8 @@ export const LandingPage: React.FC = () => {
                 </p>
               </div>
 
-              <div style={{ padding: '1rem', background: 'rgba(139, 92, 246, 0.08)', borderRadius: '16px', border: '1px solid rgba(139, 92, 246, 0.2)' }}>
-                <div style={{ color: '#8b5cf6', display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700 }}>
+              <div style={{ padding: '1.1rem', background: 'var(--accent-soft)', borderRadius: '14px', border: '1px solid var(--accent-border)' }}>
+                <div style={{ color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700 }}>
                   <Sparkles size={20} /> AI Safety Guardian
                 </div>
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginTop: '0.4rem' }}>
@@ -144,7 +144,7 @@ export const LandingPage: React.FC = () => {
           
           {/* Feature 1: SOS */}
           <div className="card">
-            <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'rgba(239, 68, 68, 0.15)', color: '#ef4444', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
+            <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'var(--danger-soft)', color: 'var(--error)', border: '1px solid var(--danger-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
               <ShieldAlert size={24} />
             </div>
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: '0.5rem' }}>Emergency SOS Dispatch</h3>
@@ -155,7 +155,7 @@ export const LandingPage: React.FC = () => {
 
           {/* Feature 2: Contacts */}
           <div className="card">
-            <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'rgba(99, 102, 241, 0.15)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
+            <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'var(--primary-soft)', color: 'var(--primary)', border: '1px solid var(--primary-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
               <Users size={24} />
             </div>
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: '0.5rem' }}>Trusted Contacts Network</h3>
@@ -166,7 +166,7 @@ export const LandingPage: React.FC = () => {
 
           {/* Feature 3: Location */}
           <div className="card">
-            <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'rgba(16, 185, 129, 0.15)', color: '#10b981', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
+            <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'var(--success-soft)', color: 'var(--success)', border: '1px solid var(--success-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
               <MapPin size={24} />
             </div>
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: '0.5rem' }}>Live Location Sharing</h3>
@@ -177,7 +177,7 @@ export const LandingPage: React.FC = () => {
 
           {/* Feature 4: Safety Diary */}
           <div className="card">
-            <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'rgba(245, 158, 11, 0.15)', color: '#f59e0b', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
+            <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'var(--warning-soft)', color: 'var(--warning)', border: '1px solid var(--warning-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
               <BookOpen size={24} />
             </div>
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: '0.5rem' }}>Private Safety Diary</h3>
@@ -188,7 +188,7 @@ export const LandingPage: React.FC = () => {
 
           {/* Feature 5: AI Insights */}
           <div className="card">
-            <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'rgba(139, 92, 246, 0.15)', color: '#8b5cf6', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
+            <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--accent-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
               <Sparkles size={24} />
             </div>
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: '0.5rem' }}>AI Safety Insights</h3>
@@ -199,7 +199,7 @@ export const LandingPage: React.FC = () => {
 
           {/* Feature 6: AI Assistant */}
           <div className="card">
-            <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'rgba(59, 130, 246, 0.15)', color: '#3b82f6', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
+            <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'var(--info-soft)', color: 'var(--info)', border: '1px solid var(--info-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
               <Sparkles size={24} />
             </div>
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: '0.5rem' }}>AI Safety Assistant</h3>
@@ -210,7 +210,7 @@ export const LandingPage: React.FC = () => {
 
           {/* Feature 7: Fake Call */}
           <div className="card">
-            <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'rgba(236, 72, 153, 0.15)', color: '#ec4899', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
+            <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--accent-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
               <PhoneCall size={24} />
             </div>
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: '0.5rem' }}>Fake Call Simulator</h3>
@@ -221,7 +221,7 @@ export const LandingPage: React.FC = () => {
 
           {/* Feature 8: Audio Recording */}
           <div className="card">
-            <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'rgba(168, 85, 247, 0.15)', color: '#a855f7', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
+            <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'var(--primary-soft)', color: 'var(--primary)', border: '1px solid var(--primary-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
               <Mic size={24} />
             </div>
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: '0.5rem' }}>Audio Evidence Recording</h3>
@@ -232,7 +232,7 @@ export const LandingPage: React.FC = () => {
 
           {/* Feature 9: Helplines */}
           <div className="card">
-            <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'rgba(14, 165, 233, 0.15)', color: '#0ea5e9', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
+            <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'var(--info-soft)', color: 'var(--info)', border: '1px solid var(--info-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
               <Phone size={24} />
             </div>
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: '0.5rem' }}>Emergency Helplines Directory</h3>
@@ -245,9 +245,9 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* HOW IT WORKS SECTION */}
-      <section style={{ padding: '5rem 1.5rem', background: 'rgba(0,0,0,0.02)', borderTop: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
+      <section style={{ padding: '5rem 1.5rem', background: 'var(--bg-secondary)', borderTop: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', textAlign: 'center' }}>
-          <span className="badge badge-success" style={{ marginBottom: '0.75rem' }}>Simple & Seamless</span>
+          <span className="badge badge-success" style={{ marginBottom: '0.75rem' }}>Simple &amp; Seamless</span>
           <h2 style={{ fontSize: '2.4rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '3rem' }}>
             How SafeHer Protects You in 4 Steps
           </h2>
@@ -278,7 +278,7 @@ export const LandingPage: React.FC = () => {
             </div>
 
             <div className="card" style={{ padding: '2rem' }}>
-              <div style={{ fontSize: '2.5rem', fontWeight: 800, color: '#ef4444', marginBottom: '0.75rem' }}>04</div>
+              <div style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--error)', marginBottom: '0.75rem' }}>04</div>
               <h4 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.5rem' }}>Instant SOS when in Danger</h4>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
                 One tap dispatches live location and status alerts to contacts and emergency services.
@@ -290,14 +290,14 @@ export const LandingPage: React.FC = () => {
 
       {/* PRIVACY & SECURITY SECTION */}
       <section style={{ padding: '5rem 1.5rem', maxWidth: '1000px', margin: '0 auto' }}>
-        <div className="card" style={{ padding: '3rem', border: '2px solid rgba(16, 185, 129, 0.3)', background: 'rgba(16, 185, 129, 0.04)' }}>
+        <div className="card" style={{ padding: '3rem', border: '1.5px solid var(--success-border)', background: 'var(--success-soft)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
-            <div style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#10b981', padding: '0.75rem', borderRadius: '12px' }}>
+            <div style={{ background: 'var(--card-bg)', color: 'var(--success)', border: '1px solid var(--success-border)', padding: '0.75rem', borderRadius: '12px' }}>
               <Lock size={28} />
             </div>
             <div>
               <h3 style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
-                Privacy & Data Security First
+                Privacy &amp; Data Security First
               </h3>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '0.25rem' }}>
                 Your data is strictly yours. We enforce bank-grade security and ethical data handling.
@@ -307,28 +307,28 @@ export const LandingPage: React.FC = () => {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem', marginTop: '1.5rem' }}>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-              <CheckCircle2 size={20} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} />
+              <CheckCircle2 size={20} color="var(--success)" style={{ flexShrink: 0, marginTop: '2px' }} />
               <span style={{ fontSize: '0.95rem', color: 'var(--text-main)' }}>
                 <strong>No Silent Tracking:</strong> Location access is only requested upon explicit user initiation.
               </span>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-              <CheckCircle2 size={20} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} />
+              <CheckCircle2 size={20} color="var(--success)" style={{ flexShrink: 0, marginTop: '2px' }} />
               <span style={{ fontSize: '0.95rem', color: 'var(--text-main)' }}>
                 <strong>Private Diary Encryption:</strong> Other users or unverified entities cannot access your entries.
               </span>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-              <CheckCircle2 size={20} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} />
+              <CheckCircle2 size={20} color="var(--success)" style={{ flexShrink: 0, marginTop: '2px' }} />
               <span style={{ fontSize: '0.95rem', color: 'var(--text-main)' }}>
                 <strong>Consent for AI:</strong> Information is only processed by the AI engine with your explicit permission.
               </span>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-              <CheckCircle2 size={20} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} />
+              <CheckCircle2 size={20} color="var(--success)" style={{ flexShrink: 0, marginTop: '2px' }} />
               <span style={{ fontSize: '0.95rem', color: 'var(--text-main)' }}>
                 <strong>Secure Authentication:</strong> BCrypt password hashing and JWT role-based access control.
               </span>
@@ -344,25 +344,26 @@ export const LandingPage: React.FC = () => {
           margin: '0 auto', 
           padding: '4rem 2rem',
           background: 'var(--primary-gradient)',
-          color: 'white'
+          color: '#ffffff',
+          border: 'none'
         }}>
-          <h2 style={{ fontSize: '2.4rem', fontWeight: 800, marginBottom: '1rem' }}>
+          <h2 style={{ fontSize: '2.4rem', fontWeight: 800, marginBottom: '1rem', color: '#ffffff' }}>
             Take Control of Your Safety Today
           </h2>
-          <p style={{ fontSize: '1.15rem', opacity: 0.95, maxWidth: '550px', margin: '0 auto 2rem' }}>
+          <p style={{ fontSize: '1.15rem', opacity: 0.92, maxWidth: '550px', margin: '0 auto 2rem', color: '#ffffff' }}>
             Join SafeHer and equip yourself with an intelligent personal safety system.
           </p>
           <Link 
             to="/register" 
             className="btn" 
             style={{ 
-              background: 'white', 
-              color: 'var(--primary)', 
+              background: '#ffffff', 
+              color: '#1e3a5f', 
               width: 'auto', 
               padding: '1rem 2.5rem', 
               fontSize: '1.1rem', 
               fontWeight: 700,
-              boxShadow: '0 10px 30px rgba(0,0,0,0.2)'
+              boxShadow: '0 10px 28px rgba(0, 0, 0, 0.22)'
             }}
           >
             Create Your Free Account

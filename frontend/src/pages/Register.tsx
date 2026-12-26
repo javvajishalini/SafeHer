@@ -74,13 +74,13 @@ export const Register: React.FC = () => {
           <div style={{ 
             width: '56px', 
             height: '56px', 
-            borderRadius: '16px', 
+            borderRadius: '14px', 
             background: 'var(--primary-gradient)', 
             color: 'white', 
             display: 'inline-flex', 
             alignItems: 'center', 
             justifyContent: 'center',
-            boxShadow: '0 8px 25px rgba(99, 102, 241, 0.35)',
+            boxShadow: '0 8px 20px -4px rgba(30, 58, 95, 0.35)',
             marginBottom: '1rem'
           }}>
             <Shield size={28} />
@@ -95,9 +95,9 @@ export const Register: React.FC = () => {
 
         {error && (
           <div style={{ 
-            background: 'rgba(239, 68, 68, 0.12)', 
-            color: '#ef4444', 
-            border: '1px solid rgba(239, 68, 68, 0.3)', 
+            background: 'var(--danger-soft)', 
+            color: 'var(--error)', 
+            border: '1px solid var(--danger-border)', 
             padding: '0.85rem 1rem', 
             borderRadius: '12px', 
             marginBottom: '1.5rem',
