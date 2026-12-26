@@ -26,7 +26,7 @@ export const IncidentReports: React.FC = () => {
   const [formData, setFormData] = useState({
     incidentType: 'HARASSMENT',
     description: '',
-    location: '',
+    locationText: '',
     incidentDate: new Date().toISOString().split('T')[0],
     incidentTime: new Date().toTimeString().slice(0, 5)
   });
@@ -60,14 +60,20 @@ export const IncidentReports: React.FC = () => {
     setSuccess('');
 
     try {
-      await reportService.createReport(formData);
+      await reportService.createReport({
+        incidentType: formData.incidentType,
+        description: formData.description,
+        location: formData.locationText.trim() ? { address: formData.locationText.trim() } : undefined,
+        incidentDate: formData.incidentDate,
+        incidentTime: formData.incidentTime
+      });
       setSuccess('Incident report recorded successfully.');
       toastSuccess('Incident report submitted and recorded successfully.');
       setShowModal(false);
       setFormData({
         incidentType: 'HARASSMENT',
         description: '',
-        location: '',
+        locationText: '',
         incidentDate: new Date().toISOString().split('T')[0],
         incidentTime: new Date().toTimeString().slice(0, 5)
       });
@@ -183,10 +189,10 @@ export const IncidentReports: React.FC = () => {
                 {r.description}
               </p>
 
-              {r.location && (
+              {(r.location?.address || (typeof r.location === 'string' && r.location)) && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
                   <MapPin size={16} color="var(--primary)" />
-                  <span>Location: {r.location}</span>
+                  <span>Location: {typeof r.location === 'string' ? r.location : r.location.address}</span>
                 </div>
               )}
 
@@ -252,8 +258,8 @@ export const IncidentReports: React.FC = () => {
                   type="text" 
                   className="input-field" 
                   placeholder="e.g. Metro Station Gate 3, MG Road"
-                  value={formData.location}
-                  onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                  value={formData.locationText}
+                  onChange={(e) => setFormData({ ...formData, locationText: e.target.value })}
                 />
               </div>
 

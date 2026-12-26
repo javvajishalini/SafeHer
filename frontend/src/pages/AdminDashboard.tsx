@@ -2,17 +2,17 @@ import React, { useEffect, useState } from 'react';
 import { adminService, type AdminStats } from '../services/admin.service';
 import { reportService, type IncidentReport } from '../services/report.service';
 import { useToast } from '../context/ToastContext';
-import { 
-  ShieldAlert, 
-  Users, 
-  Activity, 
-  BookOpen, 
-  FileText, 
-  Server, 
-  Radio, 
-  CheckCircle, 
-  Clock, 
-  AlertTriangle, 
+import {
+  ShieldAlert,
+  Users,
+  Activity,
+  BookOpen,
+  FileText,
+  Server,
+  Radio,
+  CheckCircle,
+  Clock,
+  AlertTriangle,
   Database,
   Cpu,
   RefreshCw,
@@ -81,7 +81,7 @@ export const AdminDashboard: React.FC = () => {
     }
   };
 
-  const filteredUsers = users.filter(u => 
+  const filteredUsers = users.filter(u =>
     u.fullName?.toLowerCase().includes(searchUser.toLowerCase()) ||
     u.email?.toLowerCase().includes(searchUser.toLowerCase()) ||
     u.phoneNumber?.toLowerCase().includes(searchUser.toLowerCase())
@@ -89,7 +89,7 @@ export const AdminDashboard: React.FC = () => {
 
   return (
     <div className="animate-fade-in" style={{ padding: '2rem 1.5rem', maxWidth: '1250px', margin: '0 auto' }}>
-      
+
       {/* Header Banner */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
         <div>
@@ -105,10 +105,10 @@ export const AdminDashboard: React.FC = () => {
           </p>
         </div>
 
-        <button 
-          onClick={loadData} 
+        <button
+          onClick={loadData}
           disabled={loading}
-          className="btn" 
+          className="btn"
           style={{ width: 'auto', gap: '0.5rem', background: 'var(--card-bg)', border: 'var(--glass-border)' }}
         >
           <RefreshCw size={16} className={loading ? 'animate-spin' : ''} /> Refresh Telemetry
@@ -256,9 +256,9 @@ export const AdminDashboard: React.FC = () => {
             <h3 style={{ fontSize: '1.3rem', fontWeight: 700, margin: 0 }}>Registered User Directory</h3>
             <div style={{ position: 'relative', width: '300px' }}>
               <Search size={16} color="var(--text-muted)" style={{ position: 'absolute', left: '0.85rem', top: '50%', transform: 'translateY(-50%)' }} />
-              <input 
-                type="text" 
-                className="input-field" 
+              <input
+                type="text"
+                className="input-field"
                 placeholder="Search by name, email, phone..."
                 value={searchUser}
                 onChange={e => setSearchUser(e.target.value)}
@@ -303,9 +303,9 @@ export const AdminDashboard: React.FC = () => {
                         </span>
                       </td>
                       <td>
-                        <button 
+                        <button
                           onClick={() => handleToggleUserStatus(u.id, u.accountStatus || 'ACTIVE')}
-                          className="btn" 
+                          className="btn"
                           style={{ width: 'auto', padding: '0.35rem 0.85rem', fontSize: '0.8rem', background: u.accountStatus === 'ACTIVE' ? 'var(--danger-soft)' : 'var(--success-soft)', color: u.accountStatus === 'ACTIVE' ? 'var(--error)' : 'var(--success)', border: 'none', borderRadius: '8px' }}
                         >
                           {u.accountStatus === 'ACTIVE' ? 'Disable Account' : 'Activate'}
@@ -393,9 +393,9 @@ export const AdminDashboard: React.FC = () => {
                     {r.description}
                   </p>
 
-                  {r.location && (
+                  {(r.location?.address || (typeof r.location === 'string' && r.location)) && (
                     <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>
-                      📍 Location: {r.location}
+                      📍 Location: {typeof r.location === 'string' ? r.location : r.location.address}
                     </div>
                   )}
 

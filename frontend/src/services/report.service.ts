@@ -1,10 +1,16 @@
 import api from './api';
 
+export interface ReportLocation {
+  address?: string;
+  latitude?: number;
+  longitude?: number;
+}
+
 export interface IncidentReport {
   id: number;
   incidentType: string;
   description: string;
-  location?: string;
+  location?: ReportLocation;
   latitude?: number;
   longitude?: number;
   incidentDate: string;
