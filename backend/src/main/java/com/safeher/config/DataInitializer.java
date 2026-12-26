@@ -3,6 +3,7 @@ package com.safeher.config;
 import com.safeher.model.*;
 import com.safeher.repository.EmergencyContactRepository;
 import com.safeher.repository.SafetyTipRepository;
+import com.safeher.repository.SafetyZoneRepository;
 import com.safeher.repository.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,17 +21,20 @@ public class DataInitializer implements CommandLineRunner {
     private final UserRepository userRepository;
     private final EmergencyContactRepository contactRepository;
     private final SafetyTipRepository safetyTipRepository;
+    private final SafetyZoneRepository safetyZoneRepository;
     private final PasswordEncoder passwordEncoder;
 
     public DataInitializer(
             UserRepository userRepository,
             EmergencyContactRepository contactRepository,
             SafetyTipRepository safetyTipRepository,
+            SafetyZoneRepository safetyZoneRepository,
             PasswordEncoder passwordEncoder
     ) {
         this.userRepository = userRepository;
         this.contactRepository = contactRepository;
         this.safetyTipRepository = safetyTipRepository;
+        this.safetyZoneRepository = safetyZoneRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -38,6 +42,7 @@ public class DataInitializer implements CommandLineRunner {
     public void run(String... args) {
         seedUsersAndContacts();
         seedSafetyTips();
+        seedSafetyZones();
     }
 
     private void seedUsersAndContacts() {
@@ -126,5 +131,44 @@ public class DataInitializer implements CommandLineRunner {
             safetyTipRepository.saveAll(List.of(tip1, tip2, tip3, tip4));
             log.info("Seeded initial safety tips.");
         }
+    }
+
+    private void seedSafetyZones() {
+        if (safetyZoneRepository.count() == 0) {
+            List<SafetyZone> zones = List.of(
+                    buildZone("Hyderabad Women's Safety Police Post", "POLICE_POST", 17.385044, 78.486671, 800,
+                            "Hyderabad", "Abids Main Junction", "112", "24/7"),
+                    buildZone("Madhapur 24x7 Safe Pharmacy & Refuge", "SAFE_BUSINESS", 17.448294, 78.391487, 500,
+                            "Hyderabad", "Hitech City Road, Madhapur", "+91-40-23110099", "24/7"),
+                    buildZone("Gachibowli Tech Park Institutional Security", "INSTITUTIONAL_SECURITY", 17.440081, 78.348915, 700,
+                            "Hyderabad", "Financial District Gate 1", "+91-40-44551091", "24/7"),
+                    buildZone("Outer Ring Service Lane Caution Corridor", "CAUTION_CORRIDOR", 17.412600, 78.419200, 900,
+                            "Hyderabad", "Low-lighting bypass stretch", null, "20:00 - 05:30"),
+                    buildZone("Kurnool Town Women's Help Desk", "POLICE_POST", 15.828126, 78.037279, 900,
+                            "Kurnool", "Raj Vihar Circle", "1091", "24/7"),
+                    buildZone("Bengaluru Indiranagar Metro Security Desk", "INSTITUTIONAL_SECURITY", 12.978369, 77.640836, 650,
+                            "Bengaluru", "100 Feet Road Metro Station", "112", "05:00 - 23:30")
+            );
+            safetyZoneRepository.saveAll(zones);
+            log.info("Seeded {} verified safety zones and caution corridors.", zones.size());
+        }
+    }
+
+    private SafetyZone buildZone(
+            String name, String type, double lat, double lng, int radiusMeters,
+            String city, String address, String phone, String hours) {
+        SafetyZone z = new SafetyZone();
+        z.setName(name);
+        z.setZoneType(type);
+        z.setLatitude(lat);
+        z.setLongitude(lng);
+        z.setRadiusMeters(radiusMeters);
+        z.setCity(city);
+        z.setAddress(address);
+        z.setContactPhone(phone);
+        z.setOperatingHours(hours);
+        z.setVerified(true);
+        z.setDescription("Verified " + type.replace('_', ' ').toLowerCase() + " zone in " + city);
+        return z;
     }
 }

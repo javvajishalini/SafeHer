@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { journeyService, JourneyStatus, type Journey, type CreateJourneyRequest } from '../services/journey.service';
 import { sosService } from '../services/sos.service';
+import { safetyZoneService, type SafetyZoneCheckResult } from '../services/safetyzone.service';
 import { useToast } from '../context/ToastContext';
 import { JourneyList } from '../components/journey/JourneyList';
 import { JourneyForm } from '../components/journey/JourneyForm';
@@ -43,6 +44,7 @@ export const JourneyPage: React.FC = () => {
   const [showArrivalModal, setShowArrivalModal] = useState(false);
   const [sendSafeArrivalNotice, setSendSafeArrivalNotice] = useState(true);
   const [blackBoxJourneyId, setBlackBoxJourneyId] = useState<number | null>(null);
+  const [zoneCheck, setZoneCheck] = useState<SafetyZoneCheckResult | null>(null);
 
   const trackingIntervalRef = useRef<number | null>(null);
   const countdownIntervalRef = useRef<number | null>(null);
@@ -141,6 +143,14 @@ export const JourneyPage: React.FC = () => {
             });
             setActiveJourney(updated);
             setTrackingStatus(`GPS synchronized at ${new Date().toLocaleTimeString()} (accuracy: ±${Math.round(pos.coords.accuracy)}m)`);
+            safetyZoneService.checkProximity(lat, lng)
+              .then((check) => {
+                setZoneCheck(check);
+                if (check.cautionAlerts.length > 0) {
+                  warning(`Entered Caution Corridor: ${check.cautionAlerts[0].name}`);
+                }
+              })
+              .catch(() => { /* quiet fallback */ });
           } catch (err) {
             setTrackingStatus('Location broadcast failed temporarily.');
           }
@@ -481,6 +491,49 @@ export const JourneyPage: React.FC = () => {
               height="340px"
             />
           </div>
+
+          {/* SAFETY ZONE GEOFENCE ALERT & NEARBY SAFE HAVENS */}
+          {zoneCheck && (zoneCheck.insideZones.length > 0 || zoneCheck.nearbySafeHavens.length > 0) && (
+            <div style={{
+              marginBottom: '1.5rem',
+              padding: '1.1rem 1.25rem',
+              borderRadius: '12px',
+              background: zoneCheck.alertLevel === 'CAUTION'
+                ? 'var(--danger-soft)'
+                : zoneCheck.alertLevel === 'SAFE_HAVEN'
+                  ? 'var(--success-soft)'
+                  : 'var(--bg-secondary)',
+              border: zoneCheck.alertLevel === 'CAUTION'
+                ? '1px solid var(--danger-border)'
+                : zoneCheck.alertLevel === 'SAFE_HAVEN'
+                  ? '1px solid var(--success-border)'
+                  : '1px solid var(--border-color)'
+            }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                <strong style={{ color: zoneCheck.alertLevel === 'CAUTION' ? 'var(--error)' : 'var(--primary)', fontSize: '0.95rem' }}>
+                  {zoneCheck.alertLevel === 'CAUTION'
+                    ? `⚠️ Caution Corridor Alert (${zoneCheck.cautionAlerts.map(z => z.name).join(', ')})`
+                    : zoneCheck.alertLevel === 'SAFE_HAVEN'
+                      ? `🛡️ Inside Verified Safe Zone (${zoneCheck.insideZones.map(z => z.name).join(', ')})`
+                      : '🛡️ Nearby Verified Safe Havens & Security Posts'}
+                </strong>
+              </div>
+              {zoneCheck.nearbySafeHavens.length > 0 && (
+                <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                  {zoneCheck.nearbySafeHavens.map((h) => (
+                    <div key={h.id} style={{ fontSize: '0.82rem', background: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0.45rem 0.75rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <span><strong>{h.name}</strong> ({h.distanceMeters}m)</span>
+                      {h.contactPhone && (
+                        <a href={`tel:${h.contactPhone}`} style={{ color: 'var(--primary)', fontWeight: 700, textDecoration: 'none' }}>
+                          Call {h.contactPhone}
+                        </a>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
 
           {/* ROUTE METRICS */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', padding: '1.25rem', background: 'var(--bg-secondary)', borderRadius: '12px', marginBottom: '1.5rem' }}>

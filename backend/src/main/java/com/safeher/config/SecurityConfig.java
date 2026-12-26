@@ -51,6 +51,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/safety-tips/**").permitAll()
                 .requestMatchers("/api/emergency-services/**").permitAll()
                 .requestMatchers("/api/journeys/track/**").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/safety-zones/**").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )

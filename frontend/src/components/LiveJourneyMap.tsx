@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MapPin, Navigation, Compass, AlertCircle } from 'lucide-react';
+import { safetyZoneService, type SafetyZone } from '../services/safetyzone.service';
 
 declare const L: any; // Loaded via index.html Leaflet script
 
@@ -15,6 +16,7 @@ export interface LiveJourneyMapProps {
   destCoords?: [number, number];        // [lat, lng]
   currentCoords?: [number, number];     // [lat, lng] (live GPS)
   breadcrumbs?: MapBreadcrumb[];
+  showSafetyZones?: boolean;
   startAddress?: string;
   destAddress?: string;
   interactive?: boolean;                // Allows clicking on map to pick destination
@@ -27,6 +29,7 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
   destCoords,
   currentCoords,
   breadcrumbs,
+  showSafetyZones = true,
   startAddress = 'Starting Location',
   destAddress = 'Destination',
   interactive = false,
@@ -40,10 +43,56 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
   const startMarkerRef = useRef<any>(null);
   const destMarkerRef = useRef<any>(null);
   const trailLayerRef = useRef<any>(null);
+  const safetyZoneLayerRef = useRef<any>(null);
+  const [safetyZones, setSafetyZones] = useState<SafetyZone[]>([]);
 
   const [routeStats, setRouteStats] = useState<{ distanceKm: string; durationMins: number } | null>(null);
   const [loadingRoute, setLoadingRoute] = useState<boolean>(false);
   const [routeError, setRouteError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!showSafetyZones) return;
+    safetyZoneService.listZones()
+      .then((zones) => setSafetyZones(zones))
+      .catch(() => { /* quiet fallback */ });
+  }, [showSafetyZones]);
+
+  // Render Safety Zone Geofence Circles
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || typeof L === 'undefined') return;
+
+    if (safetyZoneLayerRef.current) {
+      map.removeLayer(safetyZoneLayerRef.current);
+      safetyZoneLayerRef.current = null;
+    }
+
+    if (!showSafetyZones || safetyZones.length === 0) return;
+
+    const layer = L.layerGroup();
+    safetyZones.forEach((zone) => {
+      const isCaution = zone.zoneType === 'CAUTION_CORRIDOR' || zone.zoneType === 'HIGH_RISK';
+      const stroke = isCaution ? '#b4232c' : '#1b7a4b';
+      const fill = isCaution ? '#b4232c' : '#1b7a4b';
+      const circle = L.circle([zone.latitude, zone.longitude], {
+        radius: zone.radiusMeters || 500,
+        color: stroke,
+        fillColor: fill,
+        fillOpacity: isCaution ? 0.14 : 0.1,
+        weight: 1.5,
+        dashArray: isCaution ? '5, 5' : undefined
+      });
+      circle.bindPopup(
+        `<strong>${isCaution ? '⚠️' : '🛡️'} ${zone.name}</strong><br/>` +
+        `Type: ${zone.zoneType.replace('_', ' ')}<br/>` +
+        `${zone.address ? `${zone.address}<br/>` : ''}` +
+        `${zone.contactPhone ? `Tel: ${zone.contactPhone}` : `Hours: ${zone.operatingHours || 'Always'}`}`
+      );
+      circle.addTo(layer);
+    });
+    layer.addTo(map);
+    safetyZoneLayerRef.current = layer;
+  }, [safetyZones, showSafetyZones]);
 
   // Initialize Map
   useEffect(() => {

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import type { CreateJourneyRequest } from '../../services/journey.service';
 import { contactService } from '../../services/contact.service';
+import { safetyZoneService, type RouteSafetyScoreResult } from '../../services/safetyzone.service';
 import { LiveJourneyMap } from '../LiveJourneyMap';
 import { 
   Clock, 
@@ -58,6 +59,26 @@ export const JourneyForm: React.FC<JourneyFormProps> = ({ initialData, onSubmit,
   // Address search state for destination
   const [searchQuery, setSearchQuery] = useState(initialData?.destination?.address || '');
   const [suggestions, setSuggestions] = useState<AddressSuggestion[]>([]);
+  const [routeScore, setRouteScore] = useState<RouteSafetyScoreResult | null>(null);
+
+  useEffect(() => {
+    const sLat = formData.startLocation.latitude;
+    const sLng = formData.startLocation.longitude;
+    const dLat = formData.destination.latitude;
+    const dLng = formData.destination.longitude;
+    if (sLat != null && sLng != null && dLat != null && dLng != null) {
+      safetyZoneService.scoreRoute(sLat, sLng, dLat, dLng)
+        .then(setRouteScore)
+        .catch(() => setRouteScore(null));
+    } else {
+      setRouteScore(null);
+    }
+  }, [
+    formData.startLocation.latitude,
+    formData.startLocation.longitude,
+    formData.destination.latitude,
+    formData.destination.longitude
+  ]);
   const [isSearching, setIsSearching] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
 
@@ -534,6 +555,59 @@ export const JourneyForm: React.FC<JourneyFormProps> = ({ initialData, onSubmit,
             </div>
           )}
         </div>
+
+        {/* SAFE ROUTE PLANNING SCORE CARD */}
+        {routeScore && (
+          <div style={{
+            background: routeScore.rating === 'CAUTION'
+              ? 'var(--danger-soft)'
+              : routeScore.rating === 'SAFE'
+                ? 'var(--success-soft)'
+                : 'var(--warning-soft)',
+            border: routeScore.rating === 'CAUTION'
+              ? '1px solid var(--danger-border)'
+              : routeScore.rating === 'SAFE'
+                ? '1px solid var(--success-border)'
+                : '1px solid var(--warning-border)',
+            borderRadius: '12px',
+            padding: '1.15rem',
+            marginBottom: '1.25rem'
+          }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.45rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 800, color: 'var(--text-main)' }}>
+                <Shield size={17} color={routeScore.rating === 'CAUTION' ? 'var(--error)' : 'var(--success)'} />
+                Safe Route Corridor Assessment: {routeScore.safetyScore}/100 ({routeScore.rating})
+              </div>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)' }}>
+                {routeScore.safeHavensCount} Safe Haven(s) • {routeScore.cautionZonesCount} Caution Zone(s)
+              </span>
+            </div>
+            <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--text-main)' }}>{routeScore.recommendation}</p>
+            {routeScore.corridorZones.length > 0 && (
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.65rem' }}>
+                {routeScore.corridorZones.map((cz) => {
+                  const isCaution = cz.zoneType === 'CAUTION_CORRIDOR' || cz.zoneType === 'HIGH_RISK';
+                  return (
+                    <span
+                      key={cz.id}
+                      style={{
+                        fontSize: '0.75rem',
+                        fontWeight: 700,
+                        padding: '0.2rem 0.6rem',
+                        borderRadius: '9999px',
+                        background: 'var(--card-bg)',
+                        color: isCaution ? 'var(--error)' : 'var(--success)',
+                        border: isCaution ? '1px solid var(--danger-border)' : '1px solid var(--success-border)'
+                      }}
+                    >
+                      {isCaution ? '⚠️' : '🛡️'} {cz.name} ({cz.distanceMeters}m)
+                    </span>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* JOURNEY SUMMARY (Requirement 20) */}
         <div style={{
