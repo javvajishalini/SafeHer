@@ -95,9 +95,9 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
       maxWidth: '900px',
       margin: '0 auto 2.5rem',
       padding: '2.5rem 2rem',
-      border: '2px solid #ef4444',
-      background: 'linear-gradient(180deg, rgba(239, 68, 68, 0.08) 0%, rgba(15, 23, 42, 0.02) 100%)',
-      boxShadow: '0 12px 50px rgba(239, 68, 68, 0.25)',
+      border: '2px solid var(--error)',
+      background: 'linear-gradient(180deg, var(--danger-soft) 0%, var(--card-bg) 100%)',
+      boxShadow: 'var(--danger-glow)',
       borderRadius: '20px'
     }}>
       {/* Header Banner */}
@@ -107,11 +107,12 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
             width: '56px',
             height: '56px',
             borderRadius: '50%',
-            background: 'rgba(239, 68, 68, 0.2)',
+            background: 'var(--danger-soft)',
+            border: '1px solid var(--danger-border)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#ef4444',
+            color: 'var(--error)',
             animation: 'pulse 1.5s infinite'
           }}>
             <ShieldAlert size={34} />
@@ -119,7 +120,7 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
               <span style={{
-                background: incident.sosType === 'SILENT' ? '#8b5cf6' : incident.sosType === 'VOICE' ? '#06b6d4' : incident.sosType === 'SHAKE' ? '#f97316' : incident.sosType === 'HIDDEN' ? '#6366f1' : '#ef4444',
+                background: incident.sosType === 'SILENT' ? 'var(--accent)' : incident.sosType === 'VOICE' ? 'var(--info)' : incident.sosType === 'SHAKE' ? 'var(--warning)' : incident.sosType === 'HIDDEN' ? 'var(--primary)' : 'var(--danger)',
                 color: '#ffffff',
                 fontSize: '0.8rem',
                 fontWeight: 900,
@@ -140,7 +141,7 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
                 Incident #{incident.id}
               </span>
             </div>
-            <h1 style={{ fontSize: '1.8rem', fontWeight: 900, color: incident.sosType === 'SILENT' ? '#8b5cf6' : incident.sosType === 'VOICE' ? '#06b6d4' : incident.sosType === 'SHAKE' ? '#f97316' : incident.sosType === 'HIDDEN' ? '#6366f1' : '#ef4444', margin: '0.3rem 0 0' }}>
+            <h1 style={{ fontSize: '1.8rem', fontWeight: 900, color: incident.sosType === 'SILENT' ? 'var(--accent)' : incident.sosType === 'VOICE' ? 'var(--info)' : incident.sosType === 'SHAKE' ? 'var(--warning)' : incident.sosType === 'HIDDEN' ? 'var(--primary)' : 'var(--error)', margin: '0.3rem 0 0' }}>
               {incident.sosType === 'SILENT' && 'Stealth Emergency Beacon Active'}
               {incident.sosType === 'VOICE' && 'Voice-Activated Distress Alert Active'}
               {incident.sosType === 'SHAKE' && 'Shake-Activated Distress Alert Active'}
@@ -163,22 +164,22 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
           textAlign: 'right',
           padding: '0.75rem 1.25rem',
           borderRadius: '12px',
-          background: 'rgba(239, 68, 68, 0.1)',
-          border: '1px solid rgba(239, 68, 68, 0.3)'
+          background: 'var(--danger-soft)',
+          border: '1px solid var(--danger-border)'
         }}>
-          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#ef4444', textTransform: 'uppercase' }}>Activated At</div>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--error)', textTransform: 'uppercase' }}>Activated At</div>
           <div style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--text-main)', fontFamily: 'monospace' }}>
             {formattedTime}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#10b981', fontWeight: 700 }}>STATUS: ACTIVE</div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--success)', fontWeight: 700 }}>STATUS: ACTIVE</div>
         </div>
       </div>
 
       {/* ACTIVE JOURNEY ALERT CONTEXT */}
       {incident.activeJourney && (
         <div style={{
-          background: 'rgba(99, 102, 241, 0.1)',
-          border: '1px solid rgba(99, 102, 241, 0.3)',
+          background: 'var(--primary-soft)',
+          border: '1px solid var(--primary-border)',
           borderRadius: '12px',
           padding: '1rem 1.25rem',
           marginBottom: '1.75rem',
@@ -199,7 +200,7 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
       {/* LOCATION SECTION & MAP */}
       <div style={{ marginBottom: '2rem' }}>
         <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
-          <MapPin size={18} color="#ef4444" /> Distress Location Coordinates
+          <MapPin size={18} color="var(--error)" /> Distress Location Coordinates
         </h3>
 
         {hasCoords ? (
@@ -220,7 +221,7 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
               </div>
               <div>
                 <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem', fontWeight: 600 }}>ACCURACY</span>
-                <div style={{ fontWeight: 700, color: '#10b981' }}>±{incident.accuracy ? Math.round(incident.accuracy) : 10} meters</div>
+                <div style={{ fontWeight: 700, color: 'var(--success)' }}>±{incident.accuracy ? Math.round(incident.accuracy) : 10} meters</div>
               </div>
               <div>
                 <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem', fontWeight: 600 }}>MAP LINK</span>
@@ -233,7 +234,7 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
             </div>
           </div>
         ) : (
-          <div style={{ padding: '1.5rem', background: 'rgba(239, 68, 68, 0.1)', borderRadius: '12px', border: '1px solid rgba(239, 68, 68, 0.3)', color: '#ef4444' }}>
+          <div style={{ padding: '1.5rem', background: 'var(--danger-soft)', borderRadius: '12px', border: '1px solid var(--danger-border)', color: 'var(--error)' }}>
             <AlertTriangle size={20} style={{ marginBottom: '0.4rem' }} />
             <div><strong>Location access unavailable:</strong> GPS permission was denied or timed out. Emergency notifications were dispatched to contacts with a distress notice.</div>
           </div>
@@ -253,10 +254,8 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
           {/* Universal Police Emergency 112 */}
           <a
             href="tel:112"
-            className="btn"
+            className="btn btn-danger"
             style={{
-              background: '#b91c1c',
-              color: '#ffffff',
               padding: '0.9rem 1.25rem',
               borderRadius: '12px',
               fontWeight: 800,
@@ -264,8 +263,7 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
               alignItems: 'center',
               justifyContent: 'center',
               gap: '0.5rem',
-              textDecoration: 'none',
-              boxShadow: '0 4px 15px rgba(185, 28, 28, 0.3)'
+              textDecoration: 'none'
             }}
           >
             <PhoneCall size={20} /> CALL 112 (POLICE)
@@ -276,7 +274,7 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
             href="tel:1091"
             className="btn"
             style={{
-              background: '#e11d48',
+              background: '#881337',
               color: '#ffffff',
               padding: '0.9rem 1.25rem',
               borderRadius: '12px',
@@ -297,10 +295,8 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
               <a
                 key={contact.id}
                 href={contact.phoneNumber ? `tel:${contact.phoneNumber}` : '#'}
-                className="btn"
+                className="btn btn-primary"
                 style={{
-                  background: 'var(--primary)',
-                  color: '#ffffff',
                   padding: '0.9rem 1.25rem',
                   borderRadius: '12px',
                   fontWeight: 800,
@@ -308,8 +304,7 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '0.5rem',
-                  textDecoration: 'none',
-                  boxShadow: '0 4px 15px rgba(99, 102, 241, 0.3)'
+                  textDecoration: 'none'
                 }}
               >
                 <PhoneCall size={18} /> CALL {contact.name.toUpperCase()} {contact.relationship ? `(${contact.relationship.toUpperCase()})` : ''}
@@ -357,11 +352,11 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
                   padding: '0.6rem 0.85rem',
                   borderRadius: '8px',
                   background: 'var(--card-bg)',
-                  border: isSent ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(239, 68, 68, 0.3)',
+                  border: isSent ? '1px solid var(--success-border)' : '1px solid var(--danger-border)',
                   fontSize: '0.85rem'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    {n.type === 'EMAIL' ? <Mail size={16} color="var(--primary)" /> : <PhoneCall size={16} color="#10b981" />}
+                    {n.type === 'EMAIL' ? <Mail size={16} color="var(--primary)" /> : <PhoneCall size={16} color="var(--success)" />}
                     <span style={{ fontWeight: 600, color: 'var(--text-main)' }}>{n.type} to {n.recipient}</span>
                     <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>({n.provider || 'Provider'})</span>
                   </div>
@@ -372,13 +367,13 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
                       borderRadius: '9999px',
                       fontSize: '0.75rem',
                       fontWeight: 700,
-                      background: isSent ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                      color: isSent ? '#10b981' : '#ef4444'
+                      background: isSent ? 'var(--success-soft)' : 'var(--danger-soft)',
+                      color: isSent ? 'var(--success)' : 'var(--error)'
                     }}>
                       {n.status}
                     </span>
                     {n.errorMessage && (
-                      <span style={{ fontSize: '0.75rem', color: '#ef4444', maxWidth: '250px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={n.errorMessage}>
+                      <span style={{ fontSize: '0.75rem', color: 'var(--error)', maxWidth: '250px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={n.errorMessage}>
                         {n.errorMessage}
                       </span>
                     )}
@@ -416,10 +411,8 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
           type="button"
           onClick={handleResolve}
           disabled={resolving}
-          className="btn"
+          className="btn btn-success"
           style={{
-            background: '#10b981',
-            color: '#ffffff',
             padding: '0.85rem 2rem',
             borderRadius: '10px',
             fontWeight: 800,
@@ -427,8 +420,7 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.5rem',
-            width: 'auto',
-            boxShadow: '0 4px 15px rgba(16, 185, 129, 0.35)'
+            width: 'auto'
           }}
         >
           <CheckCircle size={20} /> I Am Safe / Resolve SOS

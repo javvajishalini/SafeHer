@@ -429,7 +429,7 @@ export const Dashboard: React.FC = () => {
       {/* Top Welcome & Safety Status Bar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1.25rem', marginBottom: '2.5rem' }}>
         <div>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(99, 102, 241, 0.08)', color: 'var(--primary)', padding: '0.35rem 0.85rem', borderRadius: '9999px', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.65rem', border: '1px solid rgba(99, 102, 241, 0.2)' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'var(--primary-soft)', color: 'var(--primary)', padding: '0.35rem 0.85rem', borderRadius: '9999px', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.65rem', border: '1px solid var(--primary-border)' }}>
             <ShieldCheck size={15} /> SafeHer Personal Safety &amp; Emergency Hub
           </div>
           <h1 style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--text-main)', letterSpacing: '-0.025em', margin: 0 }}>
@@ -442,14 +442,14 @@ export const Dashboard: React.FC = () => {
 
         {/* Real-Time Telemetry Bar */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.6rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', background: 'var(--card-bg)', backdropFilter: 'blur(20px)', border: 'var(--glass-border)', padding: '0.55rem 1.15rem', borderRadius: '9999px', boxShadow: 'var(--glass-shadow)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', background: 'var(--card-bg)', border: 'var(--glass-border)', padding: '0.55rem 1.15rem', borderRadius: '9999px', boxShadow: 'var(--glass-shadow)' }}>
             <span style={{
               width: '9px',
               height: '9px',
               borderRadius: '50%',
-              backgroundColor: activeSOS ? '#ef4444' : activeJourney ? (isJourneyOverdue ? '#ef4444' : '#3b82f6') : '#10b981',
+              backgroundColor: activeSOS ? 'var(--error)' : activeJourney ? (isJourneyOverdue ? 'var(--error)' : 'var(--info)') : 'var(--success)',
               display: 'inline-block',
-              boxShadow: activeSOS ? '0 0 10px #ef4444' : activeJourney ? '0 0 10px #3b82f6' : '0 0 10px #10b981',
+              boxShadow: activeSOS ? '0 0 8px var(--error)' : activeJourney ? '0 0 8px var(--info)' : '0 0 8px var(--success)',
               animation: 'sosPulse 2s infinite'
             }}></span>
             <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-main)', letterSpacing: '-0.01em' }}>
@@ -464,7 +464,7 @@ export const Dashboard: React.FC = () => {
             <span className="badge badge-primary" style={{ fontSize: '0.75rem', padding: '0.25rem 0.65rem' }}>
               <span className="badge-dot"></span> {activeCount} Armed Contacts
             </span>
-            <span className="badge" style={{ background: 'rgba(139, 92, 246, 0.12)', color: '#8b5cf6', fontSize: '0.75rem', padding: '0.25rem 0.65rem', border: '1px solid rgba(139, 92, 246, 0.25)' }}>
+            <span className="badge" style={{ background: 'var(--accent-soft)', color: 'var(--accent)', fontSize: '0.75rem', padding: '0.25rem 0.65rem', border: '1px solid var(--accent-border)' }}>
               <Sparkles size={11} /> AI Shield Active
             </span>
           </div>
@@ -488,8 +488,8 @@ export const Dashboard: React.FC = () => {
           flexDirection: 'column',
           alignItems: 'center',
           textAlign: 'center',
-          background: 'linear-gradient(180deg, rgba(239, 68, 68, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%)',
-          border: '1px solid rgba(239, 68, 68, 0.25)',
+          background: 'linear-gradient(180deg, var(--danger-soft) 0%, var(--card-bg) 100%)',
+          border: '1px solid var(--danger-border)',
           padding: '3rem 2rem',
           borderRadius: '20px'
         }}>
@@ -524,7 +524,7 @@ export const Dashboard: React.FC = () => {
           </button>
 
           {/* SECONDARY SOS MODE BUTTONS */}
-          <div style={{ display: 'flex', gap: '0.85rem', marginTop: '1.25rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.35rem', flexWrap: 'wrap', justifyContent: 'center' }}>
             {/* Silent / Discreet SOS */}
             <button
               id="sos-silent-btn"
@@ -537,16 +537,16 @@ export const Dashboard: React.FC = () => {
               title="Silent/Discreet SOS – no visible alarm, covert alert"
               style={{
                 display: 'flex', alignItems: 'center', gap: '0.5rem',
-                background: 'rgba(139, 92, 246, 0.12)',
-                color: '#8b5cf6',
-                border: '1px solid rgba(139, 92, 246, 0.4)',
-                borderRadius: '12px',
-                padding: '0.7rem 1.25rem',
+                background: 'var(--accent-soft)',
+                color: 'var(--accent)',
+                border: '1px solid var(--accent-border)',
+                borderRadius: '10px',
+                padding: '0.68rem 1.2rem',
                 fontSize: '0.88rem',
                 fontWeight: 700,
                 cursor: 'pointer',
                 transition: 'all 0.2s',
-                letterSpacing: '0.3px'
+                letterSpacing: '0.2px'
               }}
             >
               <EyeOff size={16} />
@@ -566,16 +566,16 @@ export const Dashboard: React.FC = () => {
               title="Voice SOS – hands-free distress alert"
               style={{
                 display: 'flex', alignItems: 'center', gap: '0.5rem',
-                background: isVoiceGuardActive ? 'rgba(6, 182, 212, 0.25)' : 'rgba(6, 182, 212, 0.12)',
-                color: '#06b6d4',
-                border: isVoiceGuardActive ? '1px solid #06b6d4' : '1px solid rgba(6, 182, 212, 0.4)',
-                borderRadius: '12px',
-                padding: '0.7rem 1.25rem',
+                background: 'var(--info-soft)',
+                color: 'var(--info)',
+                border: isVoiceGuardActive ? '1.5px solid var(--info)' : '1px solid var(--info-border)',
+                borderRadius: '10px',
+                padding: '0.68rem 1.2rem',
                 fontSize: '0.88rem',
                 fontWeight: 700,
                 cursor: 'pointer',
                 transition: 'all 0.2s',
-                letterSpacing: '0.3px'
+                letterSpacing: '0.2px'
               }}
             >
               <Mic size={16} />
@@ -589,17 +589,17 @@ export const Dashboard: React.FC = () => {
               title="Voice Guard continuously listens for 'Help SafeHer' keyword"
               style={{
                 display: 'flex', alignItems: 'center', gap: '0.45rem',
-                background: isVoiceGuardActive ? 'rgba(6, 182, 212, 0.2)' : 'rgba(255, 255, 255, 0.04)',
-                color: isVoiceGuardActive ? '#06b6d4' : 'var(--text-muted)',
-                border: '1px solid rgba(6, 182, 212, 0.35)',
-                borderRadius: '12px',
-                padding: '0.7rem 1rem',
+                background: isVoiceGuardActive ? 'var(--info-soft)' : 'var(--bg-secondary)',
+                color: isVoiceGuardActive ? 'var(--info)' : 'var(--text-muted)',
+                border: isVoiceGuardActive ? '1px solid var(--info-border)' : '1px solid var(--border-color)',
+                borderRadius: '10px',
+                padding: '0.68rem 1rem',
                 fontSize: '0.82rem',
                 fontWeight: 600,
                 cursor: 'pointer'
               }}
             >
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: isVoiceGuardActive ? '#06b6d4' : '#6b7280', display: 'inline-block' }}></span>
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: isVoiceGuardActive ? 'var(--info)' : 'var(--text-muted)', display: 'inline-block' }}></span>
               {isVoiceGuardActive ? 'Voice Guard Active' : 'Listen for "Help"'}
             </button>
 
@@ -616,16 +616,16 @@ export const Dashboard: React.FC = () => {
               title="Shake SOS – physical motion distress signal"
               style={{
                 display: 'flex', alignItems: 'center', gap: '0.5rem',
-                background: isShakeGuardActive ? 'rgba(249, 115, 22, 0.25)' : 'rgba(249, 115, 22, 0.12)',
-                color: '#f97316',
-                border: isShakeGuardActive ? '1px solid #f97316' : '1px solid rgba(249, 115, 22, 0.4)',
-                borderRadius: '12px',
-                padding: '0.7rem 1.25rem',
+                background: 'var(--warning-soft)',
+                color: 'var(--warning)',
+                border: isShakeGuardActive ? '1.5px solid var(--warning)' : '1px solid var(--warning-border)',
+                borderRadius: '10px',
+                padding: '0.68rem 1.2rem',
                 fontSize: '0.88rem',
                 fontWeight: 700,
                 cursor: 'pointer',
                 transition: 'all 0.2s',
-                letterSpacing: '0.3px'
+                letterSpacing: '0.2px'
               }}
             >
               <Smartphone size={16} />
@@ -639,17 +639,17 @@ export const Dashboard: React.FC = () => {
               title="Detect physical phone shake to auto-trigger SOS"
               style={{
                 display: 'flex', alignItems: 'center', gap: '0.45rem',
-                background: isShakeGuardActive ? 'rgba(249, 115, 22, 0.2)' : 'rgba(255, 255, 255, 0.04)',
-                color: isShakeGuardActive ? '#f97316' : 'var(--text-muted)',
-                border: '1px solid rgba(249, 115, 22, 0.35)',
-                borderRadius: '12px',
-                padding: '0.7rem 1rem',
+                background: isShakeGuardActive ? 'var(--warning-soft)' : 'var(--bg-secondary)',
+                color: isShakeGuardActive ? 'var(--warning)' : 'var(--text-muted)',
+                border: isShakeGuardActive ? '1px solid var(--warning-border)' : '1px solid var(--border-color)',
+                borderRadius: '10px',
+                padding: '0.68rem 1rem',
                 fontSize: '0.82rem',
                 fontWeight: 600,
                 cursor: 'pointer'
               }}
             >
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: isShakeGuardActive ? '#f97316' : '#6b7280', display: 'inline-block' }}></span>
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: isShakeGuardActive ? 'var(--warning)' : 'var(--text-muted)', display: 'inline-block' }}></span>
               {isShakeGuardActive ? 'Shake Guard Active' : 'Shake Sensor'}
             </button>
 
@@ -662,16 +662,16 @@ export const Dashboard: React.FC = () => {
               title="Hidden SOS – disguised covert interface"
               style={{
                 display: 'flex', alignItems: 'center', gap: '0.5rem',
-                background: 'rgba(99, 102, 241, 0.12)',
-                color: '#6366f1',
-                border: '1px solid rgba(99, 102, 241, 0.4)',
-                borderRadius: '12px',
-                padding: '0.7rem 1.25rem',
+                background: 'var(--primary-soft)',
+                color: 'var(--primary)',
+                border: '1px solid var(--primary-border)',
+                borderRadius: '10px',
+                padding: '0.68rem 1.2rem',
                 fontSize: '0.88rem',
                 fontWeight: 700,
                 cursor: 'pointer',
                 transition: 'all 0.2s',
-                letterSpacing: '0.3px'
+                letterSpacing: '0.2px'
               }}
             >
               <Lock size={16} />
@@ -691,16 +691,16 @@ export const Dashboard: React.FC = () => {
                 title="In-Journey Emergency SOS – attach to active Smart Journey"
                 style={{
                   display: 'flex', alignItems: 'center', gap: '0.5rem',
-                  background: 'rgba(59, 130, 246, 0.12)',
-                  color: '#3b82f6',
-                  border: '1px solid rgba(59, 130, 246, 0.4)',
-                  borderRadius: '12px',
-                  padding: '0.7rem 1.25rem',
+                  background: 'var(--danger-soft)',
+                  color: 'var(--error)',
+                  border: '1px solid var(--danger-border)',
+                  borderRadius: '10px',
+                  padding: '0.68rem 1.2rem',
                   fontSize: '0.88rem',
                   fontWeight: 700,
                   cursor: 'pointer',
                   transition: 'all 0.2s',
-                  letterSpacing: '0.3px'
+                  letterSpacing: '0.2px'
                 }}
               >
                 <Navigation size={16} />
@@ -718,11 +718,11 @@ export const Dashboard: React.FC = () => {
           style={{
             marginBottom: '2.5rem',
             padding: '2rem',
-            border: isJourneyOverdue ? '2px solid #ef4444' : '2px solid var(--primary)',
+            border: isJourneyOverdue ? '1.5px solid var(--error)' : '1.5px solid var(--primary)',
             background: isJourneyOverdue
-              ? 'linear-gradient(180deg, rgba(239, 68, 68, 0.08) 0%, rgba(15, 23, 42, 0.02) 100%)'
-              : 'linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(59, 130, 246, 0.04) 100%)',
-            boxShadow: isJourneyOverdue ? '0 10px 35px rgba(239, 68, 68, 0.25)' : '0 10px 30px rgba(99, 102, 241, 0.15)',
+              ? 'linear-gradient(180deg, var(--danger-soft) 0%, var(--card-bg) 100%)'
+              : 'linear-gradient(135deg, var(--primary-soft) 0%, var(--card-bg) 100%)',
+            boxShadow: isJourneyOverdue ? 'var(--danger-glow)' : 'var(--card-hover-shadow)',
             borderRadius: '18px'
           }}
         >
@@ -731,9 +731,10 @@ export const Dashboard: React.FC = () => {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
               <div style={{
                 padding: '0.85rem',
-                borderRadius: '14px',
-                background: isJourneyOverdue ? 'rgba(239, 68, 68, 0.2)' : 'rgba(99, 102, 241, 0.15)',
-                color: isJourneyOverdue ? '#ef4444' : 'var(--primary)'
+                borderRadius: '12px',
+                background: isJourneyOverdue ? 'var(--danger-soft)' : 'var(--primary-soft)',
+                color: isJourneyOverdue ? 'var(--error)' : 'var(--primary)',
+                border: isJourneyOverdue ? '1px solid var(--danger-border)' : '1px solid var(--primary-border)'
               }}>
                 <Navigation size={28} />
               </div>
@@ -744,7 +745,7 @@ export const Dashboard: React.FC = () => {
                     borderRadius: '9999px',
                     fontSize: '0.75rem',
                     fontWeight: 800,
-                    background: isJourneyOverdue ? '#ef4444' : '#10b981',
+                    background: isJourneyOverdue ? 'var(--danger)' : 'var(--success)',
                     color: 'white'
                   }}>
                     {isJourneyOverdue ? '⚠️ JOURNEY OVERDUE' : '🛡️ SMART JOURNEY ACTIVE'}
@@ -764,13 +765,13 @@ export const Dashboard: React.FC = () => {
               textAlign: 'right',
               padding: '0.65rem 1.4rem',
               borderRadius: '12px',
-              background: isJourneyOverdue ? 'rgba(239, 68, 68, 0.15)' : 'rgba(99, 102, 241, 0.12)',
-              border: isJourneyOverdue ? '1px solid #ef4444' : '1px solid rgba(99, 102, 241, 0.25)'
+              background: isJourneyOverdue ? 'var(--danger-soft)' : 'var(--primary-soft)',
+              border: isJourneyOverdue ? '1px solid var(--danger-border)' : '1px solid var(--primary-border)'
             }}>
-              <div style={{ fontSize: '0.75rem', color: isJourneyOverdue ? '#ef4444' : 'var(--primary)', fontWeight: 800, textTransform: 'uppercase' }}>
+              <div style={{ fontSize: '0.75rem', color: isJourneyOverdue ? 'var(--error)' : 'var(--primary)', fontWeight: 800, textTransform: 'uppercase' }}>
                 {isJourneyOverdue ? 'Overdue Elapsed' : '⏱ Time Remaining'}
               </div>
-              <div style={{ fontSize: '1.85rem', fontWeight: 900, fontFamily: 'monospace', color: isJourneyOverdue ? '#ef4444' : 'var(--text-main)', letterSpacing: '1px' }}>
+              <div style={{ fontSize: '1.85rem', fontWeight: 900, fontFamily: 'monospace', color: isJourneyOverdue ? 'var(--error)' : 'var(--text-main)', letterSpacing: '1px' }}>
                 {journeyCountdown}
               </div>
             </div>
@@ -857,7 +858,7 @@ export const Dashboard: React.FC = () => {
               type="button"
               onClick={handleCompleteActiveJourney}
               disabled={completingJourney}
-              className="btn"
+              className="btn btn-success"
               style={{
                 width: 'auto',
                 padding: '0.75rem 1.5rem',
@@ -865,10 +866,7 @@ export const Dashboard: React.FC = () => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.4rem',
-                borderRadius: '8px',
-                background: '#10b981',
-                color: '#ffffff',
-                boxShadow: '0 4px 15px rgba(16, 185, 129, 0.35)'
+                borderRadius: '8px'
               }}
             >
               <CheckCircle size={16} /> END JOURNEY (ARRIVED SAFELY)
@@ -887,17 +885,18 @@ export const Dashboard: React.FC = () => {
             alignItems: 'center',
             flexWrap: 'wrap',
             gap: '1.25rem',
-            background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%)',
-            border: '1px solid rgba(99, 102, 241, 0.2)',
+            background: 'linear-gradient(135deg, var(--primary-soft) 0%, var(--card-bg) 100%)',
+            border: '1px solid var(--primary-border)',
             borderRadius: '16px'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <div style={{
               padding: '0.85rem',
-              borderRadius: '14px',
-              background: 'rgba(99, 102, 241, 0.1)',
-              color: 'var(--primary)'
+              borderRadius: '12px',
+              background: 'var(--primary-soft)',
+              color: 'var(--primary)',
+              border: '1px solid var(--primary-border)'
             }}>
               <Navigation size={28} />
             </div>
@@ -925,8 +924,7 @@ export const Dashboard: React.FC = () => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.5rem',
-              borderRadius: '10px',
-              boxShadow: '0 4px 15px rgba(99, 102, 241, 0.3)'
+              borderRadius: '10px'
             }}
           >
             <Plus size={18} /> CREATE SMART JOURNEY
@@ -950,12 +948,12 @@ export const Dashboard: React.FC = () => {
           zIndex: 1000,
           padding: '1.5rem'
         }}>
-          <div className="card animate-slide-up" style={{ width: '100%', maxWidth: '520px', padding: '2.5rem', textAlign: 'center', border: '2px solid #ef4444', borderRadius: '20px' }}>
-            <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(239, 68, 68, 0.15)', color: '#ef4444', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', animation: 'pulse 1.5s infinite' }}>
+          <div className="card animate-slide-up" style={{ width: '100%', maxWidth: '520px', padding: '2.5rem', textAlign: 'center', border: '2px solid var(--error)', borderRadius: '20px' }}>
+            <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'var(--danger-soft)', color: 'var(--error)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', animation: 'pulse 1.5s infinite' }}>
               <AlertTriangle size={34} />
             </div>
 
-            <h3 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#ef4444', marginBottom: '0.5rem' }}>
+            <h3 style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--error)', marginBottom: '0.5rem' }}>
               Are you sure you want to activate SOS?
             </h3>
             <p style={{ color: 'var(--text-main)', fontSize: '0.95rem', marginBottom: '1.5rem', lineHeight: 1.5 }}>
@@ -983,7 +981,7 @@ export const Dashboard: React.FC = () => {
                 </div>
               </div>
             ) : (
-              <div style={{ marginBottom: '1.5rem', padding: '0.75rem', background: '#fee2e2', color: '#b91c1c', borderRadius: '8px', fontSize: '0.85rem' }}>
+              <div style={{ marginBottom: '1.5rem', padding: '0.75rem', background: 'var(--danger-soft)', color: 'var(--error)', border: '1px solid var(--danger-border)', borderRadius: '8px', fontSize: '0.85rem' }}>
                 ⚠️ No emergency contacts configured. SOS will be recorded and Universal Police (112) is available.
               </div>
             )}
@@ -1001,7 +999,7 @@ export const Dashboard: React.FC = () => {
                 type="button"
                 onClick={triggerSOS}
                 className="btn btn-danger"
-                style={{ width: 'auto', padding: '0.85rem 2rem', fontWeight: 900, gap: '0.5rem', boxShadow: '0 4px 20px rgba(239, 68, 68, 0.4)' }}
+                style={{ width: 'auto', padding: '0.85rem 2rem', fontWeight: 900, gap: '0.5rem' }}
               >
                 <ShieldAlert size={18} /> ACTIVATE SOS
               </button>
@@ -1096,7 +1094,7 @@ export const Dashboard: React.FC = () => {
                     fontSize: '1rem',
                     fontWeight: 700,
                     borderRadius: '12px',
-                    background: k === '=' ? '#6366f1' : (k === 'SOS' ? '#ef4444' : '#27272a'),
+                    background: k === '=' ? '#1e3a5f' : (k === 'SOS' ? '#b91c1c' : '#27272a'),
                     color: '#ffffff',
                     border: 'none',
                     cursor: 'pointer'
@@ -1122,8 +1120,8 @@ export const Dashboard: React.FC = () => {
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
-          <a href="tel:112" className="card" style={{ padding: '1.25rem', display: 'flex', alignItems: 'center', gap: '1rem', borderLeft: '4px solid #ef4444', textDecoration: 'none' }}>
-            <div style={{ background: 'rgba(239, 68, 68, 0.1)', padding: '0.75rem', borderRadius: '12px', color: '#ef4444' }}>
+          <a href="tel:112" className="card" style={{ padding: '1.25rem', display: 'flex', alignItems: 'center', gap: '1rem', borderLeft: '4px solid var(--error)', textDecoration: 'none' }}>
+            <div style={{ background: 'var(--danger-soft)', padding: '0.75rem', borderRadius: '12px', color: 'var(--error)' }}>
               <ShieldAlert size={24} />
             </div>
             <div>
@@ -1132,8 +1130,8 @@ export const Dashboard: React.FC = () => {
             </div>
           </a>
 
-          <a href="tel:1091" className="card" style={{ padding: '1.25rem', display: 'flex', alignItems: 'center', gap: '1rem', borderLeft: '4px solid #ec4899', textDecoration: 'none' }}>
-            <div style={{ background: 'rgba(236, 72, 153, 0.1)', padding: '0.75rem', borderRadius: '12px', color: '#ec4899' }}>
+          <a href="tel:1091" className="card" style={{ padding: '1.25rem', display: 'flex', alignItems: 'center', gap: '1rem', borderLeft: '4px solid var(--accent)', textDecoration: 'none' }}>
+            <div style={{ background: 'var(--accent-soft)', padding: '0.75rem', borderRadius: '12px', color: 'var(--accent)' }}>
               <PhoneCall size={24} />
             </div>
             <div>
@@ -1142,8 +1140,8 @@ export const Dashboard: React.FC = () => {
             </div>
           </a>
 
-          <a href="tel:108" className="card" style={{ padding: '1.25rem', display: 'flex', alignItems: 'center', gap: '1rem', borderLeft: '4px solid #10b981', textDecoration: 'none' }}>
-            <div style={{ background: 'rgba(16, 185, 129, 0.1)', padding: '0.75rem', borderRadius: '12px', color: '#10b981' }}>
+          <a href="tel:108" className="card" style={{ padding: '1.25rem', display: 'flex', alignItems: 'center', gap: '1rem', borderLeft: '4px solid var(--success)', textDecoration: 'none' }}>
+            <div style={{ background: 'var(--success-soft)', padding: '0.75rem', borderRadius: '12px', color: 'var(--success)' }}>
               <Activity size={24} />
             </div>
             <div>
@@ -1166,7 +1164,7 @@ export const Dashboard: React.FC = () => {
           <div className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <div style={{ background: 'rgba(99, 102, 241, 0.1)', color: 'var(--primary)', padding: '0.75rem', borderRadius: '14px' }}>
+                <div style={{ background: 'var(--primary-soft)', color: 'var(--primary)', border: '1px solid var(--primary-border)', padding: '0.75rem', borderRadius: '12px' }}>
                   <Users size={22} />
                 </div>
                 <span className="badge badge-primary">{activeCount} Configured</span>
@@ -1187,10 +1185,10 @@ export const Dashboard: React.FC = () => {
           <div className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <div style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', padding: '0.75rem', borderRadius: '14px' }}>
+                <div style={{ background: 'var(--info-soft)', color: 'var(--info)', border: '1px solid var(--info-border)', padding: '0.75rem', borderRadius: '12px' }}>
                   <Navigation size={22} />
                 </div>
-                <span className="badge" style={{ background: 'rgba(59, 130, 246, 0.15)', color: '#3b82f6' }}>GPS Guardian</span>
+                <span className="badge" style={{ background: 'var(--info-soft)', color: 'var(--info)', border: '1px solid var(--info-border)' }}>GPS Guardian</span>
               </div>
               <h4 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.35rem' }}>Smart Journey</h4>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.5 }}>
@@ -1198,7 +1196,7 @@ export const Dashboard: React.FC = () => {
               </p>
             </div>
             <div style={{ marginTop: '1.5rem' }}>
-              <Link to="/journey" className="btn" style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', border: '1px solid rgba(59, 130, 246, 0.3)', fontSize: '0.9rem', gap: '0.4rem' }}>
+              <Link to="/journey" className="btn" style={{ background: 'var(--info-soft)', color: 'var(--info)', border: '1px solid var(--info-border)', fontSize: '0.9rem', gap: '0.4rem' }}>
                 Smart Journey Center <ArrowRight size={15} />
               </Link>
             </div>
@@ -1208,7 +1206,7 @@ export const Dashboard: React.FC = () => {
           <div className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <div style={{ background: 'rgba(239, 68, 68, 0.1)', color: '#ef4444', padding: '0.75rem', borderRadius: '14px' }}>
+                <div style={{ background: 'var(--danger-soft)', color: 'var(--error)', border: '1px solid var(--danger-border)', padding: '0.75rem', borderRadius: '12px' }}>
                   <Radio size={22} />
                 </div>
                 <span className="badge badge-danger">Audit Log</span>
@@ -1219,7 +1217,7 @@ export const Dashboard: React.FC = () => {
               </p>
             </div>
             <div style={{ marginTop: '1.5rem' }}>
-              <Link to="/sos-history" className="btn" style={{ background: 'rgba(239, 68, 68, 0.1)', color: '#ef4444', border: '1px solid rgba(239, 68, 68, 0.3)', fontSize: '0.9rem', gap: '0.4rem' }}>
+              <Link to="/sos-history" className="btn" style={{ background: 'var(--danger-soft)', color: 'var(--error)', border: '1px solid var(--danger-border)', fontSize: '0.9rem', gap: '0.4rem' }}>
                 View SOS History <ArrowRight size={15} />
               </Link>
             </div>
@@ -1229,7 +1227,7 @@ export const Dashboard: React.FC = () => {
           <div className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <div style={{ background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', padding: '0.75rem', borderRadius: '14px' }}>
+                <div style={{ background: 'var(--success-soft)', color: 'var(--success)', border: '1px solid var(--success-border)', padding: '0.75rem', borderRadius: '12px' }}>
                   <BookOpen size={22} />
                 </div>
                 <span className="badge badge-success">Encrypted</span>
@@ -1240,7 +1238,7 @@ export const Dashboard: React.FC = () => {
               </p>
             </div>
             <div style={{ marginTop: '1.5rem' }}>
-              <Link to="/diary" className="btn" style={{ background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.3)', fontSize: '0.9rem', gap: '0.4rem' }}>
+              <Link to="/diary" className="btn" style={{ background: 'var(--success-soft)', color: 'var(--success)', border: '1px solid var(--success-border)', fontSize: '0.9rem', gap: '0.4rem' }}>
                 Open Safety Diary <ArrowRight size={15} />
               </Link>
             </div>
@@ -1250,10 +1248,10 @@ export const Dashboard: React.FC = () => {
           <div className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <div style={{ background: 'rgba(139, 92, 246, 0.1)', color: '#8b5cf6', padding: '0.75rem', borderRadius: '14px' }}>
+                <div style={{ background: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--accent-border)', padding: '0.75rem', borderRadius: '12px' }}>
                   <Sparkles size={22} />
                 </div>
-                <span className="badge" style={{ background: 'rgba(139, 92, 246, 0.15)', color: '#8b5cf6' }}>Gemini AI</span>
+                <span className="badge" style={{ background: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--accent-border)' }}>Gemini AI</span>
               </div>
               <h4 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.35rem' }}>AI Safety Assistant</h4>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.5 }}>
@@ -1261,7 +1259,7 @@ export const Dashboard: React.FC = () => {
               </p>
             </div>
             <div style={{ marginTop: '1.5rem' }}>
-              <Link to="/ai-assistant" className="btn" style={{ background: 'rgba(139, 92, 246, 0.1)', color: '#8b5cf6', border: '1px solid rgba(139, 92, 246, 0.3)', fontSize: '0.9rem', gap: '0.4rem' }}>
+              <Link to="/ai-assistant" className="btn" style={{ background: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--accent-border)', fontSize: '0.9rem', gap: '0.4rem' }}>
                 Chat with AI Assistant <ArrowRight size={15} />
               </Link>
             </div>
@@ -1271,10 +1269,10 @@ export const Dashboard: React.FC = () => {
           <div className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <div style={{ background: 'rgba(236, 72, 153, 0.1)', color: '#ec4899', padding: '0.75rem', borderRadius: '14px' }}>
+                <div style={{ background: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--accent-border)', padding: '0.75rem', borderRadius: '12px' }}>
                   <PhoneCall size={22} />
                 </div>
-                <span className="badge" style={{ background: 'rgba(236, 72, 153, 0.15)', color: '#ec4899' }}>Discreet Escape</span>
+                <span className="badge" style={{ background: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--accent-border)' }}>Discreet Escape</span>
               </div>
               <h4 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.35rem' }}>Discreet Fake Call</h4>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.5 }}>
@@ -1282,7 +1280,7 @@ export const Dashboard: React.FC = () => {
               </p>
             </div>
             <div style={{ marginTop: '1.5rem' }}>
-              <Link to="/fake-call" className="btn" style={{ background: 'rgba(236, 72, 153, 0.1)', color: '#ec4899', border: '1px solid rgba(236, 72, 153, 0.3)', fontSize: '0.9rem', gap: '0.4rem' }}>
+              <Link to="/fake-call" className="btn" style={{ background: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--accent-border)', fontSize: '0.9rem', gap: '0.4rem' }}>
                 Simulate Call <ArrowRight size={15} />
               </Link>
             </div>
@@ -1292,10 +1290,10 @@ export const Dashboard: React.FC = () => {
           <div className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <div style={{ background: 'rgba(168, 85, 247, 0.1)', color: '#a855f7', padding: '0.75rem', borderRadius: '14px' }}>
+                <div style={{ background: 'var(--primary-soft)', color: 'var(--primary)', border: '1px solid var(--primary-border)', padding: '0.75rem', borderRadius: '12px' }}>
                   <Mic size={22} />
                 </div>
-                <span className="badge" style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#a855f7' }}>Evidence</span>
+                <span className="badge badge-primary">Evidence</span>
               </div>
               <h4 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.35rem' }}>Audio Evidence Recorder</h4>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.5 }}>
@@ -1303,7 +1301,7 @@ export const Dashboard: React.FC = () => {
               </p>
             </div>
             <div style={{ marginTop: '1.5rem' }}>
-              <Link to="/audio-recording" className="btn" style={{ background: 'rgba(168, 85, 247, 0.1)', color: '#a855f7', border: '1px solid rgba(168, 85, 247, 0.3)', fontSize: '0.9rem', gap: '0.4rem' }}>
+              <Link to="/audio-recording" className="btn btn-secondary" style={{ fontSize: '0.9rem', gap: '0.4rem' }}>
                 Record Audio <ArrowRight size={15} />
               </Link>
             </div>
@@ -1313,7 +1311,7 @@ export const Dashboard: React.FC = () => {
           <div className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <div style={{ background: 'rgba(99, 102, 241, 0.1)', color: 'var(--primary)', padding: '0.75rem', borderRadius: '14px' }}>
+                <div style={{ background: 'var(--primary-soft)', color: 'var(--primary)', border: '1px solid var(--primary-border)', padding: '0.75rem', borderRadius: '12px' }}>
                   <FileText size={22} />
                 </div>
                 <span className="badge badge-primary">Reporting</span>
@@ -1334,7 +1332,7 @@ export const Dashboard: React.FC = () => {
           <div className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <div style={{ background: 'rgba(245, 158, 11, 0.1)', color: '#f59e0b', padding: '0.75rem', borderRadius: '14px' }}>
+                <div style={{ background: 'var(--warning-soft)', color: 'var(--warning)', border: '1px solid var(--warning-border)', padding: '0.75rem', borderRadius: '12px' }}>
                   <Lightbulb size={22} />
                 </div>
                 <span className="badge badge-warning">Guidance</span>
@@ -1345,7 +1343,7 @@ export const Dashboard: React.FC = () => {
               </p>
             </div>
             <div style={{ marginTop: '1.5rem' }}>
-              <Link to="/safety-tips" className="btn" style={{ background: 'rgba(245, 158, 11, 0.1)', color: '#f59e0b', border: '1px solid rgba(245, 158, 11, 0.3)', fontSize: '0.9rem', gap: '0.4rem' }}>
+              <Link to="/safety-tips" className="btn" style={{ background: 'var(--warning-soft)', color: 'var(--warning)', border: '1px solid var(--warning-border)', fontSize: '0.9rem', gap: '0.4rem' }}>
                 Read Safety Tips <ArrowRight size={15} />
               </Link>
             </div>

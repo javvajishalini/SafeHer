@@ -101,7 +101,7 @@ export const SOSHistory: React.FC = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-            <div style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#ef4444', padding: '0.65rem', borderRadius: '12px' }}>
+            <div style={{ background: 'var(--danger-soft)', color: 'var(--error)', border: '1px solid var(--danger-border)', padding: '0.65rem', borderRadius: '12px' }}>
               <ShieldAlert size={28} />
             </div>
             <h1 style={{ fontSize: '2.2rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
@@ -138,22 +138,22 @@ export const SOSHistory: React.FC = () => {
           {/* SOS Type filter */}
           <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
             {([
-              { value: 'ALL', label: 'All Types', color: 'var(--text-muted)' },
-              { value: 'STANDARD', label: '🚨 Standard', color: '#ef4444' },
-              { value: 'ONE_TOUCH', label: '⚡ One-Touch', color: '#ef4444' },
-              { value: 'SILENT', label: '🤫 Silent', color: '#8b5cf6' },
-              { value: 'VOICE', label: '🎙️ Voice', color: '#06b6d4' },
-              { value: 'SHAKE', label: '📳 Shake', color: '#f97316' },
-              { value: 'HIDDEN', label: '🔒 Hidden', color: '#6366f1' },
-              { value: 'IN_JOURNEY', label: '🚗 In-Journey', color: '#3b82f6' },
-              { value: 'OVERDUE', label: '⏰ Overdue', color: '#f59e0b' },
-            ] as const).map(({ value, label, color }) => (
+              { value: 'ALL', label: 'All Types', color: 'var(--text-muted)', bg: 'var(--bg-secondary)', border: 'var(--border-color)' },
+              { value: 'STANDARD', label: '🚨 Standard', color: 'var(--error)', bg: 'var(--danger-soft)', border: 'var(--danger-border)' },
+              { value: 'ONE_TOUCH', label: '⚡ One-Touch', color: 'var(--error)', bg: 'var(--danger-soft)', border: 'var(--danger-border)' },
+              { value: 'SILENT', label: '🤫 Silent', color: 'var(--accent)', bg: 'var(--accent-soft)', border: 'var(--accent-border)' },
+              { value: 'VOICE', label: '🎙️ Voice', color: 'var(--info)', bg: 'var(--info-soft)', border: 'var(--info-border)' },
+              { value: 'SHAKE', label: '📳 Shake', color: 'var(--warning)', bg: 'var(--warning-soft)', border: 'var(--warning-border)' },
+              { value: 'HIDDEN', label: '🔒 Hidden', color: 'var(--primary)', bg: 'var(--primary-soft)', border: 'var(--primary-border)' },
+              { value: 'IN_JOURNEY', label: '🚗 In-Journey', color: 'var(--info)', bg: 'var(--info-soft)', border: 'var(--info-border)' },
+              { value: 'OVERDUE', label: '⏰ Overdue', color: 'var(--warning)', bg: 'var(--warning-soft)', border: 'var(--warning-border)' },
+            ] as const).map(({ value, label, color, bg, border }) => (
               <button
                 key={value}
                 onClick={() => setTypeFilter(value)}
                 style={{
-                  border: `1px solid ${typeFilter === value ? color : 'var(--border-color)'}`,
-                  background: typeFilter === value ? `${color}22` : 'transparent',
+                  border: `1px solid ${typeFilter === value ? border : 'var(--border-color)'}`,
+                  background: typeFilter === value ? bg : 'transparent',
                   color: typeFilter === value ? color : 'var(--text-muted)',
                   borderRadius: '8px',
                   padding: '0.28rem 0.75rem',
@@ -176,7 +176,7 @@ export const SOSHistory: React.FC = () => {
         </div>
       ) : filteredIncidents.length === 0 ? (
         <div className="card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
-          <div style={{ display: 'inline-flex', padding: '1rem', borderRadius: '50%', background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', marginBottom: '1rem' }}>
+          <div style={{ display: 'inline-flex', padding: '1rem', borderRadius: '50%', background: 'var(--success-soft)', color: 'var(--success)', marginBottom: '1rem' }}>
             <CheckCircle size={40} />
           </div>
           <h3 style={{ fontSize: '1.3rem', fontWeight: 700 }}>No SOS Incidents Found</h3>
@@ -199,9 +199,9 @@ export const SOSHistory: React.FC = () => {
                 key={incident.id} 
                 className="card"
                 style={{ 
-                  border: isActive ? '2px solid #ef4444' : '1px solid var(--border-color)',
-                  background: isActive ? 'rgba(239, 68, 68, 0.04)' : undefined,
-                  boxShadow: isActive ? '0 8px 30px rgba(239, 68, 68, 0.15)' : '0 4px 15px rgba(0,0,0,0.04)',
+                  border: isActive ? '2px solid var(--error)' : '1px solid var(--border-color)',
+                  background: isActive ? 'var(--danger-soft)' : undefined,
+                  boxShadow: isActive ? 'var(--danger-glow)' : 'var(--glass-shadow)',
                   padding: '1.75rem',
                   borderRadius: '16px'
                 }}
@@ -214,22 +214,22 @@ export const SOSHistory: React.FC = () => {
                     </span>
                     {/* SOS Type Badge */}
                     {(() => {
-                      const typeMap: Record<string, { label: string; color: string; icon: React.ReactNode }> = {
-                        STANDARD: { label: 'ONE-TOUCH', color: '#ef4444', icon: <ShieldAlert size={12} /> },
-                        ONE_TOUCH: { label: 'ONE-TOUCH', color: '#ef4444', icon: <ShieldAlert size={12} /> },
-                        SILENT: { label: 'SILENT', color: '#8b5cf6', icon: <EyeOff size={12} /> },
-                        VOICE: { label: 'VOICE SOS', color: '#06b6d4', icon: <ShieldAlert size={12} /> },
-                        SHAKE: { label: 'SHAKE SOS', color: '#f97316', icon: <ShieldAlert size={12} /> },
-                        HIDDEN: { label: 'HIDDEN SOS', color: '#6366f1', icon: <ShieldAlert size={12} /> },
-                        IN_JOURNEY: { label: 'IN-JOURNEY', color: '#3b82f6', icon: <Navigation size={12} /> },
-                        OVERDUE: { label: 'OVERDUE', color: '#f59e0b', icon: <Clock size={12} /> },
+                      const typeMap: Record<string, { label: string; color: string; bg: string; border: string; icon: React.ReactNode }> = {
+                        STANDARD: { label: 'ONE-TOUCH', color: 'var(--error)', bg: 'var(--danger-soft)', border: 'var(--danger-border)', icon: <ShieldAlert size={12} /> },
+                        ONE_TOUCH: { label: 'ONE-TOUCH', color: 'var(--error)', bg: 'var(--danger-soft)', border: 'var(--danger-border)', icon: <ShieldAlert size={12} /> },
+                        SILENT: { label: 'SILENT', color: 'var(--accent)', bg: 'var(--accent-soft)', border: 'var(--accent-border)', icon: <EyeOff size={12} /> },
+                        VOICE: { label: 'VOICE SOS', color: 'var(--info)', bg: 'var(--info-soft)', border: 'var(--info-border)', icon: <ShieldAlert size={12} /> },
+                        SHAKE: { label: 'SHAKE SOS', color: 'var(--warning)', bg: 'var(--warning-soft)', border: 'var(--warning-border)', icon: <ShieldAlert size={12} /> },
+                        HIDDEN: { label: 'HIDDEN SOS', color: 'var(--primary)', bg: 'var(--primary-soft)', border: 'var(--primary-border)', icon: <ShieldAlert size={12} /> },
+                        IN_JOURNEY: { label: 'IN-JOURNEY', color: 'var(--info)', bg: 'var(--info-soft)', border: 'var(--info-border)', icon: <Navigation size={12} /> },
+                        OVERDUE: { label: 'OVERDUE', color: 'var(--warning)', bg: 'var(--warning-soft)', border: 'var(--warning-border)', icon: <Clock size={12} /> },
                       };
                       const t = typeMap[incident.sosType || 'STANDARD'] || typeMap.STANDARD;
                       return (
                         <span style={{
                           display: 'inline-flex', alignItems: 'center', gap: '0.3rem',
-                          background: `${t.color}18`, color: t.color,
-                          border: `1px solid ${t.color}44`,
+                          background: t.bg, color: t.color,
+                          border: `1px solid ${t.border}`,
                           borderRadius: '9999px', padding: '0.18rem 0.6rem',
                           fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.04em'
                         }}>
@@ -282,8 +282,9 @@ export const SOSHistory: React.FC = () => {
                         width: 'auto', 
                         padding: '0.4rem 0.95rem', 
                         fontSize: '0.85rem', 
-                        background: 'rgba(99, 102, 241, 0.1)', 
+                        background: 'var(--primary-soft)', 
                         color: 'var(--primary)',
+                        border: '1px solid var(--primary-border)',
                         gap: '0.35rem',
                         fontWeight: 700
                       }}
@@ -327,15 +328,15 @@ export const SOSHistory: React.FC = () => {
                             return (
                               <div key={n.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem', padding: '0.4rem 0.6rem', background: 'var(--card-bg)', borderRadius: '6px' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                                  {n.type === 'EMAIL' ? <Mail size={14} color="var(--primary)" /> : <PhoneCall size={14} color="#10b981" />}
+                                  {n.type === 'EMAIL' ? <Mail size={14} color="var(--primary)" /> : <PhoneCall size={14} color="var(--success)" />}
                                   <span>{n.type} to {n.recipient} ({n.provider || 'Provider'})</span>
                                 </div>
                                 <span style={{
                                   padding: '0.1rem 0.45rem',
                                   borderRadius: '9999px',
                                   fontWeight: 700,
-                                  background: isSent ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                                  color: isSent ? '#10b981' : '#ef4444'
+                                  background: isSent ? 'var(--success-soft)' : 'var(--danger-soft)',
+                                  color: isSent ? 'var(--success)' : 'var(--error)'
                                 }}>
                                   {n.status}
                                 </span>
@@ -353,15 +354,15 @@ export const SOSHistory: React.FC = () => {
                   <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--border-color)', flexWrap: 'wrap' }}>
                     <button 
                       onClick={() => handleResolve(incident.id)}
-                      className="btn"
-                      style={{ width: 'auto', background: '#10b981', color: 'white', padding: '0.65rem 1.4rem', fontSize: '0.9rem', gap: '0.4rem', fontWeight: 800 }}
+                      className="btn btn-success"
+                      style={{ width: 'auto', padding: '0.65rem 1.4rem', fontSize: '0.9rem', gap: '0.4rem', fontWeight: 800 }}
                     >
                       <CheckCircle size={16} /> Mark Resolved (I am Safe)
                     </button>
                     <button 
                       onClick={() => handleCancel(incident.id)}
                       className="btn"
-                      style={{ width: 'auto', background: 'transparent', color: '#ef4444', border: '1px solid rgba(239,68,68,0.3)', padding: '0.65rem 1.25rem', fontSize: '0.9rem' }}
+                      style={{ width: 'auto', background: 'transparent', color: 'var(--error)', border: '1px solid var(--danger-border)', padding: '0.65rem 1.25rem', fontSize: '0.9rem' }}
                     >
                       Cancel Incident
                     </button>
