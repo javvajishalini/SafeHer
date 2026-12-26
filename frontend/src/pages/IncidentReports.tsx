@@ -88,7 +88,7 @@ export const IncidentReports: React.FC = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-            <div style={{ background: 'rgba(99, 102, 241, 0.15)', color: 'var(--primary)', padding: '0.6rem', borderRadius: '12px' }}>
+            <div style={{ background: 'var(--primary-soft)', color: 'var(--primary)', border: '1px solid var(--primary-border)', padding: '0.6rem', borderRadius: '12px' }}>
               <FileText size={26} />
             </div>
             <h1 style={{ fontSize: '2.2rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
@@ -111,8 +111,8 @@ export const IncidentReports: React.FC = () => {
 
       {/* Legal Disclaimer */}
       <div style={{ 
-        background: 'rgba(245, 158, 11, 0.08)', 
-        border: '1px solid rgba(245, 158, 11, 0.25)', 
+        background: 'var(--warning-soft)', 
+        border: '1px solid var(--warning-border)', 
         borderRadius: '14px', 
         padding: '1rem 1.25rem', 
         marginBottom: '2rem',
@@ -121,14 +121,14 @@ export const IncidentReports: React.FC = () => {
         gap: '0.75rem',
         fontSize: '0.88rem'
       }}>
-        <AlertCircle size={20} color="#f59e0b" style={{ flexShrink: 0, marginTop: '2px' }} />
+        <AlertCircle size={20} color="var(--warning)" style={{ flexShrink: 0, marginTop: '2px' }} />
         <span>
           <strong>Important Advisory:</strong> Submitting an in-app report records the event securely in SafeHer for auditing, analytics, and personal documentation. An in-app report does <em>not</em> automatically constitute a formal Police FIR or emergency dispatch. In acute danger, please dial 112 directly.
         </span>
       </div>
 
       {success && (
-        <div style={{ background: 'rgba(16, 185, 129, 0.12)', color: '#10b981', padding: '0.85rem 1rem', borderRadius: '12px', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div style={{ background: 'var(--success-soft)', color: 'var(--success)', border: '1px solid var(--success-border)', padding: '0.85rem 1rem', borderRadius: '12px', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <CheckCircle size={18} />
           <span>{success}</span>
         </div>
@@ -141,7 +141,7 @@ export const IncidentReports: React.FC = () => {
         </div>
       ) : reports.length === 0 ? (
         <div className="card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
-          <div style={{ display: 'inline-flex', padding: '1rem', borderRadius: '50%', background: 'rgba(99, 102, 241, 0.1)', color: 'var(--primary)', marginBottom: '1rem' }}>
+          <div style={{ display: 'inline-flex', padding: '1rem', borderRadius: '50%', background: 'var(--primary-soft)', color: 'var(--primary)', marginBottom: '1rem' }}>
             <FileText size={36} />
           </div>
           <h3 style={{ fontSize: '1.25rem', fontWeight: 700 }}>No Incident Reports Recorded</h3>
@@ -191,7 +191,7 @@ export const IncidentReports: React.FC = () => {
               )}
 
               {r.adminNotes && (
-                <div style={{ marginTop: '1rem', padding: '0.75rem 1rem', background: 'rgba(99, 102, 241, 0.05)', borderRadius: '10px', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                <div style={{ marginTop: '1rem', padding: '0.75rem 1rem', background: 'var(--primary-soft)', borderRadius: '10px', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
                   <strong>Admin Moderation Note:</strong> {r.adminNotes}
                 </div>
               )}

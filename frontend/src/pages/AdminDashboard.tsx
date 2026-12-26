@@ -153,17 +153,17 @@ export const AdminDashboard: React.FC = () => {
         <div>
           {/* Stat Metrics Grid */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
-            <div className="card" style={{ border: (stats?.activeSosRecords || 0) > 0 ? '2px solid #ef4444' : undefined, background: (stats?.activeSosRecords || 0) > 0 ? 'rgba(239, 68, 68, 0.08)' : undefined }}>
+            <div className="card" style={{ border: (stats?.activeSosRecords || 0) > 0 ? '2px solid var(--error)' : undefined, background: (stats?.activeSosRecords || 0) > 0 ? 'var(--danger-soft)' : undefined }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <span style={{ fontSize: '0.85rem', fontWeight: 600, color: (stats?.activeSosRecords || 0) > 0 ? '#ef4444' : 'var(--text-muted)' }}>
+                <span style={{ fontSize: '0.85rem', fontWeight: 600, color: (stats?.activeSosRecords || 0) > 0 ? 'var(--error)' : 'var(--text-muted)' }}>
                   Active SOS Alerts
                 </span>
-                <Radio size={20} color={stats?.activeSosRecords ? '#ef4444' : 'var(--text-muted)'} />
+                <Radio size={20} color={stats?.activeSosRecords ? 'var(--error)' : 'var(--text-muted)'} />
               </div>
-              <div style={{ fontSize: '2.5rem', fontWeight: 800, color: (stats?.activeSosRecords || 0) > 0 ? '#ef4444' : 'var(--text-main)' }}>
+              <div style={{ fontSize: '2.5rem', fontWeight: 800, color: (stats?.activeSosRecords || 0) > 0 ? 'var(--error)' : 'var(--text-main)' }}>
                 {stats?.activeSosRecords ?? 0}
               </div>
-              <span style={{ fontSize: '0.8rem', color: (stats?.activeSosRecords || 0) > 0 ? '#ef4444' : 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.8rem', color: (stats?.activeSosRecords || 0) > 0 ? 'var(--error)' : 'var(--text-muted)' }}>
                 {stats?.activeSosRecords ? '🚨 Ongoing distress dispatches' : 'No active emergencies'}
               </span>
             </div>
@@ -186,9 +186,9 @@ export const AdminDashboard: React.FC = () => {
                 <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)' }}>
                   Total SOS Recorded
                 </span>
-                <ShieldAlert size={20} color="#f59e0b" />
+                <ShieldAlert size={20} color="var(--warning)" />
               </div>
-              <div style={{ fontSize: '2.5rem', fontWeight: 800, color: '#f59e0b' }}>
+              <div style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--warning)' }}>
                 {stats?.totalSosIncidents ?? sosList.length}
               </div>
               <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Historical emergency triggers</span>
@@ -199,9 +199,9 @@ export const AdminDashboard: React.FC = () => {
                 <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)' }}>
                   Incident Reports
                 </span>
-                <FileText size={20} color="#8b5cf6" />
+                <FileText size={20} color="var(--accent)" />
               </div>
-              <div style={{ fontSize: '2.5rem', fontWeight: 800, color: '#8b5cf6' }}>
+              <div style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--accent)' }}>
                 {stats?.totalIncidentReports ?? reports.length}
               </div>
               <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Submitted user incident files</span>
@@ -215,32 +215,32 @@ export const AdminDashboard: React.FC = () => {
             </h3>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
-              <div style={{ padding: '1.25rem', background: 'rgba(0,0,0,0.02)', borderRadius: '14px', border: '1px solid var(--border-color)' }}>
+              <div style={{ padding: '1.25rem', background: 'var(--bg-secondary)', borderRadius: '14px', border: '1px solid var(--border-color)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
-                  <Database size={20} color="#10b981" />
+                  <Database size={20} color="var(--success)" />
                   <span style={{ fontWeight: 700 }}>PostgreSQL Primary DB</span>
                 </div>
-                <div style={{ fontSize: '0.85rem', color: '#10b981', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                <div style={{ fontSize: '0.85rem', color: 'var(--success)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                   <CheckCircle size={14} /> Connection pool active & synced
                 </div>
               </div>
 
-              <div style={{ padding: '1.25rem', background: 'rgba(0,0,0,0.02)', borderRadius: '14px', border: '1px solid var(--border-color)' }}>
+              <div style={{ padding: '1.25rem', background: 'var(--bg-secondary)', borderRadius: '14px', border: '1px solid var(--border-color)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
-                  <Cpu size={20} color="#8b5cf6" />
+                  <Cpu size={20} color="var(--accent)" />
                   <span style={{ fontWeight: 700 }}>AI Pattern Engine</span>
                 </div>
-                <div style={{ fontSize: '0.85rem', color: '#10b981', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                <div style={{ fontSize: '0.85rem', color: 'var(--success)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                   <CheckCircle size={14} /> Fallback & cloud model operational
                 </div>
               </div>
 
-              <div style={{ padding: '1.25rem', background: 'rgba(0,0,0,0.02)', borderRadius: '14px', border: '1px solid var(--border-color)' }}>
+              <div style={{ padding: '1.25rem', background: 'var(--bg-secondary)', borderRadius: '14px', border: '1px solid var(--border-color)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
-                  <Radio size={20} color="#3b82f6" />
+                  <Radio size={20} color="var(--info)" />
                   <span style={{ fontWeight: 700 }}>Emergency Dispatch Gateway</span>
                 </div>
-                <div style={{ fontSize: '0.85rem', color: '#10b981', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                <div style={{ fontSize: '0.85rem', color: 'var(--success)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                   <CheckCircle size={14} /> SMS & Telemetry broadcaster active
                 </div>
               </div>
@@ -306,7 +306,7 @@ export const AdminDashboard: React.FC = () => {
                         <button 
                           onClick={() => handleToggleUserStatus(u.id, u.accountStatus || 'ACTIVE')}
                           className="btn" 
-                          style={{ width: 'auto', padding: '0.35rem 0.85rem', fontSize: '0.8rem', background: u.accountStatus === 'ACTIVE' ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)', color: u.accountStatus === 'ACTIVE' ? '#ef4444' : '#10b981', border: 'none', borderRadius: '8px' }}
+                          style={{ width: 'auto', padding: '0.35rem 0.85rem', fontSize: '0.8rem', background: u.accountStatus === 'ACTIVE' ? 'var(--danger-soft)' : 'var(--success-soft)', color: u.accountStatus === 'ACTIVE' ? 'var(--error)' : 'var(--success)', border: 'none', borderRadius: '8px' }}
                         >
                           {u.accountStatus === 'ACTIVE' ? 'Disable Account' : 'Activate'}
                         </button>
@@ -334,7 +334,7 @@ export const AdminDashboard: React.FC = () => {
               sosList.map(item => {
                 const mapsUrl = (item.latitude && item.longitude) ? `https://www.google.com/maps?q=${item.latitude},${item.longitude}` : undefined;
                 return (
-                  <div key={item.id} style={{ padding: '1.25rem', borderRadius: '14px', border: item.status === 'ACTIVE' ? '2px solid #ef4444' : '1px solid var(--border-color)', background: item.status === 'ACTIVE' ? 'rgba(239,68,68,0.06)' : 'rgba(0,0,0,0.02)' }}>
+                  <div key={item.id} style={{ padding: '1.25rem', borderRadius: '14px', border: item.status === 'ACTIVE' ? '2px solid var(--error)' : '1px solid var(--border-color)', background: item.status === 'ACTIVE' ? 'var(--danger-soft)' : 'var(--bg-secondary)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                         <span className={`badge ${item.status === 'ACTIVE' ? 'badge-danger' : 'badge-success'}`}>
@@ -352,7 +352,7 @@ export const AdminDashboard: React.FC = () => {
 
                     {mapsUrl && (
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.88rem' }}>
-                        <MapPin size={16} color="#ef4444" />
+                        <MapPin size={16} color="var(--error)" />
                         <span>Coords: {item.latitude?.toFixed(5)}, {item.longitude?.toFixed(5)}</span>
                         <a href={mapsUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.2rem', marginLeft: '0.5rem' }}>
                           Open Map <ExternalLink size={13} />
@@ -379,7 +379,7 @@ export const AdminDashboard: React.FC = () => {
               <p style={{ color: 'var(--text-muted)', textAlign: 'center', padding: '2rem' }}>No incident reports submitted.</p>
             ) : (
               reports.map(r => (
-                <div key={r.id} style={{ padding: '1.25rem', borderRadius: '14px', border: '1px solid var(--border-color)', background: 'rgba(0,0,0,0.02)' }}>
+                <div key={r.id} style={{ padding: '1.25rem', borderRadius: '14px', border: '1px solid var(--border-color)', background: 'var(--bg-secondary)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       <span className="badge badge-primary">{r.incidentType}</span>
@@ -400,19 +400,19 @@ export const AdminDashboard: React.FC = () => {
                   )}
 
                   {r.adminNotes && (
-                    <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', background: 'rgba(99, 102, 241, 0.05)', padding: '0.5rem 0.75rem', borderRadius: '8px', marginBottom: '0.75rem' }}>
+                    <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', background: 'var(--primary-soft)', padding: '0.5rem 0.75rem', borderRadius: '8px', marginBottom: '0.75rem' }}>
                       <strong>Notes:</strong> {r.adminNotes}
                     </div>
                   )}
 
                   <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', borderTop: '1px solid var(--border-color)', paddingTop: '0.75rem' }}>
-                    <button onClick={() => handleUpdateReportStatus(r.id, 'IN_REVIEW')} className="btn" style={{ width: 'auto', padding: '0.35rem 0.75rem', fontSize: '0.8rem', background: 'rgba(245, 158, 11, 0.1)', color: '#f59e0b' }}>
+                    <button onClick={() => handleUpdateReportStatus(r.id, 'IN_REVIEW')} className="btn" style={{ width: 'auto', padding: '0.35rem 0.75rem', fontSize: '0.8rem', background: 'var(--warning-soft)', color: 'var(--warning)' }}>
                       Mark In-Review
                     </button>
-                    <button onClick={() => handleUpdateReportStatus(r.id, 'RESOLVED')} className="btn" style={{ width: 'auto', padding: '0.35rem 0.75rem', fontSize: '0.8rem', background: 'rgba(16, 185, 129, 0.1)', color: '#10b981' }}>
+                    <button onClick={() => handleUpdateReportStatus(r.id, 'RESOLVED')} className="btn" style={{ width: 'auto', padding: '0.35rem 0.75rem', fontSize: '0.8rem', background: 'var(--success-soft)', color: 'var(--success)' }}>
                       Mark Resolved
                     </button>
-                    <button onClick={() => handleUpdateReportStatus(r.id, 'REJECTED')} className="btn" style={{ width: 'auto', padding: '0.35rem 0.75rem', fontSize: '0.8rem', background: 'transparent', color: '#ef4444', border: '1px solid rgba(239,68,68,0.2)' }}>
+                    <button onClick={() => handleUpdateReportStatus(r.id, 'REJECTED')} className="btn" style={{ width: 'auto', padding: '0.35rem 0.75rem', fontSize: '0.8rem', background: 'transparent', color: 'var(--error)', border: '1px solid var(--danger-border)' }}>
                       Reject
                     </button>
                   </div>

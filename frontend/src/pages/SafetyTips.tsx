@@ -105,7 +105,7 @@ export const SafetyTips: React.FC = () => {
       {/* Header */}
       <div style={{ marginBottom: '2rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-          <div style={{ background: 'rgba(245, 158, 11, 0.15)', color: '#f59e0b', padding: '0.6rem', borderRadius: '12px' }}>
+          <div style={{ background: 'var(--warning-soft)', color: 'var(--warning)', border: '1px solid var(--warning-border)', padding: '0.6rem', borderRadius: '12px' }}>
             <Lightbulb size={26} />
           </div>
           <h1 style={{ fontSize: '2.2rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
@@ -180,7 +180,7 @@ export const SafetyTips: React.FC = () => {
                   <span className="badge badge-warning">
                     {tip.category.replace('_', ' ')}
                   </span>
-                  <ShieldCheck size={18} color="#10b981" />
+                  <ShieldCheck size={18} color="var(--success)" />
                 </div>
 
                 <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.75rem' }}>

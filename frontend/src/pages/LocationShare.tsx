@@ -97,7 +97,7 @@ export const LocationShare: React.FC = () => {
       {/* Header */}
       <div style={{ marginBottom: '2rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-          <div style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#10b981', padding: '0.6rem', borderRadius: '12px' }}>
+          <div style={{ background: 'var(--success-soft)', color: 'var(--success)', border: '1px solid var(--success-border)', padding: '0.6rem', borderRadius: '12px' }}>
             <MapPin size={26} />
           </div>
           <h1 style={{ fontSize: '2.2rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
@@ -111,8 +111,8 @@ export const LocationShare: React.FC = () => {
 
       {/* Privacy Notice */}
       <div style={{ 
-        background: 'rgba(16, 185, 129, 0.06)', 
-        border: '1px solid rgba(16, 185, 129, 0.2)', 
+        background: 'var(--success-soft)', 
+        border: '1px solid var(--success-border)', 
         borderRadius: '14px', 
         padding: '1rem 1.25rem', 
         marginBottom: '2rem',
@@ -121,7 +121,7 @@ export const LocationShare: React.FC = () => {
         gap: '0.75rem',
         fontSize: '0.9rem'
       }}>
-        <ShieldCheck size={20} color="#10b981" style={{ flexShrink: 0 }} />
+        <ShieldCheck size={20} color="var(--success)" style={{ flexShrink: 0 }} />
         <span>
           <strong>Privacy Guarantee:</strong> SafeHer never silently tracks your background location. Location is only queried when you explicitly press the button below.
         </span>
@@ -129,9 +129,9 @@ export const LocationShare: React.FC = () => {
 
       {error && (
         <div style={{ 
-          background: 'rgba(239, 68, 68, 0.12)', 
-          color: '#ef4444', 
-          border: '1px solid rgba(239, 68, 68, 0.3)', 
+          background: 'var(--danger-soft)', 
+          color: 'var(--error)', 
+          border: '1px solid var(--danger-border)', 
           padding: '1rem', 
           borderRadius: '12px', 
           marginBottom: '1.5rem',
@@ -153,23 +153,23 @@ export const LocationShare: React.FC = () => {
             </span>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', margin: '1.5rem 0' }}>
-              <div style={{ padding: '1.25rem', background: 'rgba(0,0,0,0.03)', borderRadius: '16px' }}>
+              <div style={{ padding: '1.25rem', background: 'var(--bg-secondary)', borderRadius: '16px' }}>
                 <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Latitude</div>
                 <div style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '0.25rem' }}>
                   {coords.lat.toFixed(6)}°
                 </div>
               </div>
 
-              <div style={{ padding: '1.25rem', background: 'rgba(0,0,0,0.03)', borderRadius: '16px' }}>
+              <div style={{ padding: '1.25rem', background: 'var(--bg-secondary)', borderRadius: '16px' }}>
                 <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Longitude</div>
                 <div style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '0.25rem' }}>
                   {coords.lng.toFixed(6)}°
                 </div>
               </div>
 
-              <div style={{ padding: '1.25rem', background: 'rgba(0,0,0,0.03)', borderRadius: '16px' }}>
+              <div style={{ padding: '1.25rem', background: 'var(--bg-secondary)', borderRadius: '16px' }}>
                 <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Accuracy Radius</div>
-                <div style={{ fontSize: '1.4rem', fontWeight: 700, color: '#10b981', marginTop: '0.25rem' }}>
+                <div style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--success)', marginTop: '0.25rem' }}>
                   ±{Math.round(coords.accuracy || 10)} meters
                 </div>
               </div>
@@ -190,7 +190,7 @@ export const LocationShare: React.FC = () => {
                 className="btn" 
                 style={{ width: 'auto', padding: '0.85rem 1.75rem', gap: '0.5rem', background: 'var(--card-bg)', border: 'var(--glass-border)' }}
               >
-                {copied ? <Check size={18} color="#10b981" /> : <Copy size={18} />}
+                {copied ? <Check size={18} color="var(--success)" /> : <Copy size={18} />}
                 {copied ? 'Copied to Clipboard!' : 'Copy Location Link'}
               </button>
 
@@ -198,8 +198,8 @@ export const LocationShare: React.FC = () => {
                 href={mapsUrl} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="btn" 
-                style={{ width: 'auto', padding: '0.85rem 1.75rem', gap: '0.5rem', background: 'rgba(99, 102, 241, 0.1)', color: 'var(--primary)', border: '1px solid rgba(99, 102, 241, 0.3)' }}
+                className="btn btn-secondary" 
+                style={{ width: 'auto', padding: '0.85rem 1.75rem', gap: '0.5rem' }}
               >
                 <ExternalLink size={18} /> Open in Google Maps
               </a>
@@ -216,7 +216,7 @@ export const LocationShare: React.FC = () => {
           </div>
         ) : (
           <div style={{ padding: '2rem 1rem' }}>
-            <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(16, 185, 129, 0.15)', color: '#10b981', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem' }}>
+            <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'var(--success-soft)', color: 'var(--success)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem' }}>
               <Navigation size={32} />
             </div>
             <h3 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '0.5rem' }}>

@@ -18,7 +18,9 @@ export const EmergencyServices: React.FC = () => {
       number: "112",
       description: "All-in-one unified emergency response service for Police, Fire, and Medical assistance.",
       badge: "Primary Response",
-      color: "#ef4444",
+      color: "var(--error)",
+      bg: "var(--danger-soft)",
+      border: "var(--danger-border)",
       icon: ShieldAlert
     },
     {
@@ -26,7 +28,9 @@ export const EmergencyServices: React.FC = () => {
       number: "181",
       description: "24x7 toll-free emergency response and support for women facing violence, harassment, or distress.",
       badge: "Women Safety",
-      color: "#8b5cf6",
+      color: "var(--accent)",
+      bg: "var(--accent-soft)",
+      border: "var(--accent-border)",
       icon: ShieldCheck
     },
     {
@@ -34,7 +38,9 @@ export const EmergencyServices: React.FC = () => {
       number: "1091",
       description: "Direct dispatch line to specialized women safety police units and flying squads.",
       badge: "Law Enforcement",
-      color: "#6366f1",
+      color: "var(--primary)",
+      bg: "var(--primary-soft)",
+      border: "var(--primary-border)",
       icon: ShieldAlert
     },
     {
@@ -42,7 +48,9 @@ export const EmergencyServices: React.FC = () => {
       number: "108",
       description: "Immediate emergency medical technician and hospital transit dispatch service.",
       badge: "Medical Emergency",
-      color: "#10b981",
+      color: "var(--success)",
+      bg: "var(--success-soft)",
+      border: "var(--success-border)",
       icon: Activity
     },
     {
@@ -50,7 +58,9 @@ export const EmergencyServices: React.FC = () => {
       number: "1098",
       description: "24-hour nationwide emergency phone outreach service for children and minors in need of care & protection.",
       badge: "Child Protection",
-      color: "#f59e0b",
+      color: "var(--warning)",
+      bg: "var(--warning-soft)",
+      border: "var(--warning-border)",
       icon: HeartHandshake
     },
     {
@@ -58,7 +68,9 @@ export const EmergencyServices: React.FC = () => {
       number: "14416",
       description: "National tele-mental health support service offering confidential counseling and distress relief.",
       badge: "Mental Wellness",
-      color: "#0ea5e9",
+      color: "var(--info)",
+      bg: "var(--info-soft)",
+      border: "var(--info-border)",
       icon: LifeBuoy
     }
   ];
@@ -69,7 +81,7 @@ export const EmergencyServices: React.FC = () => {
       {/* Header */}
       <div style={{ marginBottom: '2rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-          <div style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#ef4444', padding: '0.6rem', borderRadius: '12px' }}>
+          <div style={{ background: 'var(--danger-soft)', color: 'var(--error)', border: '1px solid var(--danger-border)', padding: '0.6rem', borderRadius: '12px' }}>
             <PhoneCall size={26} />
           </div>
           <h1 style={{ fontSize: '2.2rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
@@ -83,8 +95,8 @@ export const EmergencyServices: React.FC = () => {
 
       {/* Guidance Alert */}
       <div style={{ 
-        background: 'rgba(99, 102, 241, 0.08)', 
-        border: '1px solid rgba(99, 102, 241, 0.25)', 
+        background: 'var(--primary-soft)', 
+        border: '1px solid var(--primary-border)', 
         borderRadius: '14px', 
         padding: '1.25rem', 
         marginBottom: '2.5rem',
@@ -120,10 +132,10 @@ export const EmergencyServices: React.FC = () => {
             >
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
-                  <div style={{ background: `${item.color}20`, color: item.color, padding: '0.75rem', borderRadius: '14px' }}>
+                  <div style={{ background: item.bg, color: item.color, border: `1px solid ${item.border}`, padding: '0.75rem', borderRadius: '12px' }}>
                     <Icon size={24} />
                   </div>
-                  <span className="badge" style={{ background: `${item.color}15`, color: item.color, border: `1px solid ${item.color}30` }}>
+                  <span className="badge" style={{ background: item.bg, color: item.color, border: `1px solid ${item.border}` }}>
                     {item.badge}
                   </span>
                 </div>
@@ -151,8 +163,7 @@ export const EmergencyServices: React.FC = () => {
                     padding: '0.65rem 1.4rem', 
                     fontSize: '0.95rem', 
                     fontWeight: 700,
-                    gap: '0.4rem',
-                    boxShadow: `0 4px 15px ${item.color}40`
+                    gap: '0.4rem'
                   }}
                 >
                   <Phone size={16} /> Call {item.number}

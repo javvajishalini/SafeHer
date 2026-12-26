@@ -35,7 +35,7 @@ export const EmergencyContacts: React.FC = () => {
       {/* Header */}
       <div style={{ marginBottom: '2rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
-          <div style={{ background: 'rgba(99, 102, 241, 0.1)', color: 'var(--primary)', padding: '0.6rem', borderRadius: '12px' }}>
+          <div style={{ background: 'var(--primary-soft)', color: 'var(--primary)', border: '1px solid var(--primary-border)', padding: '0.6rem', borderRadius: '12px' }}>
             <Users size={28} />
           </div>
           <div>
@@ -50,8 +50,8 @@ export const EmergencyContacts: React.FC = () => {
 
         {/* Informational Banner */}
         <div style={{ 
-          background: 'rgba(99, 102, 241, 0.06)', 
-          border: '1px solid rgba(99, 102, 241, 0.2)', 
+          background: 'var(--primary-soft)', 
+          border: '1px solid var(--primary-border)', 
           borderRadius: '16px', 
           padding: '1rem 1.25rem', 
           marginTop: '1.25rem',
@@ -68,7 +68,7 @@ export const EmergencyContacts: React.FC = () => {
 
       {loading ? (
         <div className="card" style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-          <div style={{ display: 'inline-block', width: '32px', height: '32px', border: '3px solid rgba(99,102,241,0.2)', borderTopColor: 'var(--primary)', borderRadius: '50%', animation: 'spin 1s linear infinite', marginBottom: '1rem' }}></div>
+          <div style={{ display: 'inline-block', width: '32px', height: '32px', border: '3px solid var(--primary-soft)', borderTopColor: 'var(--primary)', borderRadius: '50%', animation: 'spin 1s linear infinite', marginBottom: '1rem' }}></div>
           <p>Loading your emergency contacts...</p>
         </div>
       ) : (

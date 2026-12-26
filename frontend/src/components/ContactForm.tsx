@@ -67,7 +67,7 @@ export const ContactForm: React.FC<Props> = ({ contact, onSuccess, onCancel }) =
   };
 
   return (
-    <div className="card animate-fade-in" style={{ border: '2px solid rgba(99, 102, 241, 0.4)', padding: '2rem' }}>
+    <div className="card animate-fade-in" style={{ border: '2px solid var(--primary-border)', padding: '2rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
         <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
           {contact ? '✏️ Edit Emergency Contact' : '➕ Add Emergency Contact'}
@@ -82,9 +82,9 @@ export const ContactForm: React.FC<Props> = ({ contact, onSuccess, onCancel }) =
 
       {error && (
         <div style={{ 
-          background: 'rgba(239, 68, 68, 0.12)', 
-          color: '#ef4444', 
-          border: '1px solid rgba(239, 68, 68, 0.3)', 
+          background: 'var(--danger-soft)', 
+          color: 'var(--error)', 
+          border: '1px solid var(--danger-border)', 
           padding: '0.75rem 1rem', 
           borderRadius: '10px', 
           marginBottom: '1.25rem',

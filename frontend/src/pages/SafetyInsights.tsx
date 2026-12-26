@@ -83,7 +83,7 @@ export const SafetyInsights: React.FC = () => {
       {/* Header Banner */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1.25rem', marginBottom: '2.5rem' }}>
         <div>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(139, 92, 246, 0.1)', color: '#8b5cf6', padding: '0.35rem 0.85rem', borderRadius: '9999px', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.75rem', border: '1px solid rgba(139, 92, 246, 0.2)' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'var(--accent-soft)', color: 'var(--accent)', padding: '0.35rem 0.85rem', borderRadius: '9999px', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.75rem', border: '1px solid var(--accent-border)' }}>
             <Sparkles size={15} /> SafeHer AI Intelligence Core
           </div>
           <h1 style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--text-main)', letterSpacing: '-0.025em', margin: 0 }}>
@@ -117,16 +117,16 @@ export const SafetyInsights: React.FC = () => {
       {/* Top Metric Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
         
-        <div className="card" style={{ borderLeft: '4px solid #8b5cf6' }}>
+        <div className="card" style={{ borderLeft: '4px solid var(--accent)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
             <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               Logged Incidents
             </span>
-            <span className="badge" style={{ background: 'rgba(139, 92, 246, 0.12)', color: '#8b5cf6' }}>
+            <span className="badge" style={{ background: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--accent-border)' }}>
               Diary Vault
             </span>
           </div>
-          <div style={{ fontSize: '2.8rem', fontWeight: 800, color: '#8b5cf6', lineHeight: 1.1, margin: '0.35rem 0' }}>
+          <div style={{ fontSize: '2.8rem', fontWeight: 800, color: 'var(--accent)', lineHeight: 1.1, margin: '0.35rem 0' }}>
             {diaryCount}
           </div>
           <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
@@ -134,7 +134,7 @@ export const SafetyInsights: React.FC = () => {
           </span>
         </div>
 
-        <div className="card" style={{ borderLeft: '4px solid #ef4444' }}>
+        <div className="card" style={{ borderLeft: '4px solid var(--error)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
             <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               SOS Beacons
@@ -143,7 +143,7 @@ export const SafetyInsights: React.FC = () => {
               Emergency
             </span>
           </div>
-          <div style={{ fontSize: '2.8rem', fontWeight: 800, color: '#ef4444', lineHeight: 1.1, margin: '0.35rem 0' }}>
+          <div style={{ fontSize: '2.8rem', fontWeight: 800, color: 'var(--error)', lineHeight: 1.1, margin: '0.35rem 0' }}>
             {sosCount}
           </div>
           <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
@@ -174,26 +174,26 @@ export const SafetyInsights: React.FC = () => {
       {analysis && (
         <div className="card animate-slide-up" style={{ 
           marginBottom: '2.5rem', 
-          border: '1.5px solid rgba(139, 92, 246, 0.35)', 
-          background: 'linear-gradient(180deg, rgba(139, 92, 246, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%)',
+          border: '1.5px solid var(--accent-border)', 
+          background: 'linear-gradient(180deg, var(--accent-soft) 0%, var(--card-bg) 100%)',
           padding: '2.5rem',
-          boxShadow: '0 12px 35px -5px rgba(139, 92, 246, 0.15)'
+          boxShadow: 'var(--card-hover-shadow)'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.25rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <div style={{ background: 'rgba(139, 92, 246, 0.15)', color: '#8b5cf6', padding: '0.65rem', borderRadius: '12px' }}>
+              <div style={{ background: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--accent-border)', padding: '0.65rem', borderRadius: '12px' }}>
                 <Sparkles size={24} />
               </div>
               <div>
                 <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
                   AI Safety Pattern Synthesis
                 </h3>
-                <span style={{ fontSize: '0.85rem', color: '#8b5cf6', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.85rem', color: 'var(--accent)', fontWeight: 600 }}>
                   Model: SafeHer Behavioral Heuristics Engine
                 </span>
               </div>
             </div>
-            <span className="badge" style={{ background: 'rgba(139, 92, 246, 0.12)', color: '#8b5cf6', border: '1px solid rgba(139, 92, 246, 0.3)', padding: '0.4rem 0.85rem' }}>
+            <span className="badge" style={{ background: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--accent-border)', padding: '0.4rem 0.85rem' }}>
               Verified Synthesis
             </span>
           </div>
@@ -208,7 +208,7 @@ export const SafetyInsights: React.FC = () => {
             {/* Patterns */}
             <div style={{ background: 'var(--card-bg)', padding: '1.5rem', borderRadius: '16px', border: 'var(--glass-border)' }}>
               <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <TrendingUp size={18} color="#8b5cf6" /> Identified Behavioral Patterns
+                <TrendingUp size={18} color="var(--accent)" /> Identified Behavioral Patterns
               </h4>
               <ul style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', color: 'var(--text-main)', fontSize: '0.92rem' }}>
                 {analysis.patterns?.map((p, i) => (
@@ -220,7 +220,7 @@ export const SafetyInsights: React.FC = () => {
             {/* Recommendations */}
             <div style={{ background: 'var(--card-bg)', padding: '1.5rem', borderRadius: '16px', border: 'var(--glass-border)' }}>
               <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <ShieldCheck size={18} color="#10b981" /> Tailored Safety Precautions
+                <ShieldCheck size={18} color="var(--success)" /> Tailored Safety Precautions
               </h4>
               <ul style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', color: 'var(--text-main)', fontSize: '0.92rem' }}>
                 {analysis.recommendations?.map((r, i) => (
@@ -231,7 +231,7 @@ export const SafetyInsights: React.FC = () => {
           </div>
 
           {/* AI Disclaimer */}
-          <div style={{ marginTop: '1.75rem', padding: '0.85rem 1.25rem', background: 'rgba(99, 102, 241, 0.05)', borderRadius: '12px', fontSize: '0.85rem', color: 'var(--text-muted)', border: '1px solid rgba(99, 102, 241, 0.12)' }}>
+          <div style={{ marginTop: '1.75rem', padding: '0.85rem 1.25rem', background: 'var(--primary-soft)', borderRadius: '12px', fontSize: '0.85rem', color: 'var(--text-muted)', border: '1px solid var(--primary-border)' }}>
             <strong>Safety AI Disclaimer:</strong> {analysis.disclaimer || "SafeHer AI insights highlight contextual patterns from self-reported diary entries and serve as situational guidance. They do not predict crime."}
           </div>
         </div>
@@ -260,12 +260,12 @@ export const SafetyInsights: React.FC = () => {
             {Object.entries(categoryBreakdown).map(([category, count]) => {
               const percentage = Math.round((count / totalCategorized) * 100);
               return (
-                <div key={category} style={{ background: 'rgba(99, 102, 241, 0.02)', padding: '0.75rem 1rem', borderRadius: '12px', border: '1px solid rgba(226, 232, 240, 0.5)' }}>
+                <div key={category} style={{ background: 'var(--bg-secondary)', padding: '0.75rem 1rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.92rem', marginBottom: '0.5rem' }}>
                     <span style={{ fontWeight: 700, color: 'var(--text-main)' }}>{category.replace('_', ' ')}</span>
                     <span style={{ color: 'var(--primary)', fontWeight: 700 }}>{count} ({percentage}%)</span>
                   </div>
-                  <div style={{ width: '100%', height: '8px', background: 'rgba(0,0,0,0.06)', borderRadius: '9999px', overflow: 'hidden' }}>
+                  <div style={{ width: '100%', height: '8px', background: 'var(--border-color)', borderRadius: '9999px', overflow: 'hidden' }}>
                     <div style={{ width: `${percentage}%`, height: '100%', background: 'var(--primary-gradient)', borderRadius: '9999px', transition: 'width 0.8s cubic-bezier(0.16, 1, 0.3, 1)' }}></div>
                   </div>
                 </div>
@@ -279,7 +279,7 @@ export const SafetyInsights: React.FC = () => {
       <div className="card" style={{ padding: '2rem', marginTop: '2rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
           <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Radio size={20} color="#ef4444" /> SOS Distress Mode Distribution
+            <Radio size={20} color="var(--error)" /> SOS Distress Mode Distribution
           </h3>
           <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>
             {sosCount} Total Distress Beacons Triggered
@@ -297,27 +297,27 @@ export const SafetyInsights: React.FC = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             {Object.entries(sosTypeBreakdown).map(([type, count]) => {
               const percentage = Math.round((count / sosCount) * 100);
-              const colorMap: Record<string, string> = {
-                STANDARD: '#ef4444',
-                ONE_TOUCH: '#ef4444',
-                SILENT: '#8b5cf6',
-                VOICE: '#06b6d4',
-                SHAKE: '#f97316',
-                HIDDEN: '#6366f1',
-                IN_JOURNEY: '#3b82f6',
-                OVERDUE: '#f59e0b',
+              const styleMap: Record<string, { color: string; bg: string; border: string }> = {
+                STANDARD: { color: 'var(--error)', bg: 'var(--danger-soft)', border: 'var(--danger-border)' },
+                ONE_TOUCH: { color: 'var(--error)', bg: 'var(--danger-soft)', border: 'var(--danger-border)' },
+                SILENT: { color: 'var(--accent)', bg: 'var(--accent-soft)', border: 'var(--accent-border)' },
+                VOICE: { color: 'var(--info)', bg: 'var(--info-soft)', border: 'var(--info-border)' },
+                SHAKE: { color: 'var(--warning)', bg: 'var(--warning-soft)', border: 'var(--warning-border)' },
+                HIDDEN: { color: 'var(--primary)', bg: 'var(--primary-soft)', border: 'var(--primary-border)' },
+                IN_JOURNEY: { color: 'var(--info)', bg: 'var(--info-soft)', border: 'var(--info-border)' },
+                OVERDUE: { color: 'var(--warning)', bg: 'var(--warning-soft)', border: 'var(--warning-border)' },
               };
-              const color = colorMap[type] || '#ef4444';
+              const s = styleMap[type] || styleMap.STANDARD;
               return (
-                <div key={type} style={{ background: `${color}08`, padding: '0.75rem 1rem', borderRadius: '12px', border: `1px solid ${color}33` }}>
+                <div key={type} style={{ background: s.bg, padding: '0.75rem 1rem', borderRadius: '12px', border: `1px solid ${s.border}` }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.92rem', marginBottom: '0.5rem' }}>
                     <span style={{ fontWeight: 700, color: 'var(--text-main)' }}>
                       {type.replace('_', ' ')} SOS
                     </span>
-                    <span style={{ color: color, fontWeight: 700 }}>{count} ({percentage}%)</span>
+                    <span style={{ color: s.color, fontWeight: 700 }}>{count} ({percentage}%)</span>
                   </div>
-                  <div style={{ width: '100%', height: '8px', background: 'rgba(0,0,0,0.06)', borderRadius: '9999px', overflow: 'hidden' }}>
-                    <div style={{ width: `${percentage}%`, height: '100%', background: color, borderRadius: '9999px', transition: 'width 0.8s cubic-bezier(0.16, 1, 0.3, 1)' }}></div>
+                  <div style={{ width: '100%', height: '8px', background: 'var(--border-color)', borderRadius: '9999px', overflow: 'hidden' }}>
+                    <div style={{ width: `${percentage}%`, height: '100%', background: s.color, borderRadius: '9999px', transition: 'width 0.8s cubic-bezier(0.16, 1, 0.3, 1)' }}></div>
                   </div>
                 </div>
               );

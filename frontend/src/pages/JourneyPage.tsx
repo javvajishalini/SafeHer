@@ -314,7 +314,7 @@ export const JourneyPage: React.FC = () => {
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
         <div>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', background: 'rgba(99, 102, 241, 0.08)', color: 'var(--primary)', padding: '0.3rem 0.75rem', borderRadius: '9999px', fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.5rem', border: '1px solid rgba(99, 102, 241, 0.2)' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', background: 'var(--primary-soft)', color: 'var(--primary)', padding: '0.3rem 0.75rem', borderRadius: '9999px', fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.5rem', border: '1px solid var(--primary-border)' }}>
             <ShieldCheck size={14} /> Automated Travel Companion
           </div>
           <h1 style={{ fontSize: '2.4rem', fontWeight: 900, color: 'var(--text-main)', letterSpacing: '-0.5px', margin: 0 }}>
@@ -343,13 +343,13 @@ export const JourneyPage: React.FC = () => {
           style={{ 
             marginBottom: '2.5rem', 
             padding: '2.5rem 2rem',
-            border: isOverdueState ? '2px solid #ef4444' : '2px solid var(--primary)',
+            border: isOverdueState ? '2px solid var(--error)' : '2px solid var(--primary)',
             background: isOverdueState 
-              ? 'linear-gradient(180deg, rgba(239, 68, 68, 0.08) 0%, rgba(15, 23, 42, 0.02) 100%)' 
-              : 'linear-gradient(180deg, rgba(99, 102, 241, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%)',
+              ? 'linear-gradient(180deg, var(--danger-soft) 0%, var(--card-bg) 100%)' 
+              : 'linear-gradient(180deg, var(--primary-soft) 0%, var(--card-bg) 100%)',
             boxShadow: isOverdueState 
-              ? '0 12px 50px rgba(239, 68, 68, 0.25)' 
-              : '0 12px 40px rgba(99, 102, 241, 0.15)',
+              ? 'var(--danger-glow)' 
+              : 'var(--card-hover-shadow)',
             borderRadius: '20px'
           }}
         >
@@ -359,8 +359,9 @@ export const JourneyPage: React.FC = () => {
               <div style={{ 
                 padding: '0.9rem', 
                 borderRadius: '50%', 
-                background: isOverdueState ? 'rgba(239, 68, 68, 0.2)' : 'rgba(99, 102, 241, 0.15)',
-                color: isOverdueState ? '#ef4444' : 'var(--primary)'
+                background: isOverdueState ? 'var(--danger-soft)' : 'var(--primary-soft)',
+                color: isOverdueState ? 'var(--error)' : 'var(--primary)',
+                border: isOverdueState ? '1px solid var(--danger-border)' : '1px solid var(--primary-border)'
               }}>
                 {isOverdueState ? <ShieldAlert size={34} /> : <Navigation size={34} />}
               </div>
@@ -371,7 +372,7 @@ export const JourneyPage: React.FC = () => {
                     borderRadius: '9999px', 
                     fontSize: '0.75rem', 
                     fontWeight: 900, 
-                    background: isOverdueState ? '#ef4444' : '#10b981', 
+                    background: isOverdueState ? 'var(--danger)' : 'var(--success)', 
                     color: 'white',
                     letterSpacing: '0.05em'
                   }}>
@@ -392,13 +393,13 @@ export const JourneyPage: React.FC = () => {
               textAlign: 'right', 
               padding: '0.85rem 1.75rem', 
               borderRadius: '14px', 
-              background: isOverdueState ? 'rgba(239, 68, 68, 0.15)' : 'rgba(99, 102, 241, 0.12)',
-              border: isOverdueState ? '1px solid #ef4444' : '1px solid rgba(99, 102, 241, 0.25)'
+              background: isOverdueState ? 'var(--danger-soft)' : 'var(--primary-soft)',
+              border: isOverdueState ? '1px solid var(--danger-border)' : '1px solid var(--primary-border)'
             }}>
-              <div style={{ fontSize: '0.8rem', textTransform: 'uppercase', fontWeight: 800, color: isOverdueState ? '#ef4444' : 'var(--primary)' }}>
+              <div style={{ fontSize: '0.8rem', textTransform: 'uppercase', fontWeight: 800, color: isOverdueState ? 'var(--error)' : 'var(--primary)' }}>
                 {isOverdueState ? 'Overdue Elapsed' : 'Arrival Deadline In'}
               </div>
-              <div style={{ fontSize: '2.1rem', fontWeight: 900, fontFamily: 'monospace', color: isOverdueState ? '#ef4444' : 'var(--text-main)', letterSpacing: '1px' }}>
+              <div style={{ fontSize: '2.1rem', fontWeight: 900, fontFamily: 'monospace', color: isOverdueState ? 'var(--error)' : 'var(--text-main)', letterSpacing: '1px' }}>
                 {countdownText}
               </div>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
@@ -410,8 +411,8 @@ export const JourneyPage: React.FC = () => {
           {/* OVERDUE CRITICAL BANNER (Requirement 14) */}
           {isOverdueState && (
             <div style={{ 
-              background: 'rgba(239, 68, 68, 0.15)', 
-              borderLeft: '4px solid #ef4444', 
+              background: 'var(--danger-soft)', 
+              borderLeft: '4px solid var(--error)', 
               padding: '1.1rem 1.25rem', 
               borderRadius: '10px', 
               marginBottom: '1.5rem',
@@ -419,9 +420,9 @@ export const JourneyPage: React.FC = () => {
               alignItems: 'center',
               gap: '1rem'
             }}>
-              <AlertTriangle size={28} color="#ef4444" style={{ flexShrink: 0 }} />
+              <AlertTriangle size={28} color="var(--error)" style={{ flexShrink: 0 }} />
               <div>
-                <strong style={{ color: '#ef4444', fontSize: '1rem' }}>Safety Timeout Alert Triggered: </strong>
+                <strong style={{ color: 'var(--error)', fontSize: '1rem' }}>Safety Timeout Alert Triggered: </strong>
                 <span style={{ color: 'var(--text-main)', fontSize: '0.92rem' }}>
                   You have not confirmed arrival within the expected time window + safety buffer. An automatic emergency dispatch with your latest GPS coordinates has been delivered to your emergency contacts.
                 </span>
@@ -431,8 +432,8 @@ export const JourneyPage: React.FC = () => {
 
           {/* LIVE TRANSPARENT LOCATION SHARING NOTICE (Requirement 16) */}
           <div style={{
-            background: 'rgba(99, 102, 241, 0.06)',
-            border: '1px solid rgba(99, 102, 241, 0.2)',
+            background: 'var(--primary-soft)',
+            border: '1px solid var(--primary-border)',
             borderRadius: '12px',
             padding: '0.9rem 1.25rem',
             marginBottom: '1.5rem',
@@ -454,7 +455,7 @@ export const JourneyPage: React.FC = () => {
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#ef4444',
+                color: 'var(--error)',
                 fontSize: '0.85rem',
                 fontWeight: 700,
                 cursor: 'pointer',
@@ -502,7 +503,7 @@ export const JourneyPage: React.FC = () => {
           {/* TELEMETRY STATUS */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.75rem', fontSize: '0.85rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-muted)' }}>
-              <Activity size={16} color="#10b981" />
+              <Activity size={16} color="var(--success)" />
               <span>Telemetry: <strong>{trackingStatus}</strong></span>
             </div>
 
@@ -524,10 +525,8 @@ export const JourneyPage: React.FC = () => {
               type="button"
               onClick={() => setShowArrivalModal(true)}
               disabled={actionLoading}
-              className="btn" 
+              className="btn btn-success" 
               style={{ 
-                background: '#10b981', 
-                color: 'white', 
                 padding: '0.9rem 1.85rem', 
                 fontSize: '1.05rem', 
                 fontWeight: 800, 
@@ -535,8 +534,7 @@ export const JourneyPage: React.FC = () => {
                 display: 'inline-flex', 
                 alignItems: 'center', 
                 gap: '0.5rem',
-                borderRadius: '12px',
-                boxShadow: '0 4px 15px rgba(16, 185, 129, 0.35)'
+                borderRadius: '12px'
               }}
             >
               <CheckCircle size={20} /> I Have Arrived Safely
@@ -555,8 +553,7 @@ export const JourneyPage: React.FC = () => {
                 display: 'inline-flex', 
                 alignItems: 'center', 
                 gap: '0.5rem',
-                borderRadius: '12px',
-                boxShadow: '0 4px 15px rgba(239, 68, 68, 0.3)'
+                borderRadius: '12px'
               }}
             >
               <ShieldAlert size={18} /> Emergency / SOS Distress
@@ -610,8 +607,8 @@ export const JourneyPage: React.FC = () => {
               width: '64px',
               height: '64px',
               borderRadius: '50%',
-              background: 'rgba(16, 185, 129, 0.15)',
-              color: '#10b981',
+              background: 'var(--success-soft)',
+              color: 'var(--success)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -663,14 +660,11 @@ export const JourneyPage: React.FC = () => {
                 type="button"
                 onClick={confirmArrival}
                 disabled={actionLoading}
-                className="btn"
+                className="btn btn-success"
                 style={{
                   width: 'auto',
                   padding: '0.8rem 2rem',
-                  background: '#10b981',
-                  color: 'white',
-                  fontWeight: 800,
-                  boxShadow: '0 4px 15px rgba(16, 185, 129, 0.35)'
+                  fontWeight: 800
                 }}
               >
                 YES, I ARRIVED

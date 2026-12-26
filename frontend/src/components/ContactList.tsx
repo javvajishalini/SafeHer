@@ -64,9 +64,9 @@ export const ContactList: React.FC<Props> = ({ contacts, refresh }) => {
     <div>
       {error && (
         <div style={{ 
-          background: 'rgba(239, 68, 68, 0.12)', 
-          color: '#ef4444', 
-          border: '1px solid rgba(239, 68, 68, 0.3)', 
+          background: 'var(--danger-soft)', 
+          color: 'var(--error)', 
+          border: '1px solid var(--danger-border)', 
           padding: '1rem', 
           borderRadius: '12px', 
           marginBottom: '1.5rem',
@@ -115,7 +115,7 @@ export const ContactList: React.FC<Props> = ({ contacts, refresh }) => {
       {/* Contacts List Grid */}
       {contacts.length === 0 ? (
         <div className="card" style={{ textAlign: 'center', padding: '3.5rem 1.5rem' }}>
-          <div style={{ display: 'inline-flex', padding: '1rem', borderRadius: '50%', background: 'rgba(99, 102, 241, 0.1)', color: 'var(--primary)', marginBottom: '1rem' }}>
+          <div style={{ display: 'inline-flex', padding: '1rem', borderRadius: '50%', background: 'var(--primary-soft)', color: 'var(--primary)', marginBottom: '1rem' }}>
             <Heart size={36} />
           </div>
           <h3 style={{ fontSize: '1.25rem', fontWeight: 600, marginBottom: '0.5rem' }}>No Emergency Contacts Yet</h3>
@@ -142,7 +142,7 @@ export const ContactList: React.FC<Props> = ({ contacts, refresh }) => {
                   display: 'flex', 
                   flexDirection: 'column', 
                   justifyContent: 'space-between',
-                  border: isPrimary ? '2px solid rgba(99, 102, 241, 0.5)' : undefined,
+                  border: isPrimary ? '2px solid var(--primary-border)' : undefined,
                   opacity: c.isActive ? 1 : 0.7
                 }}
               >
@@ -153,7 +153,7 @@ export const ContactList: React.FC<Props> = ({ contacts, refresh }) => {
                         width: '46px', 
                         height: '46px', 
                         borderRadius: '14px', 
-                        background: isPrimary ? 'var(--primary-gradient)' : 'rgba(99, 102, 241, 0.1)', 
+                        background: isPrimary ? 'var(--primary-gradient)' : 'var(--primary-soft)', 
                         color: isPrimary ? 'white' : 'var(--primary)',
                         display: 'flex',
                         alignItems: 'center',
@@ -184,7 +184,7 @@ export const ContactList: React.FC<Props> = ({ contacts, refresh }) => {
                   </div>
 
                   {/* Phone & Details */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '1rem', padding: '1rem', background: 'rgba(0,0,0,0.02)', borderRadius: '12px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '1rem', padding: '1rem', background: 'var(--bg-secondary)', borderRadius: '12px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.95rem' }}>
                       <Phone size={16} color="var(--primary)" />
                       <a href={`tel:${c.phoneNumber}`} style={{ fontWeight: 600 }}>{c.phoneNumber}</a>
@@ -205,9 +205,9 @@ export const ContactList: React.FC<Props> = ({ contacts, refresh }) => {
                     className="btn" 
                     style={{ 
                       flex: 1, 
-                      background: 'rgba(16, 185, 129, 0.1)', 
-                      color: '#10b981', 
-                      border: '1px solid rgba(16, 185, 129, 0.3)',
+                      background: 'var(--success-soft)', 
+                      color: 'var(--success)', 
+                      border: '1px solid var(--success-border)',
                       padding: '0.5rem 0.75rem',
                       fontSize: '0.85rem',
                       gap: '0.35rem'
@@ -222,9 +222,9 @@ export const ContactList: React.FC<Props> = ({ contacts, refresh }) => {
                     className="btn" 
                     style={{ 
                       flex: 1, 
-                      background: 'rgba(99, 102, 241, 0.1)', 
+                      background: 'var(--primary-soft)', 
                       color: 'var(--primary)', 
-                      border: '1px solid rgba(99, 102, 241, 0.3)',
+                      border: '1px solid var(--primary-border)',
                       padding: '0.5rem 0.75rem',
                       fontSize: '0.85rem',
                       gap: '0.35rem'
@@ -239,9 +239,9 @@ export const ContactList: React.FC<Props> = ({ contacts, refresh }) => {
                     className="btn" 
                     style={{ 
                       flex: 1, 
-                      background: c.isActive ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)', 
-                      color: c.isActive ? '#ef4444' : '#10b981', 
-                      border: `1px solid ${c.isActive ? 'rgba(239, 68, 68, 0.3)' : 'rgba(16, 185, 129, 0.3)'}`,
+                      background: c.isActive ? 'var(--danger-soft)' : 'var(--success-soft)', 
+                      color: c.isActive ? 'var(--error)' : 'var(--success)', 
+                      border: `1px solid ${c.isActive ? 'var(--danger-border)' : 'var(--success-border)'}`,
                       padding: '0.5rem 0.75rem',
                       fontSize: '0.85rem',
                       gap: '0.35rem'
@@ -259,8 +259,8 @@ export const ContactList: React.FC<Props> = ({ contacts, refresh }) => {
                       width: 'auto',
                       padding: '0.5rem 0.75rem', 
                       background: 'transparent', 
-                      color: '#ef4444', 
-                      border: '1px solid rgba(239, 68, 68, 0.2)' 
+                      color: 'var(--error)', 
+                      border: '1px solid var(--danger-border)' 
                     }}
                     title="Delete contact"
                   >

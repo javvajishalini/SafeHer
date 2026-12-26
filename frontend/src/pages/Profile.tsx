@@ -131,7 +131,7 @@ export const Profile: React.FC = () => {
           <div style={{ 
             width: '64px', 
             height: '64px', 
-            borderRadius: '20px', 
+            borderRadius: '18px', 
             background: 'var(--primary-gradient)', 
             color: 'white', 
             display: 'flex', 
@@ -139,7 +139,7 @@ export const Profile: React.FC = () => {
             justifyContent: 'center',
             fontSize: '1.75rem',
             fontWeight: 800,
-            boxShadow: '0 8px 20px rgba(99, 102, 241, 0.4)'
+            boxShadow: 'var(--glass-shadow)'
           }}>
             {profile?.fullName ? profile.fullName.charAt(0).toUpperCase() : 'U'}
           </div>
@@ -155,14 +155,14 @@ export const Profile: React.FC = () => {
         </div>
 
         {message && (
-          <div style={{ background: 'rgba(16, 185, 129, 0.12)', color: '#10b981', padding: '0.85rem 1rem', borderRadius: '12px', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div style={{ background: 'var(--success-soft)', color: 'var(--success)', border: '1px solid var(--success-border)', padding: '0.85rem 1rem', borderRadius: '12px', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <CheckCircle size={18} />
             <span>{message}</span>
           </div>
         )}
 
         {error && (
-          <div style={{ background: 'rgba(239, 68, 68, 0.12)', color: '#ef4444', padding: '0.85rem 1rem', borderRadius: '12px', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div style={{ background: 'var(--danger-soft)', color: 'var(--error)', border: '1px solid var(--danger-border)', padding: '0.85rem 1rem', borderRadius: '12px', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <AlertCircle size={18} />
             <span>{error}</span>
           </div>
@@ -235,14 +235,14 @@ export const Profile: React.FC = () => {
         </h3>
 
         {pwMessage && (
-          <div style={{ background: 'rgba(16, 185, 129, 0.12)', color: '#10b981', padding: '0.85rem 1rem', borderRadius: '12px', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div style={{ background: 'var(--success-soft)', color: 'var(--success)', border: '1px solid var(--success-border)', padding: '0.85rem 1rem', borderRadius: '12px', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <CheckCircle size={18} />
             <span>{pwMessage}</span>
           </div>
         )}
 
         {pwError && (
-          <div style={{ background: 'rgba(239, 68, 68, 0.12)', color: '#ef4444', padding: '0.85rem 1rem', borderRadius: '12px', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div style={{ background: 'var(--danger-soft)', color: 'var(--error)', border: '1px solid var(--danger-border)', padding: '0.85rem 1rem', borderRadius: '12px', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <AlertCircle size={18} />
             <span>{pwError}</span>
           </div>
@@ -299,8 +299,8 @@ export const Profile: React.FC = () => {
       </div>
 
       {/* Danger Zone */}
-      <div className="card" style={{ padding: '2rem', border: '1px solid rgba(239, 68, 68, 0.3)', background: 'rgba(239, 68, 68, 0.03)' }}>
-        <h4 style={{ color: '#ef4444', fontSize: '1.1rem', fontWeight: 700, margin: '0 0 0.5rem 0' }}>
+      <div className="card" style={{ padding: '2rem', border: '1px solid var(--danger-border)', background: 'var(--danger-soft)' }}>
+        <h4 style={{ color: 'var(--error)', fontSize: '1.1rem', fontWeight: 700, margin: '0 0 0.5rem 0' }}>
           Danger Zone
         </h4>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1rem' }}>
@@ -309,7 +309,7 @@ export const Profile: React.FC = () => {
         <button 
           onClick={handleDeleteAccount}
           className="btn" 
-          style={{ width: 'auto', background: 'transparent', color: '#ef4444', border: '1px solid rgba(239, 68, 68, 0.4)', gap: '0.4rem', padding: '0.6rem 1.25rem', fontSize: '0.9rem' }}
+          style={{ width: 'auto', background: 'transparent', color: 'var(--error)', border: '1px solid var(--danger-border)', gap: '0.4rem', padding: '0.6rem 1.25rem', fontSize: '0.9rem' }}
         >
           <Trash2 size={16} /> Delete SafeHer Account
         </button>

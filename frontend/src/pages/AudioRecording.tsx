@@ -125,7 +125,7 @@ export const AudioRecording: React.FC = () => {
       {/* Header */}
       <div style={{ marginBottom: '2rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-          <div style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#a855f7', padding: '0.6rem', borderRadius: '12px' }}>
+          <div style={{ background: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--accent-border)', padding: '0.6rem', borderRadius: '12px' }}>
             <Mic size={26} />
           </div>
           <h1 style={{ fontSize: '2.2rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
@@ -139,9 +139,9 @@ export const AudioRecording: React.FC = () => {
 
       {error && (
         <div style={{ 
-          background: 'rgba(239, 68, 68, 0.12)', 
-          color: '#ef4444', 
-          border: '1px solid rgba(239, 68, 68, 0.3)', 
+          background: 'var(--danger-soft)', 
+          color: 'var(--error)', 
+          border: '1px solid var(--danger-border)', 
           padding: '1rem', 
           borderRadius: '12px', 
           marginBottom: '1.5rem',
@@ -158,8 +158,8 @@ export const AudioRecording: React.FC = () => {
       <div className="card" style={{ 
         padding: '3rem 2rem', 
         textAlign: 'center', 
-        border: isRecording ? '2px solid #ef4444' : '1px solid var(--border-color)',
-        background: isRecording ? 'rgba(239, 68, 68, 0.05)' : undefined,
+        border: isRecording ? '2px solid var(--error)' : '1px solid var(--border-color)',
+        background: isRecording ? 'var(--danger-soft)' : undefined,
         marginBottom: '2.5rem'
       }}>
         {isRecording ? (
@@ -168,7 +168,7 @@ export const AudioRecording: React.FC = () => {
               width: '80px', 
               height: '80px', 
               borderRadius: '50%', 
-              background: '#ef4444', 
+              background: 'var(--danger)', 
               color: 'white', 
               display: 'flex', 
               alignItems: 'center', 
@@ -179,7 +179,7 @@ export const AudioRecording: React.FC = () => {
               <Mic size={36} />
             </div>
 
-            <div style={{ fontSize: '2.8rem', fontWeight: 800, color: '#ef4444', fontFamily: 'monospace', letterSpacing: '2px', marginBottom: '0.5rem' }}>
+            <div style={{ fontSize: '2.8rem', fontWeight: 800, color: 'var(--error)', fontFamily: 'monospace', letterSpacing: '2px', marginBottom: '0.5rem' }}>
               {formatTime(recordingDuration)}
             </div>
 
@@ -193,13 +193,13 @@ export const AudioRecording: React.FC = () => {
                 className="btn btn-danger" 
                 style={{ width: 'auto', padding: '1rem 2.5rem', fontSize: '1.1rem', gap: '0.5rem', margin: '0 auto' }}
               >
-                <Square size={20} /> Stop & Save Recording
+                <Square size={20} /> Stop &amp; Save Recording
               </button>
             </div>
           </div>
         ) : (
           <div>
-            <div style={{ width: '70px', height: '70px', borderRadius: '50%', background: 'rgba(168, 85, 247, 0.15)', color: '#a855f7', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem' }}>
+            <div style={{ width: '70px', height: '70px', borderRadius: '50%', background: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--accent-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem' }}>
               <Volume2 size={34} />
             </div>
 
@@ -254,7 +254,7 @@ export const AudioRecording: React.FC = () => {
                     href={rec.url} 
                     download={`SafeHer-Audio-${rec.id}.webm`}
                     className="btn" 
-                    style={{ width: 'auto', padding: '0.5rem 0.85rem', fontSize: '0.85rem', gap: '0.35rem', background: 'rgba(99, 102, 241, 0.1)', color: 'var(--primary)' }}
+                    style={{ width: 'auto', padding: '0.5rem 0.85rem', fontSize: '0.85rem', gap: '0.35rem', background: 'var(--primary-soft)', color: 'var(--primary)', border: '1px solid var(--primary-border)' }}
                     title="Download audio recording"
                   >
                     <Download size={16} /> Export
@@ -263,7 +263,7 @@ export const AudioRecording: React.FC = () => {
                   <button 
                     onClick={() => handleDelete(rec.id)} 
                     className="btn" 
-                    style={{ width: 'auto', padding: '0.5rem 0.85rem', background: 'transparent', color: '#ef4444', border: '1px solid rgba(239,68,68,0.3)' }}
+                    style={{ width: 'auto', padding: '0.5rem 0.85rem', background: 'transparent', color: 'var(--error)', border: '1px solid var(--danger-border)' }}
                     title="Delete recording"
                   >
                     <Trash2 size={16} />

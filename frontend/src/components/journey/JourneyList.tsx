@@ -34,17 +34,17 @@ export const JourneyList: React.FC<JourneyListProps> = ({ journeys, onEdit, onSt
   const getStatusStyle = (status: JourneyStatus) => {
     switch (status) {
       case JourneyStatus.PLANNED:
-        return { bg: 'rgba(59, 130, 246, 0.1)', text: '#3b82f6', border: '1px solid rgba(59, 130, 246, 0.3)' };
+        return { bg: 'var(--info-soft)', text: 'var(--info)', border: '1px solid var(--info-border)' };
       case JourneyStatus.ACTIVE:
-        return { bg: 'rgba(16, 185, 129, 0.1)', text: '#10b981', border: '1px solid rgba(16, 185, 129, 0.3)' };
+        return { bg: 'var(--success-soft)', text: 'var(--success)', border: '1px solid var(--success-border)' };
       case JourneyStatus.OVERDUE:
-        return { bg: 'rgba(239, 68, 68, 0.15)', text: '#ef4444', border: '1px solid #ef4444' };
+        return { bg: 'var(--danger-soft)', text: 'var(--error)', border: '1px solid var(--error)' };
       case JourneyStatus.COMPLETED:
-        return { bg: 'rgba(16, 185, 129, 0.1)', text: '#059669', border: '1px solid rgba(16, 185, 129, 0.2)' };
+        return { bg: 'var(--success-soft)', text: 'var(--success)', border: '1px solid var(--success-border)' };
       case JourneyStatus.CANCELLED:
-        return { bg: 'rgba(107, 114, 128, 0.1)', text: '#6b7280', border: '1px solid rgba(107, 114, 128, 0.2)' };
+        return { bg: 'var(--bg-secondary)', text: 'var(--text-muted)', border: '1px solid var(--border-color)' };
       default:
-        return { bg: 'rgba(107, 114, 128, 0.1)', text: '#6b7280', border: '1px solid rgba(107, 114, 128, 0.2)' };
+        return { bg: 'var(--bg-secondary)', text: 'var(--text-muted)', border: '1px solid var(--border-color)' };
     }
   };
 
@@ -149,8 +149,8 @@ export const JourneyList: React.FC<JourneyListProps> = ({ journeys, onEdit, onSt
                 className="card animate-slide-up"
                 style={{
                   padding: '1.75rem',
-                  border: isOverdue ? '2px solid #ef4444' : isActive ? '2px solid var(--primary)' : '1px solid var(--border-color)',
-                  boxShadow: isOverdue ? '0 8px 30px rgba(239, 68, 68, 0.2)' : '0 4px 15px rgba(0,0,0,0.04)',
+                  border: isOverdue ? '2px solid var(--error)' : isActive ? '2px solid var(--primary)' : '1px solid var(--border-color)',
+                  boxShadow: isOverdue ? 'var(--danger-glow)' : 'var(--glass-shadow)',
                   borderRadius: '16px'
                 }}
               >
@@ -162,7 +162,7 @@ export const JourneyList: React.FC<JourneyListProps> = ({ journeys, onEdit, onSt
                         {j.title}
                       </h3>
                       {isOverdue && (
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', color: '#ef4444', fontSize: '0.8rem', fontWeight: 800 }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', color: 'var(--error)', fontSize: '0.8rem', fontWeight: 800 }}>
                           <ShieldAlert size={16} /> OVERDUE ALERT TRIGGERED
                         </span>
                       )}
@@ -185,7 +185,7 @@ export const JourneyList: React.FC<JourneyListProps> = ({ journeys, onEdit, onSt
                     alignItems: 'center',
                     gap: '0.35rem'
                   }}>
-                    {isOverdue && <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#ef4444', animation: 'pulse 1.5s infinite' }} />}
+                    {isOverdue && <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--error)', animation: 'pulse 1.5s infinite' }} />}
                     {j.status}
                   </span>
                 </div>
@@ -209,7 +209,7 @@ export const JourneyList: React.FC<JourneyListProps> = ({ journeys, onEdit, onSt
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem' }}>
-                    <Navigation size={18} color="#10b981" style={{ marginTop: '0.2rem', flexShrink: 0 }} />
+                    <Navigation size={18} color="var(--success)" style={{ marginTop: '0.2rem', flexShrink: 0 }} />
                     <div>
                       <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: 'var(--text-muted)', fontWeight: 700 }}>Destination</span>
                       <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-main)' }}>{j.destination?.address || 'Designated Stop'}</div>
@@ -289,8 +289,8 @@ export const JourneyList: React.FC<JourneyListProps> = ({ journeys, onEdit, onSt
                     <>
                       <button
                         onClick={() => onComplete(j.id)}
-                        className="btn"
-                        style={{ background: '#10b981', color: '#ffffff', padding: '0.65rem 1.4rem', width: 'auto', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontWeight: 800 }}
+                        className="btn btn-success"
+                        style={{ padding: '0.65rem 1.4rem', width: 'auto', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontWeight: 800 }}
                       >
                         <CheckCircle size={16} /> Confirm Arrival
                       </button>
@@ -305,7 +305,7 @@ export const JourneyList: React.FC<JourneyListProps> = ({ journeys, onEdit, onSt
                   )}
 
                   {j.status === JourneyStatus.COMPLETED && (
-                    <span style={{ fontSize: '0.85rem', color: '#059669', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontWeight: 700 }}>
+                    <span style={{ fontSize: '0.85rem', color: 'var(--success)', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontWeight: 700 }}>
                       <CheckCircle size={16} /> Safely Completed {j.completedAt ? `at ${new Date(j.completedAt).toLocaleTimeString()}` : ''}
                     </span>
                   )}

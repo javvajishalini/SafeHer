@@ -244,7 +244,7 @@ export const JourneyForm: React.FC<JourneyFormProps> = ({ initialData, onSubmit,
     <div className="card animate-fade-in" style={{ maxWidth: '800px', margin: '0 auto', padding: '2.5rem 2rem', borderRadius: '18px' }}>
       {/* Title */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1.75rem' }}>
-        <div style={{ padding: '0.75rem', borderRadius: '14px', background: 'rgba(99, 102, 241, 0.1)', color: 'var(--primary)' }}>
+        <div style={{ padding: '0.75rem', borderRadius: '14px', background: 'var(--primary-soft)', color: 'var(--primary)', border: '1px solid var(--primary-border)' }}>
           <Shield size={28} />
         </div>
         <div>
@@ -258,7 +258,7 @@ export const JourneyForm: React.FC<JourneyFormProps> = ({ initialData, onSubmit,
       </div>
 
       {error && (
-        <div style={{ background: '#fee2e2', color: '#b91c1c', padding: '0.85rem 1.25rem', borderRadius: '10px', marginBottom: '1.5rem', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div style={{ background: 'var(--danger-soft)', color: 'var(--error)', border: '1px solid var(--danger-border)', padding: '0.85rem 1.25rem', borderRadius: '10px', marginBottom: '1.5rem', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <AlertCircle size={18} />
           <span>{error}</span>
         </div>
@@ -290,8 +290,8 @@ export const JourneyForm: React.FC<JourneyFormProps> = ({ initialData, onSubmit,
               onClick={handleUseCurrentLocation}
               disabled={acquiringGps}
               style={{
-                background: 'rgba(99, 102, 241, 0.1)',
-                border: '1px solid rgba(99, 102, 241, 0.25)',
+                background: 'var(--primary-soft)',
+                border: '1px solid var(--primary-border)',
                 color: 'var(--primary)',
                 borderRadius: '6px',
                 padding: '0.25rem 0.65rem',
@@ -320,7 +320,7 @@ export const JourneyForm: React.FC<JourneyFormProps> = ({ initialData, onSubmit,
         {/* Destination with Search & Nominatim Autocomplete */}
         <div className="input-group" style={{ position: 'relative' }}>
           <label className="input-label" style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-            <Compass size={16} color="#ef4444" /> Destination *
+            <Compass size={16} color="var(--error)" /> Destination *
           </label>
           <div style={{ position: 'relative' }}>
             <input
@@ -372,10 +372,10 @@ export const JourneyForm: React.FC<JourneyFormProps> = ({ initialData, onSubmit,
                     alignItems: 'center',
                     gap: '0.5rem'
                   }}
-                  onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(99, 102, 241, 0.08)'}
+                  onMouseEnter={(e) => e.currentTarget.style.background = 'var(--primary-soft)'}
                   onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                 >
-                  <MapPin size={15} color="#ef4444" style={{ flexShrink: 0 }} />
+                  <MapPin size={15} color="var(--error)" style={{ flexShrink: 0 }} />
                   <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {s.display_name}
                   </span>
@@ -448,10 +448,10 @@ export const JourneyForm: React.FC<JourneyFormProps> = ({ initialData, onSubmit,
 
         {/* SAFETY BUFFER SELECTOR */}
         <div className="input-group" style={{
-          background: 'rgba(99, 102, 241, 0.05)',
+          background: 'var(--primary-soft)',
           padding: '1.25rem',
           borderRadius: '12px',
-          border: '1px solid rgba(99, 102, 241, 0.15)',
+          border: '1px solid var(--primary-border)',
           marginBottom: '1.5rem'
         }}>
           <label className="input-label" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 700, margin: 0 }}>
@@ -492,7 +492,7 @@ export const JourneyForm: React.FC<JourneyFormProps> = ({ initialData, onSubmit,
           </div>
 
           {contacts.length === 0 ? (
-            <div style={{ fontSize: '0.85rem', color: '#b91c1c', padding: '0.85rem', background: '#fee2e2', borderRadius: '8px' }}>
+            <div style={{ fontSize: '0.85rem', color: 'var(--error)', padding: '0.85rem', background: 'var(--danger-soft)', border: '1px solid var(--danger-border)', borderRadius: '8px' }}>
               No emergency contacts found. Please add at least one trusted contact in Emergency Contacts before starting a journey.
             </div>
           ) : (
@@ -508,7 +508,7 @@ export const JourneyForm: React.FC<JourneyFormProps> = ({ initialData, onSubmit,
                       gap: '0.6rem',
                       padding: '0.6rem 0.85rem',
                       borderRadius: '8px',
-                      background: isChecked ? 'rgba(99, 102, 241, 0.08)' : 'var(--bg-secondary)',
+                      background: isChecked ? 'var(--primary-soft)' : 'var(--bg-secondary)',
                       border: isChecked ? '1px solid var(--primary)' : '1px solid var(--border-color)',
                       cursor: 'pointer',
                       fontSize: '0.85rem'
@@ -544,7 +544,7 @@ export const JourneyForm: React.FC<JourneyFormProps> = ({ initialData, onSubmit,
           marginBottom: '2rem'
         }}>
           <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-            <CheckCircle size={16} color="#10b981" /> Journey Summary Preview
+            <CheckCircle size={16} color="var(--success)" /> Journey Summary Preview
           </h4>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem', fontSize: '0.85rem' }}>
             <div>
@@ -601,8 +601,7 @@ export const JourneyForm: React.FC<JourneyFormProps> = ({ initialData, onSubmit,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: '0.5rem',
-              boxShadow: '0 4px 15px rgba(99, 102, 241, 0.35)'
+              gap: '0.5rem'
             }}
           >
             {loading ? 'Saving Smart Journey...' : initialData ? 'Update Journey' : 'START SMART JOURNEY'} <ArrowRight size={18} />

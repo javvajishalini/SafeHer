@@ -98,10 +98,10 @@ export const FakeCall: React.FC = () => {
           <button onClick={handleEndCall} className="btn" style={{ backgroundColor: 'var(--danger)', color: 'white' }}>Cancel</button>
         </div>
       ) : (
-        <div className="card">
+        <div className="card" style={{ padding: '2rem' }}>
           <div className="form-group" style={{ marginBottom: '1.5rem' }}>
-            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>Caller Name</label>
-            <select className="form-control" value={caller} onChange={(e) => setCaller(e.target.value)} style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #ccc' }}>
+            <label className="input-label">Caller Name</label>
+            <select className="input-field" value={caller} onChange={(e) => setCaller(e.target.value)}>
               <option value="Mom">Mom</option>
               <option value="Dad">Dad</option>
               <option value="Friend">Friend</option>
@@ -112,14 +112,14 @@ export const FakeCall: React.FC = () => {
 
           {caller === 'Custom' && (
             <div className="form-group" style={{ marginBottom: '1.5rem' }}>
-              <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>Custom Name</label>
-              <input type="text" className="form-control" value={customCaller} onChange={(e) => setCustomCaller(e.target.value)} placeholder="e.g. Boss" style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #ccc' }} />
+              <label className="input-label">Custom Name</label>
+              <input type="text" className="input-field" value={customCaller} onChange={(e) => setCustomCaller(e.target.value)} placeholder="e.g. Boss" />
             </div>
           )}
 
           <div className="form-group" style={{ marginBottom: '2rem' }}>
-            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>Delay Time</label>
-            <select className="form-control" value={delay} onChange={(e) => setDelay(Number(e.target.value))} style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #ccc' }}>
+            <label className="input-label">Delay Time</label>
+            <select className="input-field" value={delay} onChange={(e) => setDelay(Number(e.target.value))}>
               <option value={0}>Immediately</option>
               <option value={5}>5 seconds</option>
               <option value={10}>10 seconds</option>
@@ -128,7 +128,7 @@ export const FakeCall: React.FC = () => {
             </select>
           </div>
 
-          <button onClick={handleSchedule} className="btn btn-primary" style={{ width: '100%', padding: '1rem', fontSize: '1.2rem', fontWeight: 'bold' }}>
+          <button onClick={handleSchedule} className="btn btn-primary" style={{ width: '100%', padding: '1rem', fontSize: '1.1rem', fontWeight: 700 }}>
             Schedule Fake Call
           </button>
         </div>

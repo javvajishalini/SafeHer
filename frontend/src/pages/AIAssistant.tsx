@@ -85,7 +85,7 @@ export const AIAssistant: React.FC = () => {
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.75rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <div style={{ background: 'rgba(139, 92, 246, 0.15)', color: '#8b5cf6', padding: '0.65rem', borderRadius: '14px' }}>
+          <div style={{ background: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--accent-border)', padding: '0.65rem', borderRadius: '14px' }}>
             <Sparkles size={24} />
           </div>
           <div>
@@ -93,7 +93,7 @@ export const AIAssistant: React.FC = () => {
               AI Safety Assistant
             </h1>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>
-              Real-time advice & security precautions
+              Real-time advice &amp; security precautions
             </p>
           </div>
         </div>
@@ -110,8 +110,8 @@ export const AIAssistant: React.FC = () => {
 
       {/* Emergency Disclaimer Banner */}
       <div style={{ 
-        background: 'rgba(239, 68, 68, 0.08)', 
-        border: '1px solid rgba(239, 68, 68, 0.25)', 
+        background: 'var(--danger-soft)', 
+        border: '1px solid var(--danger-border)', 
         borderRadius: '12px', 
         padding: '0.65rem 1rem', 
         marginBottom: '1rem',
@@ -122,11 +122,11 @@ export const AIAssistant: React.FC = () => {
         gap: '0.5rem',
         fontSize: '0.85rem'
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#ef4444', fontWeight: 600 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--error)', fontWeight: 600 }}>
           <AlertTriangle size={16} />
           <span>If you are facing an active emergency, call 112 immediately.</span>
         </div>
-        <a href="tel:112" style={{ color: '#ef4444', fontWeight: 700, textDecoration: 'underline' }}>
+        <a href="tel:112" style={{ color: 'var(--error)', fontWeight: 700, textDecoration: 'underline' }}>
           Dial 112
         </a>
       </div>
@@ -160,8 +160,8 @@ export const AIAssistant: React.FC = () => {
                   width: '36px', 
                   height: '36px', 
                   borderRadius: '10px', 
-                  background: isSystem ? 'rgba(239,68,68,0.15)' : 'rgba(139, 92, 246, 0.15)', 
-                  color: isSystem ? '#ef4444' : '#8b5cf6',
+                  background: isSystem ? 'var(--danger-soft)' : 'var(--accent-soft)', 
+                  color: isSystem ? 'var(--error)' : 'var(--accent)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -177,9 +177,9 @@ export const AIAssistant: React.FC = () => {
                 borderRadius: '18px',
                 borderTopRightRadius: isUser ? '4px' : '18px',
                 borderTopLeftRadius: !isUser ? '4px' : '18px',
-                background: isUser ? 'var(--primary-gradient)' : (isSystem ? 'rgba(239, 68, 68, 0.1)' : 'rgba(0, 0, 0, 0.04)'),
+                background: isUser ? 'var(--primary-gradient)' : (isSystem ? 'var(--danger-soft)' : 'var(--bg-secondary)'),
                 color: isUser ? 'white' : 'var(--text-main)',
-                boxShadow: isUser ? '0 4px 15px rgba(99, 102, 241, 0.25)' : 'none',
+                boxShadow: isUser ? 'var(--glass-shadow)' : 'none',
                 lineHeight: 1.5,
                 fontSize: '0.95rem'
               }}>
@@ -212,11 +212,11 @@ export const AIAssistant: React.FC = () => {
 
         {loading && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(139, 92, 246, 0.15)', color: '#8b5cf6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Bot size={18} />
             </div>
-            <div style={{ padding: '0.85rem 1.25rem', borderRadius: '18px', background: 'rgba(0,0,0,0.04)', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-              <span className="animate-pulse">Analyzing & formulating safety response...</span>
+            <div style={{ padding: '0.85rem 1.25rem', borderRadius: '18px', background: 'var(--bg-secondary)', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+              <span className="animate-pulse">Analyzing &amp; formulating safety response...</span>
             </div>
           </div>
         )}

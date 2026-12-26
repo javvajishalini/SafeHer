@@ -120,7 +120,7 @@ export const SafetyDiary: React.FC = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-            <div style={{ background: 'rgba(139, 92, 246, 0.15)', color: '#8b5cf6', padding: '0.6rem', borderRadius: '12px' }}>
+            <div style={{ background: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--accent-border)', padding: '0.6rem', borderRadius: '12px' }}>
               <BookOpen size={26} />
             </div>
             <h1 style={{ fontSize: '2.2rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
@@ -136,7 +136,7 @@ export const SafetyDiary: React.FC = () => {
           <Link 
             to="/safety-insights" 
             className="btn" 
-            style={{ width: 'auto', background: 'rgba(139, 92, 246, 0.1)', color: '#8b5cf6', border: '1px solid rgba(139, 92, 246, 0.3)', gap: '0.4rem', padding: '0.75rem 1.25rem' }}
+            style={{ width: 'auto', background: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--accent-border)', gap: '0.4rem', padding: '0.75rem 1.25rem' }}
           >
             <Sparkles size={18} /> View AI Insights
           </Link>
@@ -153,7 +153,7 @@ export const SafetyDiary: React.FC = () => {
 
       {/* New Entry Drawer/Form */}
       {showForm && (
-        <div className="card animate-fade-in" style={{ marginBottom: '2.5rem', border: '2px solid rgba(139, 92, 246, 0.4)', padding: '2rem' }}>
+        <div className="card animate-fade-in" style={{ marginBottom: '2.5rem', border: '2px solid var(--accent-border)', padding: '2rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
             <h3 style={{ fontSize: '1.4rem', fontWeight: 700, margin: 0 }}>
               Log an Unsafe Incident / Observation
@@ -321,7 +321,7 @@ export const SafetyDiary: React.FC = () => {
         </div>
       ) : filteredEntries.length === 0 ? (
         <div className="card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
-          <div style={{ display: 'inline-flex', padding: '1rem', borderRadius: '50%', background: 'rgba(139, 92, 246, 0.1)', color: '#8b5cf6', marginBottom: '1rem' }}>
+          <div style={{ display: 'inline-flex', padding: '1rem', borderRadius: '50%', background: 'var(--accent-soft)', color: 'var(--accent)', marginBottom: '1rem' }}>
             <BookOpen size={36} />
           </div>
           <h3 style={{ fontSize: '1.3rem', fontWeight: 700 }}>No Diary Entries Found</h3>
@@ -339,9 +339,13 @@ export const SafetyDiary: React.FC = () => {
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           {filteredEntries.map(item => {
-            const riskColor = item.riskLevel === 'HIGH' ? '#ef4444' : (item.riskLevel === 'MEDIUM' ? '#f59e0b' : '#10b981');
+            const riskStyle = item.riskLevel === 'HIGH'
+              ? { color: 'var(--error)', bg: 'var(--danger-soft)', border: 'var(--danger-border)' }
+              : item.riskLevel === 'MEDIUM'
+                ? { color: 'var(--warning)', bg: 'var(--warning-soft)', border: 'var(--warning-border)' }
+                : { color: 'var(--success)', bg: 'var(--success-soft)', border: 'var(--success-border)' };
             return (
-              <div key={item.id} className="card" style={{ padding: '1.75rem', borderLeft: `4px solid ${riskColor}` }}>
+              <div key={item.id} className="card" style={{ padding: '1.75rem', borderLeft: `4px solid ${riskStyle.color}` }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '0.75rem' }}>
                   <div>
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-main)', margin: '0 0 0.4rem 0' }}>
@@ -351,7 +355,7 @@ export const SafetyDiary: React.FC = () => {
                       <span className="badge badge-primary" style={{ fontSize: '0.75rem' }}>
                         {item.incidentType?.replace('_', ' ')}
                       </span>
-                      <span className="badge" style={{ background: `${riskColor}15`, color: riskColor, border: `1px solid ${riskColor}30`, fontSize: '0.75rem' }}>
+                      <span className="badge" style={{ background: riskStyle.bg, color: riskStyle.color, border: `1px solid ${riskStyle.border}`, fontSize: '0.75rem' }}>
                         {item.riskLevel} RISK
                       </span>
                       {item.location?.address && (
@@ -371,7 +375,7 @@ export const SafetyDiary: React.FC = () => {
                     <button 
                       onClick={() => handleDelete(item.id)} 
                       className="btn" 
-                      style={{ width: 'auto', padding: '0.35rem 0.65rem', background: 'transparent', color: '#ef4444', border: '1px solid rgba(239,68,68,0.2)' }}
+                      style={{ width: 'auto', padding: '0.35rem 0.65rem', background: 'transparent', color: 'var(--error)', border: '1px solid var(--danger-border)' }}
                       title="Delete entry"
                     >
                       <Trash2 size={15} />

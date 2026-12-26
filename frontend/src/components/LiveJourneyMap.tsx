@@ -134,7 +134,7 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
         currentMarkerRef.current.setLatLng(livePos);
       } else {
         currentMarkerRef.current = L.marker(livePos, {
-          icon: createPulseIcon('You', '#6366f1'),
+          icon: createPulseIcon('You', '#1e3a5f'),
           zIndexOffset: 1000
         }).addTo(map);
       }
@@ -147,7 +147,7 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
         destMarkerRef.current.setLatLng(destCoords);
       } else {
         destMarkerRef.current = L.marker(destCoords, {
-          icon: createPinIcon('#ef4444')
+          icon: createPinIcon('#b91c1c')
         }).addTo(map);
       }
       destMarkerRef.current.bindPopup(`<strong>🏁 Destination</strong><br/>${destAddress}`);
@@ -181,9 +181,9 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
 
             // Draw Real Road Route Line
             const polyline = L.polyline(coordinates, {
-              color: '#6366f1',
+              color: '#1e3a5f',
               weight: 5,
-              opacity: 0.85,
+              opacity: 0.88,
               lineCap: 'round',
               lineJoin: 'round'
             }).addTo(map);
@@ -217,10 +217,10 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
   const fallbackStraightLine = (map: any, origin: [number, number], dest: [number, number]) => {
     if (routeLayerRef.current) map.removeLayer(routeLayerRef.current);
     const line = L.polyline([origin, dest], {
-      color: '#818cf8',
+      color: '#2b5b84',
       weight: 3,
       dashArray: '8, 8',
-      opacity: 0.8
+      opacity: 0.85
     }).addTo(map);
     routeLayerRef.current = line;
     map.fitBounds(line.getBounds(), { padding: [40, 40] });
@@ -271,13 +271,13 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
           alignItems: 'center'
         }}>
           <div>
-            <span style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 600, textTransform: 'uppercase' }}>Road Distance</span>
-            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>{routeStats.distanceKm} km</div>
+            <span style={{ fontSize: '0.7rem', color: '#4b5563', fontWeight: 600, textTransform: 'uppercase' }}>Road Distance</span>
+            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#111827' }}>{routeStats.distanceKm} km</div>
           </div>
-          <div style={{ width: '1px', height: '24px', background: '#e2e8f0' }} />
+          <div style={{ width: '1px', height: '24px', background: '#e2e6ec' }} />
           <div>
-            <span style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 600, textTransform: 'uppercase' }}>Estimated ETA</span>
-            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#6366f1' }}>~{routeStats.durationMins} mins</div>
+            <span style={{ fontSize: '0.7rem', color: '#4b5563', fontWeight: 600, textTransform: 'uppercase' }}>Estimated ETA</span>
+            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1e3a5f' }}>~{routeStats.durationMins} mins</div>
           </div>
         </div>
       )}
@@ -289,7 +289,7 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
           bottom: '12px',
           left: '12px',
           zIndex: 800,
-          background: 'rgba(15, 23, 42, 0.85)',
+          background: 'rgba(17, 24, 39, 0.88)',
           color: '#ffffff',
           borderRadius: '8px',
           padding: '0.4rem 0.85rem',
@@ -299,7 +299,7 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
           alignItems: 'center',
           gap: '0.4rem'
         }}>
-          <MapPin size={14} color="#f43f5e" /> Click on the map to set destination pin
+          <MapPin size={14} color="#dc2626" /> Click on the map to set destination pin
         </div>
       )}
 
@@ -328,7 +328,7 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
             justifyContent: 'center',
             cursor: 'pointer',
             boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
-            color: '#6366f1'
+            color: '#1e3a5f'
           }}
         >
           <Navigation size={18} />
