@@ -1,8 +1,10 @@
 package com.safeher.controller;
 
+import com.safeher.dto.BlackBoxResponse;
 import com.safeher.dto.SOSRequest;
 import com.safeher.dto.SOSResponse;
 import com.safeher.security.UserDetailsImpl;
+import com.safeher.service.BlackBoxService;
 import com.safeher.service.SOSService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +21,9 @@ public class SOSController {
 
     @Autowired
     private SOSService sosService;
+
+    @Autowired
+    private BlackBoxService blackBoxService;
 
     @PostMapping
     public ResponseEntity<SOSResponse> activateSOS(
@@ -76,5 +81,12 @@ public class SOSController {
             @PathVariable Long id,
             @AuthenticationPrincipal UserDetailsImpl userDetails) {
         return ResponseEntity.ok(sosService.cancelSOS(id, userDetails.getId()));
+    }
+
+    @GetMapping("/{id}/black-box")
+    public ResponseEntity<BlackBoxResponse> getSosBlackBox(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserDetailsImpl userDetails) {
+        return ResponseEntity.ok(blackBoxService.getSosBlackBox(id, userDetails.getId()));
     }
 }

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { sosService, type SOSResponse } from '../services/sos.service';
 import { notificationService, type NotificationRecord } from '../services/notification.service';
 import { useToast } from '../context/ToastContext';
+import { BlackBoxModal } from '../components/BlackBoxModal';
 import { 
   ShieldAlert, 
   MapPin, 
@@ -18,7 +19,8 @@ import {
   ChevronUp,
   AlertOctagon,
   EyeOff,
-  Navigation
+  Navigation,
+  Activity
 } from 'lucide-react';
 
 export const SOSHistory: React.FC = () => {
@@ -29,6 +31,7 @@ export const SOSHistory: React.FC = () => {
   const [typeFilter, setTypeFilter] = useState<'ALL' | 'STANDARD' | 'ONE_TOUCH' | 'SILENT' | 'VOICE' | 'SHAKE' | 'HIDDEN' | 'IN_JOURNEY' | 'OVERDUE'>('ALL');
   const [expandedNotifications, setExpandedNotifications] = useState<Record<number, NotificationRecord[]>>({});
   const [loadingNotifs, setLoadingNotifs] = useState<Record<number, boolean>>({});
+  const [blackBoxSosId, setBlackBoxSosId] = useState<number | null>(null);
 
   const fetchHistory = async () => {
     setLoading(true);
@@ -294,28 +297,50 @@ export const SOSHistory: React.FC = () => {
                   </div>
                 )}
 
-                {/* Notification Delivery Audit Dropdown */}
+                {/* Notification Delivery Audit Dropdown & Black Box */}
                 <div style={{ marginTop: '0.75rem', marginBottom: '0.75rem' }}>
-                  <button
-                    type="button"
-                    onClick={() => toggleNotificationLogs(incident.id)}
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: 'var(--primary)',
-                      cursor: 'pointer',
-                      fontSize: '0.85rem',
-                      fontWeight: 700,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.35rem',
-                      padding: 0
-                    }}
-                  >
-                    <MessageSquare size={14} />
-                    {isExpanded ? 'Hide Delivery Status Logs' : 'View Notification Delivery Logs'}
-                    {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                  </button>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
+                    <button
+                      type="button"
+                      onClick={() => toggleNotificationLogs(incident.id)}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        color: 'var(--primary)',
+                        cursor: 'pointer',
+                        fontSize: '0.85rem',
+                        fontWeight: 700,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                        padding: 0
+                      }}
+                    >
+                      <MessageSquare size={14} />
+                      {isExpanded ? 'Hide Delivery Status Logs' : 'View Notification Delivery Logs'}
+                      {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setBlackBoxSosId(incident.id)}
+                      style={{
+                        background: 'var(--primary-soft)',
+                        border: '1px solid var(--primary-border)',
+                        borderRadius: '8px',
+                        color: 'var(--primary)',
+                        cursor: 'pointer',
+                        fontSize: '0.82rem',
+                        fontWeight: 700,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                        padding: '0.32rem 0.75rem'
+                      }}
+                    >
+                      <Activity size={14} /> Inspect Digital Black Box
+                    </button>
+                  </div>
 
                   {isExpanded && (
                     <div style={{ marginTop: '0.75rem', padding: '0.85rem', background: 'var(--bg-secondary)', borderRadius: '10px' }}>
@@ -372,6 +397,14 @@ export const SOSHistory: React.FC = () => {
             );
           })}
         </div>
+      )}
+
+      {blackBoxSosId !== null && (
+        <BlackBoxModal
+          type="SOS"
+          targetId={blackBoxSosId}
+          onClose={() => setBlackBoxSosId(null)}
+        />
       )}
 
     </div>

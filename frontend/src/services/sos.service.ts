@@ -1,4 +1,5 @@
 import api from './api';
+import { type BlackBoxData } from './journey.service';
 
 export interface EmergencyContactSummary {
   id: number;
@@ -99,6 +100,11 @@ export const sosService = {
 
   cancelSOS: async (id: number): Promise<SOSResponse> => {
     const response = await api.post<SOSResponse>(`/sos/${id}/cancel`, {});
+    return response.data;
+  },
+
+  getBlackBox: async (id: number): Promise<BlackBoxData> => {
+    const response = await api.get<BlackBoxData>(`/sos/${id}/black-box`);
     return response.data;
   }
 };

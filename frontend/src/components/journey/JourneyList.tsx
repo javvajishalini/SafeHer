@@ -1,20 +1,21 @@
 import React, { useState } from 'react';
 import { JourneyStatus, type Journey } from '../../services/journey.service';
 import { LiveJourneyMap } from '../LiveJourneyMap';
-import { 
-  Clock, 
-  MapPin, 
-  Navigation, 
-  ShieldAlert, 
-  CheckCircle, 
-  ExternalLink, 
-  Users, 
-  Search, 
-  Filter, 
+import {
+  Clock,
+  MapPin,
+  Navigation,
+  ShieldAlert,
+  CheckCircle,
+  ExternalLink,
+  Users,
+  Search,
+  Filter,
   Calendar,
   X,
   Compass,
-  ArrowRight
+  ArrowRight,
+  Activity
 } from 'lucide-react';
 
 interface JourneyListProps {
@@ -23,9 +24,10 @@ interface JourneyListProps {
   onStart: (id: number) => void;
   onComplete: (id: number) => void;
   onCancel: (id: number) => void;
+  onOpenBlackBox?: (id: number) => void;
 }
 
-export const JourneyList: React.FC<JourneyListProps> = ({ journeys, onEdit, onStart, onComplete, onCancel }) => {
+export const JourneyList: React.FC<JourneyListProps> = ({ journeys, onEdit, onStart, onComplete, onCancel, onOpenBlackBox }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [dateFilter, setDateFilter] = useState<string>('');
@@ -255,6 +257,26 @@ export const JourneyList: React.FC<JourneyListProps> = ({ journeys, onEdit, onSt
                   >
                     <Compass size={15} /> View Live Route Map
                   </button>
+
+                  {onOpenBlackBox && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenBlackBox(j.id)}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        color: 'var(--error)',
+                        cursor: 'pointer',
+                        fontWeight: 700,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.3rem',
+                        padding: 0
+                      }}
+                    >
+                      <Activity size={15} /> Digital Black Box
+                    </button>
+                  )}
                 </div>
 
                 {/* Action Buttons */}

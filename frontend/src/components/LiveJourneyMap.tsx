@@ -3,10 +3,18 @@ import { MapPin, Navigation, Compass, AlertCircle } from 'lucide-react';
 
 declare const L: any; // Loaded via index.html Leaflet script
 
+export interface MapBreadcrumb {
+  latitude: number;
+  longitude: number;
+  recordedAt?: string;
+  note?: string;
+}
+
 export interface LiveJourneyMapProps {
   startCoords?: [number, number];       // [lat, lng]
   destCoords?: [number, number];        // [lat, lng]
   currentCoords?: [number, number];     // [lat, lng] (live GPS)
+  breadcrumbs?: MapBreadcrumb[];
   startAddress?: string;
   destAddress?: string;
   interactive?: boolean;                // Allows clicking on map to pick destination
@@ -18,6 +26,7 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
   startCoords,
   destCoords,
   currentCoords,
+  breadcrumbs,
   startAddress = 'Starting Location',
   destAddress = 'Destination',
   interactive = false,
@@ -30,6 +39,7 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
   const currentMarkerRef = useRef<any>(null);
   const startMarkerRef = useRef<any>(null);
   const destMarkerRef = useRef<any>(null);
+  const trailLayerRef = useRef<any>(null);
 
   const [routeStats, setRouteStats] = useState<{ distanceKm: string; durationMins: number } | null>(null);
   const [loadingRoute, setLoadingRoute] = useState<boolean>(false);
@@ -156,6 +166,39 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
       destMarkerRef.current = null;
     }
 
+    // 2.5 Render GPS Breadcrumb Trail (for Digital Black Box & Reverse Tracking)
+    if (trailLayerRef.current) {
+      map.removeLayer(trailLayerRef.current);
+      trailLayerRef.current = null;
+    }
+    if (breadcrumbs && breadcrumbs.length > 0) {
+      const trailGroup = L.layerGroup();
+      const latLngs = breadcrumbs.map((b) => [b.latitude, b.longitude]);
+      if (latLngs.length >= 2) {
+        L.polyline(latLngs, {
+          color: '#b4232c',
+          weight: 4,
+          dashArray: '6, 6',
+          opacity: 0.9
+        }).addTo(trailGroup);
+      }
+      breadcrumbs.forEach((b, idx) => {
+        const isLast = idx === breadcrumbs.length - 1;
+        const marker = L.circleMarker([b.latitude, b.longitude], {
+          radius: isLast ? 7 : 4.5,
+          color: isLast ? '#b4232c' : '#1e3a5f',
+          fillColor: isLast ? '#b4232c' : '#2b5b84',
+          fillOpacity: 0.9,
+          weight: 2
+        });
+        const label = `#${idx + 1}${b.note ? ` — ${b.note}` : ''}${b.recordedAt ? ` (${new Date(b.recordedAt).toLocaleTimeString()})` : ''}`;
+        marker.bindPopup(label);
+        marker.addTo(trailGroup);
+      });
+      trailGroup.addTo(map);
+      trailLayerRef.current = trailGroup;
+    }
+
     // 3. Fetch Real Street Route via OSRM
     const origin = currentCoords || startCoords;
     if (origin && origin[0] && origin[1] && destCoords && destCoords[0] && destCoords[1]) {
@@ -211,8 +254,11 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
         });
     } else if (livePos) {
       map.setView(livePos, 14);
+    } else if (breadcrumbs && breadcrumbs.length > 0) {
+      const last = breadcrumbs[breadcrumbs.length - 1];
+      map.setView([last.latitude, last.longitude], 14);
     }
-  }, [startCoords, destCoords, currentCoords]);
+  }, [startCoords, destCoords, currentCoords, breadcrumbs]);
 
   const fallbackStraightLine = (map: any, origin: [number, number], dest: [number, number]) => {
     if (routeLayerRef.current) map.removeLayer(routeLayerRef.current);

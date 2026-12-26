@@ -3,19 +3,21 @@ import { type SOSResponse, sosService } from '../services/sos.service';
 import { notificationService, type NotificationRecord } from '../services/notification.service';
 import { useToast } from '../context/ToastContext';
 import { LiveJourneyMap } from './LiveJourneyMap';
-import { 
-  ShieldAlert, 
-  PhoneCall, 
-  Share2, 
-  CheckCircle, 
-  MapPin, 
-  Clock, 
+import { BlackBoxModal } from './BlackBoxModal';
+import {
+  ShieldAlert,
+  PhoneCall,
+  Share2,
+  CheckCircle,
+  MapPin,
+  Clock,
   AlertTriangle,
   Mail,
   MessageSquare,
   ExternalLink,
   RefreshCw,
-  XCircle
+  XCircle,
+  Activity
 } from 'lucide-react';
 
 interface ActiveSOSScreenProps {
@@ -28,6 +30,7 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
   const [resolving, setResolving] = useState(false);
   const [notifications, setNotifications] = useState<NotificationRecord[]>([]);
   const [loadingNotifications, setLoadingNotifications] = useState(false);
+  const [showBlackBox, setShowBlackBox] = useState(false);
 
   // Fetch notification delivery statuses for this specific SOS incident
   const loadDeliveryLogs = async () => {
@@ -66,7 +69,7 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
   const handleShareLocation = async () => {
     const mapsUrl = incident.mapsUrl || `https://www.google.com/maps?q=${incident.latitude},${incident.longitude}`;
     const shareText = `🚨 SAFEHER EMERGENCY ALERT: I activated SOS. My current location: ${mapsUrl}`;
-    
+
     if (navigator.share) {
       try {
         await navigator.share({
@@ -84,7 +87,7 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
     }
   };
 
-  const formattedTime = incident.timestamp 
+  const formattedTime = incident.timestamp
     ? new Date(incident.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     : 'Unknown';
 
@@ -205,7 +208,7 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
 
         {hasCoords ? (
           <div>
-            <LiveJourneyMap 
+            <LiveJourneyMap
               currentCoords={[incident.latitude!, incident.longitude!]}
               startAddress={incident.address || 'Distress Beacon Coordinates'}
               height="300px"
@@ -324,9 +327,9 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
           <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-main)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <MessageSquare size={16} color="var(--primary)" /> Emergency Dispatch Status &amp; Delivery Audit
           </h4>
-          <button 
-            type="button" 
-            onClick={loadDeliveryLogs} 
+          <button
+            type="button"
+            onClick={loadDeliveryLogs}
             disabled={loadingNotifications}
             style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.8rem', fontWeight: 600 }}
           >
@@ -409,6 +412,26 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
 
         <button
           type="button"
+          onClick={() => setShowBlackBox(true)}
+          className="btn"
+          style={{
+            background: 'var(--primary-soft)',
+            border: '1px solid var(--primary-border)',
+            color: 'var(--primary)',
+            padding: '0.85rem 1.5rem',
+            borderRadius: '10px',
+            fontWeight: 700,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            width: 'auto'
+          }}
+        >
+          <Activity size={18} /> Inspect Digital Black Box
+        </button>
+
+        <button
+          type="button"
           onClick={handleResolve}
           disabled={resolving}
           className="btn btn-success"
@@ -426,6 +449,14 @@ export const ActiveSOSScreen: React.FC<ActiveSOSScreenProps> = ({ incident, onRe
           <CheckCircle size={20} /> I Am Safe / Resolve SOS
         </button>
       </div>
+
+      {showBlackBox && (
+        <BlackBoxModal
+          type="SOS"
+          targetId={incident.id}
+          onClose={() => setShowBlackBox(false)}
+        />
+      )}
     </div>
   );
 };

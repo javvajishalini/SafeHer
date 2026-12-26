@@ -103,10 +103,16 @@ public class Journey {
     @Column(name = "cancelled_at")
     private Instant cancelledAt;
 
+    @Column(name = "tracking_token", unique = true, length = 64)
+    private String trackingToken;
+
     @PrePersist
     protected void onCreate() {
         createdAt = Instant.now();
         updatedAt = Instant.now();
+        if (trackingToken == null || trackingToken.isBlank()) {
+            trackingToken = java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 24);
+        }
     }
 
     @PreUpdate
@@ -161,4 +167,6 @@ public class Journey {
     public void setCompletedAt(Instant completedAt) { this.completedAt = completedAt; }
     public Instant getCancelledAt() { return cancelledAt; }
     public void setCancelledAt(Instant cancelledAt) { this.cancelledAt = cancelledAt; }
+    public String getTrackingToken() { return trackingToken; }
+    public void setTrackingToken(String trackingToken) { this.trackingToken = trackingToken; }
 }

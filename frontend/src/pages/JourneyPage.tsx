@@ -5,6 +5,7 @@ import { useToast } from '../context/ToastContext';
 import { JourneyList } from '../components/journey/JourneyList';
 import { JourneyForm } from '../components/journey/JourneyForm';
 import { LiveJourneyMap } from '../components/LiveJourneyMap';
+import { BlackBoxModal } from '../components/BlackBoxModal';
 import { 
   Clock, 
   ShieldAlert, 
@@ -41,6 +42,7 @@ export const JourneyPage: React.FC = () => {
   const [currentGpsCoords, setCurrentGpsCoords] = useState<[number, number] | null>(null);
   const [showArrivalModal, setShowArrivalModal] = useState(false);
   const [sendSafeArrivalNotice, setSendSafeArrivalNotice] = useState(true);
+  const [blackBoxJourneyId, setBlackBoxJourneyId] = useState<number | null>(null);
 
   const trackingIntervalRef = useRef<number | null>(null);
   const countdownIntervalRef = useRef<number | null>(null);
@@ -561,6 +563,51 @@ export const JourneyPage: React.FC = () => {
 
             <button 
               type="button"
+              onClick={() => setBlackBoxJourneyId(activeJourney.id)}
+              className="btn" 
+              style={{ 
+                padding: '0.9rem 1.4rem', 
+                width: 'auto', 
+                background: 'var(--primary-soft)', 
+                border: '1px solid var(--primary-border)',
+                color: 'var(--primary)',
+                borderRadius: '12px',
+                fontWeight: 700,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem'
+              }}
+            >
+              <Activity size={17} /> Digital Black Box
+            </button>
+
+            {activeJourney.trackingToken && (
+              <button 
+                type="button"
+                onClick={() => {
+                  navigator.clipboard.writeText(`${window.location.origin}/track/${activeJourney.trackingToken}`);
+                  success('Guardian Reverse Tracking link copied!');
+                }}
+                className="btn" 
+                style={{ 
+                  padding: '0.9rem 1.4rem', 
+                  width: 'auto', 
+                  background: 'var(--card-bg)', 
+                  border: '1px solid var(--border-color)',
+                  color: 'var(--text-main)',
+                  borderRadius: '12px',
+                  fontWeight: 700,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.45rem'
+                }}
+              >
+                <Share2 size={17} /> Copy Reverse Tracking Link
+              </button>
+            )}
+
+            <button 
+              type="button"
               onClick={() => handleCancel(activeJourney.id)}
               disabled={actionLoading}
               className="btn" 
@@ -724,10 +771,19 @@ export const JourneyPage: React.FC = () => {
                   setShowArrivalModal(true);
                 }} 
                 onCancel={handleCancel} 
+                onOpenBlackBox={(id) => setBlackBoxJourneyId(id)}
               />
             </div>
           )}
         </div>
+      )}
+
+      {blackBoxJourneyId !== null && (
+        <BlackBoxModal
+          type="JOURNEY"
+          targetId={blackBoxJourneyId}
+          onClose={() => setBlackBoxJourneyId(null)}
+        />
       )}
     </div>
   );

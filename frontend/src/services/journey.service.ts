@@ -39,6 +39,7 @@ export interface Journey {
     lastLongitude?: number;
     lastLocationUpdate?: string;
     lastLocationUrl?: string;
+    trackingToken?: string;
     emergencyContacts?: ContactSummary[];
     createdAt: string;
     startedAt?: string;
@@ -69,6 +70,62 @@ export interface LocationUpdatePayload {
     latitude: number;
     longitude: number;
     accuracy?: number;
+}
+
+export interface LastSafeMomentData {
+    latitude?: number;
+    longitude?: number;
+    accuracy?: number;
+    timestamp?: string;
+    mapsUrl?: string;
+    summary?: string;
+}
+
+export interface BreadcrumbItemData {
+    id: number;
+    latitude: number;
+    longitude: number;
+    accuracy?: number;
+    note?: string;
+    recordedAt: string;
+    mapsUrl: string;
+}
+
+export interface BlackBoxTimelineEvent {
+    timestamp: string;
+    category: 'JOURNEY' | 'GPS' | 'SOS' | 'NOTIFICATION' | string;
+    title: string;
+    detail?: string;
+    status?: string;
+}
+
+export interface BlackBoxData {
+    recordType: 'JOURNEY' | 'SOS';
+    referenceId: number;
+    title: string;
+    status: string;
+    trackingToken?: string;
+    lastSafeMoment?: LastSafeMomentData;
+    breadcrumbs: BreadcrumbItemData[];
+    reversedTrail: BreadcrumbItemData[];
+    timeline: BlackBoxTimelineEvent[];
+}
+
+export interface ReverseTrackingData {
+    journeyId: number;
+    title: string;
+    status: JourneyStatus;
+    startLocation: Location;
+    destination: Location;
+    lastLatitude?: number;
+    lastLongitude?: number;
+    lastLocationUpdate?: string;
+    expectedArrivalAt?: string;
+    startedAt?: string;
+    lastLocationUrl?: string;
+    lastSafeMoment?: LastSafeMomentData;
+    breadcrumbs: BreadcrumbItemData[];
+    reversedTrail: BreadcrumbItemData[];
 }
 
 export const journeyService = {
@@ -119,6 +176,16 @@ export const journeyService = {
 
     cancelJourney: async (id: number): Promise<Journey> => {
         const response = await api.post(`/journeys/${id}/cancel`);
+        return response.data;
+    },
+
+    getBlackBox: async (id: number): Promise<BlackBoxData> => {
+        const response = await api.get<BlackBoxData>(`/journeys/${id}/black-box`);
+        return response.data;
+    },
+
+    getReverseTracking: async (token: string): Promise<ReverseTrackingData> => {
+        const response = await api.get<ReverseTrackingData>(`/journeys/track/${encodeURIComponent(token)}`);
         return response.data;
     }
 };

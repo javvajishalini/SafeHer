@@ -25,6 +25,9 @@ public interface JourneyRepository extends JpaRepository<Journey, Long> {
     /** Find the user's currently active journey */
     Optional<Journey> findFirstByUserIdAndStatus(Long userId, JourneyStatus status);
 
+    /** Find a journey by its shareable guardian reverse-tracking token */
+    Optional<Journey> findByTrackingToken(String trackingToken);
+
     /**
      * Overdue check: all ACTIVE journeys whose expected_arrival_at is in the past
      * AND whose overdue_alert_sent is false.

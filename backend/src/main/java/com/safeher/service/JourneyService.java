@@ -6,8 +6,10 @@ import com.safeher.dto.JourneyResponse;
 import com.safeher.dto.UpdateJourneyRequest;
 import com.safeher.model.EmergencyContact;
 import com.safeher.model.Journey;
+import com.safeher.model.JourneyBreadcrumb;
 import com.safeher.model.JourneyStatus;
 import com.safeher.repository.EmergencyContactRepository;
+import com.safeher.repository.JourneyBreadcrumbRepository;
 import com.safeher.repository.JourneyRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,6 +35,7 @@ public class JourneyService {
     @Autowired private EmergencyContactRepository contactRepository;
     @Autowired private NotificationService notificationService;
     @Autowired private com.safeher.repository.SOSIncidentRepository sosRepository;
+    @Autowired private JourneyBreadcrumbRepository breadcrumbRepository;
 
     // ─── CREATE JOURNEY ────────────────────────────────────────────────────────
 
@@ -136,8 +139,13 @@ public class JourneyService {
         int bufferMins = journey.getSafetyBufferMinutes() != null ? journey.getSafetyBufferMinutes() : 0;
         journey.setExpectedArrivalAt(now.plusSeconds((long)(durationMins + bufferMins) * 60));
         journey.setOverdueAlertSent(false);
+        if (journey.getTrackingToken() == null || journey.getTrackingToken().isBlank()) {
+            journey.setTrackingToken(java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 24));
+        }
 
-        return mapToResponse(journeyRepository.save(journey));
+        Journey saved = journeyRepository.save(journey);
+        recordBreadcrumbSafe(saved.getId(), userId, saved.getLastLatitude(), saved.getLastLongitude(), null, "Journey started");
+        return mapToResponse(saved);
     }
 
     // ─── LOCATION UPDATE ──────────────────────────────────────────────────────
@@ -156,7 +164,9 @@ public class JourneyService {
         journey.setLastLatitude(req.getLatitude());
         journey.setLastLongitude(req.getLongitude());
         journey.setLastLocationUpdate(Instant.now());
-        return mapToResponse(journeyRepository.save(journey));
+        Journey saved = journeyRepository.save(journey);
+        recordBreadcrumbSafe(saved.getId(), userId, req.getLatitude(), req.getLongitude(), req.getAccuracy(), "En-route telemetry");
+        return mapToResponse(saved);
     }
 
     // ─── COMPLETE JOURNEY ─────────────────────────────────────────────────────
@@ -286,6 +296,7 @@ public class JourneyService {
         if (journey.getLastLatitude() != null && journey.getLastLongitude() != null) {
             r.setLastLocationUrl("https://www.google.com/maps?q=" + journey.getLastLatitude() + "," + journey.getLastLongitude());
         }
+        r.setTrackingToken(journey.getTrackingToken());
 
         // Emergency contacts summary
         if (journey.getEmergencyContacts() != null) {
@@ -295,5 +306,24 @@ public class JourneyService {
         }
 
         return r;
+    }
+
+    private void recordBreadcrumbSafe(Long journeyId, Long userId, Double lat, Double lng, Double accuracy, String note) {
+        if (lat == null || lng == null) {
+            return;
+        }
+        try {
+            JourneyBreadcrumb crumb = new JourneyBreadcrumb();
+            crumb.setJourneyId(journeyId);
+            crumb.setUserId(userId);
+            crumb.setLatitude(lat);
+            crumb.setLongitude(lng);
+            crumb.setAccuracy(accuracy);
+            crumb.setNote(note);
+            crumb.setRecordedAt(Instant.now());
+            breadcrumbRepository.save(crumb);
+        } catch (Exception e) {
+            log.warn("Failed to store GPS breadcrumb for journey {}: {}", journeyId, e.getMessage());
+        }
     }
 }

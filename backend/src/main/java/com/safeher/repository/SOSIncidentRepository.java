@@ -10,6 +10,7 @@ import java.util.Optional;
 @Repository
 public interface SOSIncidentRepository extends JpaRepository<SOSIncident, Long> {
     List<SOSIncident> findByUserIdOrderByCreatedAtDesc(Long userId);
+    List<SOSIncident> findByJourneyIdOrderByCreatedAtDesc(Long journeyId);
     Optional<SOSIncident> findByIdAndUserId(Long id, Long userId);
     long countByStatus(SOSStatus status);
     List<SOSIncident> findByStatus(SOSStatus status);

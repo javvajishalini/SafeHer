@@ -4,10 +4,12 @@ import com.safeher.dto.SOSRequest;
 import com.safeher.dto.SOSResponse;
 import com.safeher.model.EmergencyContact;
 import com.safeher.model.Journey;
+import com.safeher.model.JourneyBreadcrumb;
 import com.safeher.model.JourneyStatus;
 import com.safeher.model.SOSIncident;
 import com.safeher.model.SOSStatus;
 import com.safeher.repository.EmergencyContactRepository;
+import com.safeher.repository.JourneyBreadcrumbRepository;
 import com.safeher.repository.JourneyRepository;
 import com.safeher.repository.SOSIncidentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +32,7 @@ public class SOSService {
     @Autowired private EmergencyContactRepository contactRepository;
     @Autowired private NotificationService notificationService;
     @Autowired private JourneyRepository journeyRepository;
+    @Autowired private JourneyBreadcrumbRepository breadcrumbRepository;
 
     @Transactional
     public SOSResponse activateSOS(Long userId, SOSRequest request) {
@@ -100,6 +103,22 @@ public class SOSService {
 
         incident.setEmergencyContacts(new HashSet<>(contacts));
         SOSIncident saved = sosRepository.save(incident);
+
+        if (saved.getJourneyId() != null && saved.getLatitude() != null && saved.getLongitude() != null) {
+            try {
+                JourneyBreadcrumb crumb = new JourneyBreadcrumb();
+                crumb.setJourneyId(saved.getJourneyId());
+                crumb.setUserId(userId);
+                crumb.setLatitude(saved.getLatitude());
+                crumb.setLongitude(saved.getLongitude());
+                crumb.setAccuracy(saved.getAccuracy());
+                crumb.setNote("SOS (" + resolvedType + ") triggered");
+                crumb.setRecordedAt(Instant.now());
+                breadcrumbRepository.save(crumb);
+            } catch (Exception ignored) {
+                // Never block SOS flow if telemetry breadcrumb fails
+            }
+        }
 
         try {
             notificationService.sendSOSNotifications(

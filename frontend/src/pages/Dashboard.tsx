@@ -6,6 +6,7 @@ import { contactService } from '../services/contact.service';
 import { sosService, type SOSResponse, type SOSType } from '../services/sos.service';
 import { journeyService, JourneyStatus, type Journey } from '../services/journey.service';
 import { ActiveSOSScreen } from '../components/ActiveSOSScreen';
+import { BlackBoxModal } from '../components/BlackBoxModal';
 import {
   ShieldAlert,
   PhoneCall,
@@ -43,6 +44,7 @@ export const Dashboard: React.FC = () => {
   const [primaryContact, setPrimaryContact] = useState<string>('None configured');
   const [activeSOS, setActiveSOS] = useState<SOSResponse | null>(null);
   const [activeJourney, setActiveJourney] = useState<Journey | null>(null);
+  const [blackBoxJourneyId, setBlackBoxJourneyId] = useState<number | null>(null);
   const [journeyCountdown, setJourneyCountdown] = useState<string>('');
   const [isJourneyOverdue, setIsJourneyOverdue] = useState<boolean>(false);
   const [isActivating, setIsActivating] = useState(false);
@@ -406,20 +408,23 @@ export const Dashboard: React.FC = () => {
 
   const handleShareJourney = async () => {
     if (!activeJourney) return;
-    const shareText = `🛡️ SAFEHER SMART JOURNEY: I am traveling from ${activeJourney.startLocation?.address || 'Current Location'} to ${activeJourney.destination?.address || 'Destination'}. Status: ${activeJourney.status}. ETA remaining: ${journeyCountdown}.`;
+    const trackUrl = activeJourney.trackingToken
+      ? `${window.location.origin}/track/${activeJourney.trackingToken}`
+      : (activeJourney.lastLocationUrl || window.location.href);
+    const shareText = `SAFEHER SMART JOURNEY: I am traveling from ${activeJourney.startLocation?.address || 'Current Location'} to ${activeJourney.destination?.address || 'Destination'}. Status: ${activeJourney.status}. Live Reverse Tracking: ${trackUrl}`;
 
     if (navigator.share) {
       try {
         await navigator.share({
           title: 'SafeHer Smart Journey Live Status',
           text: shareText,
-          url: activeJourney.lastLocationUrl || window.location.href
+          url: trackUrl
         });
         success("Journey details shared.");
       } catch (err) { }
     } else {
       await navigator.clipboard.writeText(shareText);
-      info("Journey status copied to clipboard!");
+      info("Live Reverse Tracking link copied to clipboard!");
     }
   };
 
@@ -851,7 +856,27 @@ export const Dashboard: React.FC = () => {
                 color: 'var(--text-main)'
               }}
             >
-              <Share2 size={16} /> SHARE JOURNEY
+              <Share2 size={16} /> SHARE REVERSE LINK
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setBlackBoxJourneyId(activeJourney.id)}
+              className="btn"
+              style={{
+                width: 'auto',
+                padding: '0.75rem 1.3rem',
+                fontWeight: 700,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                borderRadius: '8px',
+                background: 'var(--primary-soft)',
+                border: '1px solid var(--primary-border)',
+                color: 'var(--primary)'
+              }}
+            >
+              <Activity size={16} /> DIGITAL BLACK BOX
             </button>
 
             <button
@@ -930,6 +955,14 @@ export const Dashboard: React.FC = () => {
             <Plus size={18} /> CREATE SMART JOURNEY
           </Link>
         </div>
+      )}
+
+      {blackBoxJourneyId !== null && (
+        <BlackBoxModal
+          type="JOURNEY"
+          targetId={blackBoxJourneyId}
+          onClose={() => setBlackBoxJourneyId(null)}
+        />
       )}
 
       {/* ─── SOS CONFIRMATION MODAL (Requirement 5) ────────────────────────── */}

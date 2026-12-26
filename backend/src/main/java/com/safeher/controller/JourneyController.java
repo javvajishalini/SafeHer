@@ -1,10 +1,13 @@
 package com.safeher.controller;
 
+import com.safeher.dto.BlackBoxResponse;
 import com.safeher.dto.CreateJourneyRequest;
 import com.safeher.dto.JourneyLocationUpdateRequest;
 import com.safeher.dto.JourneyResponse;
+import com.safeher.dto.ReverseTrackingResponse;
 import com.safeher.dto.UpdateJourneyRequest;
 import com.safeher.security.UserDetailsImpl;
+import com.safeher.service.BlackBoxService;
 import com.safeher.service.JourneyService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +25,9 @@ public class JourneyController {
 
     @Autowired
     private JourneyService journeyService;
+
+    @Autowired
+    private BlackBoxService blackBoxService;
 
     /** Create a new journey (PLANNED status) */
     @PostMapping
@@ -113,6 +119,20 @@ public class JourneyController {
             @PathVariable Long id,
             @AuthenticationPrincipal UserDetailsImpl userDetails) {
         return ResponseEntity.ok(journeyService.cancelJourney(id, userDetails.getId()));
+    }
+
+    /** Retrieve Emergency Digital Black Box & Last Safe Moment Reconstruction for a journey */
+    @GetMapping("/{id}/black-box")
+    public ResponseEntity<BlackBoxResponse> getJourneyBlackBox(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserDetailsImpl userDetails) {
+        return ResponseEntity.ok(blackBoxService.getJourneyBlackBox(id, userDetails.getId()));
+    }
+
+    /** Public Guardian Reverse Tracking endpoint by shareable session token */
+    @GetMapping("/track/{token}")
+    public ResponseEntity<ReverseTrackingResponse> getReverseTracking(@PathVariable String token) {
+        return ResponseEntity.ok(blackBoxService.getReverseTrackingByToken(token));
     }
 
     // Keep old PATCH aliases for backward compatibility with existing frontend

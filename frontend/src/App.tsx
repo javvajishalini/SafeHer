@@ -25,6 +25,7 @@ import { EmergencyServices } from './pages/EmergencyServices';
 import { SafetyTips } from './pages/SafetyTips';
 import { IncidentReports } from './pages/IncidentReports';
 import { AdminDashboard } from './pages/AdminDashboard';
+import { GuardianTrackPage } from './pages/GuardianTrackPage';
 
 const HomeRoute: React.FC = () => {
   const { isAuthenticated } = useAuth();
@@ -43,6 +44,7 @@ export const App: React.FC = () => {
               <Routes>
                 <Route path="/" element={<HomeRoute />} />
                 <Route path="/landing" element={<LandingPage />} />
+                <Route path="/track/:token" element={<GuardianTrackPage />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 

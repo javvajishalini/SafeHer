@@ -44,6 +44,9 @@ public class JourneyResponse {
     /** Maps link for current location */
     private String lastLocationUrl;
 
+    /** Shareable reverse-tracking session token */
+    private String trackingToken;
+
     // ---- Nested DTO ----
     public static class ContactSummary {
         private Long id;
@@ -112,4 +115,6 @@ public class JourneyResponse {
     public void setEmergencyContacts(List<ContactSummary> emergencyContacts) { this.emergencyContacts = emergencyContacts; }
     public String getLastLocationUrl() { return lastLocationUrl; }
     public void setLastLocationUrl(String lastLocationUrl) { this.lastLocationUrl = lastLocationUrl; }
+    public String getTrackingToken() { return trackingToken; }
+    public void setTrackingToken(String trackingToken) { this.trackingToken = trackingToken; }
 }
