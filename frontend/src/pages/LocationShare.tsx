@@ -1,15 +1,20 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useToast } from '../context/ToastContext';
-import { 
-  MapPin, 
-  Share2, 
-  Copy, 
-  ExternalLink, 
-  Check, 
-  ShieldCheck, 
-  Navigation, 
+import { LiveJourneyMap } from '../components/LiveJourneyMap';
+import { journeyService, type Journey } from '../services/journey.service';
+import { safetyZoneService, type SafetyZoneCheckResult } from '../services/safetyzone.service';
+import {
+  MapPin,
+  Share2,
+  Copy,
+  ExternalLink,
+  Check,
+  ShieldCheck,
+  Navigation,
   RefreshCw,
-  AlertCircle
+  AlertCircle,
+  PhoneCall
 } from 'lucide-react';
 
 export const LocationShare: React.FC = () => {
@@ -19,6 +24,12 @@ export const LocationShare: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
   const [timestamp, setTimestamp] = useState<string | null>(null);
+  const [zoneCheck, setZoneCheck] = useState<SafetyZoneCheckResult | null>(null);
+  const [activeJourney, setActiveJourney] = useState<Journey | null>(null);
+
+  useEffect(() => {
+    journeyService.getActiveJourney().then(setActiveJourney).catch(() => {});
+  }, []);
 
   const acquireLocation = () => {
     setLoading(true);
@@ -35,14 +46,17 @@ export const LocationShare: React.FC = () => {
 
     navigator.geolocation.getCurrentPosition(
       (pos) => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
         setCoords({
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude,
+          lat,
+          lng,
           accuracy: pos.coords.accuracy
         });
         setTimestamp(new Date().toLocaleTimeString());
         setLoading(false);
         success(`GPS coordinates locked (accuracy: ±${Math.round(pos.coords.accuracy)}m).`);
+        safetyZoneService.checkProximity(lat, lng).then(setZoneCheck).catch(() => {});
       },
       (err) => {
         setLoading(false);
@@ -60,15 +74,18 @@ export const LocationShare: React.FC = () => {
   };
 
   const mapsUrl = coords ? `https://www.google.com/maps?q=${coords.lat},${coords.lng}` : '';
-  const shareText = coords 
-    ? `🚨 SafeHer Live Location Update:\nI am sharing my current location for safety.\n📍 Coordinates: ${coords.lat.toFixed(6)}, ${coords.lng.toFixed(6)}\n🗺️ Map: ${mapsUrl}`
+  const reverseTrackUrl = activeJourney?.trackingToken
+    ? `${window.location.origin}/track/${activeJourney.trackingToken}`
+    : '';
+  const shareText = coords
+    ? `🚨 SafeHer Live Location Update:\nI am sharing my current location for safety.\n📍 Coordinates: ${coords.lat.toFixed(6)}, ${coords.lng.toFixed(6)}\n🗺️ Map: ${mapsUrl}${reverseTrackUrl ? `\n🛡️ Live Reverse Tracking: ${reverseTrackUrl}` : ''}`
     : '';
 
   const handleCopy = () => {
     if (!mapsUrl) return;
     navigator.clipboard.writeText(shareText);
     setCopied(true);
-    success("Google Maps live location link copied to clipboard.");
+    success('Google Maps live location link copied to clipboard.');
     setTimeout(() => setCopied(false), 2500);
   };
 
@@ -79,11 +96,10 @@ export const LocationShare: React.FC = () => {
         await navigator.share({
           title: 'My SafeHer Location',
           text: shareText,
-          url: mapsUrl
+          url: reverseTrackUrl || mapsUrl
         });
-        info("Location shared successfully.");
-      } catch (err) {
-        // Fallback to copy if cancelled or unsupported
+        info('Location shared successfully.');
+      } catch {
         handleCopy();
       }
     } else {
@@ -92,8 +108,7 @@ export const LocationShare: React.FC = () => {
   };
 
   return (
-    <div className="animate-fade-in" style={{ padding: '2rem 1.5rem', maxWidth: '800px', margin: '0 auto' }}>
-      
+    <div className="animate-fade-in" style={{ padding: '2rem 1.5rem', maxWidth: '880px', margin: '0 auto' }}>
       {/* Header */}
       <div style={{ marginBottom: '2rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
@@ -105,17 +120,17 @@ export const LocationShare: React.FC = () => {
           </h1>
         </div>
         <p style={{ color: 'var(--text-muted)', fontSize: '1rem', marginTop: '0.35rem' }}>
-          Acquire your high-accuracy GPS coordinates on-demand and share real-time Google Maps links with family or trusted friends.
+          Acquire your high-accuracy GPS coordinates on demand, view nearby verified Safe Havens, and share live tracking links with trusted guardians.
         </p>
       </div>
 
       {/* Privacy Notice */}
-      <div style={{ 
-        background: 'var(--success-soft)', 
-        border: '1px solid var(--success-border)', 
-        borderRadius: '14px', 
-        padding: '1rem 1.25rem', 
-        marginBottom: '2rem',
+      <div style={{
+        background: 'var(--success-soft)',
+        border: '1px solid var(--success-border)',
+        borderRadius: '14px',
+        padding: '1rem 1.25rem',
+        marginBottom: '1.5rem',
         display: 'flex',
         alignItems: 'center',
         gap: '0.75rem',
@@ -123,17 +138,62 @@ export const LocationShare: React.FC = () => {
       }}>
         <ShieldCheck size={20} color="var(--success)" style={{ flexShrink: 0 }} />
         <span>
-          <strong>Privacy Guarantee:</strong> SafeHer never silently tracks your background location. Location is only queried when you explicitly press the button below.
+          <strong>Privacy Guarantee:</strong> SafeHer never silently tracks your background location. Location is only queried when you explicitly press the button below or start a Smart Journey.
         </span>
       </div>
 
+      {/* Active Smart Journey Reverse Tracking Banner */}
+      {activeJourney?.trackingToken && (
+        <div style={{
+          background: 'var(--primary-soft)',
+          border: '1px solid var(--primary-border)',
+          borderRadius: '14px',
+          padding: '1rem 1.25rem',
+          marginBottom: '1.5rem',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '0.75rem'
+        }}>
+          <div>
+            <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--primary)', textTransform: 'uppercase' }}>
+              Active Smart Journey Reverse Tracking ({activeJourney.title})
+            </div>
+            <div style={{ fontSize: '0.85rem', color: 'var(--text-main)', fontFamily: 'monospace', wordBreak: 'break-all' }}>
+              {reverseTrackUrl}
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: '0.5rem' }}>
+            <button
+              type="button"
+              onClick={() => {
+                navigator.clipboard.writeText(reverseTrackUrl);
+                success('Guardian Reverse Tracking link copied!');
+              }}
+              className="btn btn-primary"
+              style={{ width: 'auto', padding: '0.45rem 0.9rem', fontSize: '0.82rem', gap: '0.35rem' }}
+            >
+              <Copy size={14} /> Copy Reverse Link
+            </button>
+            <Link
+              to={`/track/${activeJourney.trackingToken}`}
+              className="btn"
+              style={{ width: 'auto', padding: '0.45rem 0.9rem', fontSize: '0.82rem', background: 'var(--card-bg)', border: '1px solid var(--border-color)', color: 'var(--text-main)' }}
+            >
+              Open Live View
+            </Link>
+          </div>
+        </div>
+      )}
+
       {error && (
-        <div style={{ 
-          background: 'var(--danger-soft)', 
-          color: 'var(--error)', 
-          border: '1px solid var(--danger-border)', 
-          padding: '1rem', 
-          borderRadius: '12px', 
+        <div style={{
+          background: 'var(--danger-soft)',
+          color: 'var(--error)',
+          border: '1px solid var(--danger-border)',
+          padding: '1rem',
+          borderRadius: '12px',
           marginBottom: '1.5rem',
           display: 'flex',
           alignItems: 'center',
@@ -175,38 +235,77 @@ export const LocationShare: React.FC = () => {
               </div>
             </div>
 
+            {/* Interactive Map with Nearby Safety Zones */}
+            <div style={{ margin: '1.5rem 0', textAlign: 'left' }}>
+              <LiveJourneyMap
+                currentCoords={[coords.lat, coords.lng]}
+                showSafetyZones={true}
+                height="280px"
+              />
+            </div>
+
+            {/* Geofence Proximity & Nearby Safe Havens */}
+            {zoneCheck && (zoneCheck.insideZones.length > 0 || zoneCheck.nearbySafeHavens.length > 0) && (
+              <div style={{
+                textAlign: 'left',
+                marginBottom: '1.5rem',
+                padding: '1rem 1.2rem',
+                borderRadius: '12px',
+                background: zoneCheck.alertLevel === 'CAUTION' ? 'var(--danger-soft)' : 'var(--bg-secondary)',
+                border: zoneCheck.alertLevel === 'CAUTION' ? '1px solid var(--danger-border)' : '1px solid var(--border-color)'
+              }}>
+                <strong style={{ display: 'block', marginBottom: '0.5rem', color: zoneCheck.alertLevel === 'CAUTION' ? 'var(--error)' : 'var(--text-main)' }}>
+                  {zoneCheck.alertLevel === 'CAUTION'
+                    ? `⚠️ Caution Corridor Detected: ${zoneCheck.cautionAlerts.map((z) => z.name).join(', ')}`
+                    : '🛡️ Nearby Verified Safe Havens & Security Desks'}
+                </strong>
+                <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                  {zoneCheck.nearbySafeHavens.map((h) => (
+                    <div key={h.id} style={{ fontSize: '0.82rem', background: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0.45rem 0.75rem', display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                      <span><strong>{h.name}</strong> ({h.distanceMeters}m)</span>
+                      {h.contactPhone && (
+                        <a href={`tel:${h.contactPhone}`} style={{ color: 'var(--primary)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}>
+                          <PhoneCall size={12} /> {h.contactPhone}
+                        </a>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Action Buttons */}
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '2rem' }}>
-              <button 
-                onClick={handleShare} 
-                className="btn btn-primary" 
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '1.5rem' }}>
+              <button
+                onClick={handleShare}
+                className="btn btn-primary"
                 style={{ width: 'auto', padding: '0.85rem 1.75rem', gap: '0.5rem' }}
               >
                 <Share2 size={18} /> Share Live Location
               </button>
 
-              <button 
-                onClick={handleCopy} 
-                className="btn" 
+              <button
+                onClick={handleCopy}
+                className="btn"
                 style={{ width: 'auto', padding: '0.85rem 1.75rem', gap: '0.5rem', background: 'var(--card-bg)', border: 'var(--glass-border)' }}
               >
                 {copied ? <Check size={18} color="var(--success)" /> : <Copy size={18} />}
                 {copied ? 'Copied to Clipboard!' : 'Copy Location Link'}
               </button>
 
-              <a 
-                href={mapsUrl} 
-                target="_blank" 
+              <a
+                href={mapsUrl}
+                target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-secondary" 
+                className="btn btn-secondary"
                 style={{ width: 'auto', padding: '0.85rem 1.75rem', gap: '0.5rem' }}
               >
                 <ExternalLink size={18} /> Open in Google Maps
               </a>
 
-              <button 
-                onClick={acquireLocation} 
-                className="btn" 
+              <button
+                onClick={acquireLocation}
+                className="btn"
                 style={{ width: 'auto', padding: '0.85rem 1.25rem', background: 'transparent', border: '1px solid var(--border-color)' }}
                 title="Refresh Coordinates"
               >
@@ -223,13 +322,13 @@ export const LocationShare: React.FC = () => {
               Ready to Acquire Real-Time Location
             </h3>
             <p style={{ color: 'var(--text-muted)', maxWidth: '480px', margin: '0 auto 2rem', fontSize: '0.95rem' }}>
-              Click the button below to fetch high-precision GPS coordinates from your device.
+              Click the button below to fetch high-precision GPS coordinates, check nearby Safe Havens, and share your live map link.
             </p>
 
-            <button 
-              onClick={acquireLocation} 
+            <button
+              onClick={acquireLocation}
               disabled={loading}
-              className="btn btn-primary" 
+              className="btn btn-primary"
               style={{ width: 'auto', padding: '1rem 2.5rem', fontSize: '1.1rem', gap: '0.5rem', margin: '0 auto' }}
             >
               <Navigation size={20} />
@@ -238,7 +337,6 @@ export const LocationShare: React.FC = () => {
           </div>
         )}
       </div>
-
     </div>
   );
 };

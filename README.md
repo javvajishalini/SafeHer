@@ -1,73 +1,79 @@
-# SafeHer
+# SafeHer – AI-Powered Women Safety Application
 
-## Description
-SafeHer is a Women Safety Platform designed to provide smart journey registration, location tracking, one-touch SOS, emergency response dashboard, and real-time communication features to empower and protect women.
+SafeHer is a full-stack personal safety platform built with **React + TypeScript + Vite** on the frontend and **Java 17+ / Spring Boot 3.2 + PostgreSQL (with H2 local dev fallback)** on the backend.
 
-## Objective
-To develop a robust, AI-powered platform that ensures women's safety through real-time tracking, risk detection, and rapid emergency response.
+---
+
+## Core Implemented Features
+
+1. **Multi-Mode SOS Dispatch System:**
+   - **One-Touch / Standard SOS** with interactive contact selection and live Active SOS Command Screen
+   - **Silent SOS** (covert trigger with zero audible alarm)
+   - **Voice SOS** (`"Help SafeHer"` keyword detection via Web Speech API)
+   - **Shake SOS** (physical accelerometer shake threshold via `DeviceMotionEvent`)
+   - **Hidden SOS** (disguised calculator overlay supporting covert `911=`, `999=`, and 5x header tap triggers)
+   - **In-Journey SOS** (linked automatically to active Smart Journey origin, destination, and deadline)
+   - **Overdue SOS** (backend scheduled check dispatching automated alerts once expected arrival + safety buffer expires)
+2. **Smart Journey Registration & Safe Route Planning:**
+   - Real road routing via Leaflet + OpenStreetMap + OSRM
+   - **Safe Route Corridor Assessment** (`GET /api/safety-zones/route-score`) evaluating verified safe businesses, police posts, institutional security desks, and caution corridors
+   - **Safety Zone Geofence Alerts** (`GET /api/safety-zones/check`) during active GPS tracking
+3. **Emergency Digital Black Box, Last Safe Moment & Guardian Reverse Tracking:**
+   - Stores chronological GPS breadcrumbs (`V5`) across journey start, live updates, and SOS triggers
+   - Reconstructs **Last Safe Moment** prior to distress and provides a unified audit timeline (`GET /api/journeys/{id}/black-box`, `GET /api/sos/{id}/black-box`)
+   - Shareable read-only **Guardian Reverse Tracking** view (`/track/:token`, `GET /api/journeys/track/{token}`)
+4. **Volunteer Support Hub & Emergency Checklists:**
+   - Directory and proximity sorting of verified volunteers, 24x7 safe businesses, and institutional security posts (`GET /api/volunteers`) with logged assistance ping dispatch (`POST /api/volunteers/dispatch`)
+   - Persisted per-user Emergency Readiness Checklists (`GET/POST /api/volunteers/checklists`, `PATCH /api/volunteers/checklists/{id}/toggle`)
+5. **Private Safety Tools & Admin Console:**
+   - **Audio Evidence Vault:** Server-persisted audio recordings (`V8`, `GET/POST/DELETE /api/audio`, authenticated streaming `/api/audio/{id}/file`)
+   - **Private Safety Diary** (`CRUD` + search + risk filters) & **AI Safety Insights / Chat** (Gemini + rule-based safety fallback)
+   - **Incident Reporting**, **Discreet Fake Call**, **Trusted Emergency Contacts**, **Notification Audit Logs**, and **Role-Guarded Admin Console** (`/admin/dashboard`)
+
+---
 
 ## Technology Stack
-- **Frontend**: React, TypeScript, Vite
-- **Backend**: Java, Spring Boot, Maven
-- **Database**: MongoDB
-- **AI Service**: Python, FastAPI
 
-## Project Architecture
-React Frontend -> Spring Boot Backend -> MongoDB
-Spring Boot Backend -> FastAPI AI Service
+- **Frontend:** React 19, TypeScript, Vite, React Router, Axios, Lucide Icons, Leaflet
+- **Backend:** Java, Spring Boot 3.2.3, Spring Security (JWT + BCrypt), Spring Data JPA, Flyway (`V1`–`V8`)
+- **Database:** PostgreSQL in production (`FLYWAY_ENABLED=true`), H2 (`MODE=PostgreSQL`) by default for instant local development
+- **External Integrations (configurable via `.env`):** Twilio SMS, SMTP Email, Google Gemini AI, OpenStreetMap/OSRM
 
-*Note: The web platform is being developed first. An Android application will be developed later and will reuse the same Spring Boot APIs.*
+---
 
-## Repository Structure
-- `frontend/` - React frontend web application
-- `backend/` - Spring Boot REST API
-- `ai-service/` - FastAPI service for AI/ML functionality
-- `docs/` - Project documentation
-- `README.md` - Project overview and instructions
+## Environment Configuration
 
-## Prerequisites
-- Node.js (>= 18.x)
-- Java (17 or higher)
-- Maven (3.8.x or higher)
-- Python (3.10 or higher)
-- MongoDB
+Copy `.env.example` to `.env` and fill credentials for production providers:
 
-## Environment Variables
-Create a `.env` file in the root directory and configure the environment variables as shown in the `.env.example` file.
-```env
-MONGODB_URI=
-JWT_SECRET=
-GOOGLE_MAPS_API_KEY=
-AI_SERVICE_URL=
+| Variable | Description | Default / Local Mode |
+| :--- | :--- | :--- |
+| `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `FLYWAY_ENABLED` | PostgreSQL JDBC connection and Flyway (`true` for Postgres) | H2 in-memory (`FLYWAY_ENABLED=false`) |
+| `JWT_SECRET`, `JWT_EXPIRATION` | HMAC-SHA256 signing secret & expiration (ms) | Built-in dev secret / `86400000` |
+| `FRONTEND_URL` | Allowed CORS origin | `http://localhost:5173` |
+| `SMS_ENABLED`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER` | Twilio SMS dispatch for SOS & Journey alerts | `SMS_ENABLED=false` |
+| `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` | SMTP email notification delivery | Unconfigured (logged as failed/simulated) |
+| `AI_ENABLED`, `AI_API_KEY`, `AI_MODEL` | Google Gemini API for AI Safety Assistant | `AI_ENABLED=false` (local safety fallback) |
+
+---
+
+## Running Locally
+
+### 1. Backend (`http://localhost:8080`)
+```bash
+cd backend
+mvn spring-boot:run
 ```
+- Health check: `GET http://localhost:8080/api/health`
+- Automated tests: `cd backend && mvn test`
 
-## Setup & Running Instructions
-
-### 1. Frontend
+### 2. Frontend (`http://localhost:5173`)
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
+- Production build: `cd frontend && npm run build`
 
-### 2. Backend
-Ensure MongoDB is running or configure `MONGODB_URI` properly.
-```bash
-cd backend
-mvn clean install
-mvn spring-boot:run
-```
-Health Check: `GET http://localhost:8080/api/health`
-
-### 3. AI Service
-```bash
-cd ai-service
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-uvicorn main:app --host 0.0.0.0 --port 8000 --reload
-```
-Health Check: `GET http://localhost:8000/health`
-
-## Development Phases
-Refer to `docs/development-phases.md` for the detailed feature roadmap.
+### Seeded Local Accounts (`DataInitializer`)
+- **User:** `demo@safeher.com` / `Password123!`
+- **Admin:** `admin@safeher.com` / `Admin123!`
