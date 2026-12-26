@@ -49,6 +49,7 @@ public class NotificationService {
     private final JavaMailSender emailSender;
 
     @Value("${spring.mail.username:}") private String fromEmail;
+    @Value("${safeher.frontend.url:http://localhost:5173}") private String frontendUrl;
 
     // Twilio config — configurable via env variables
     @Value("${safeher.sms.enabled:false}") private boolean smsEnabled;
@@ -299,7 +300,11 @@ public class NotificationService {
             if (activeJourney.getExpectedArrivalAt() != null) {
                 sb.append("   Expected Arrival: ").append(TIME_FMT.format(activeJourney.getExpectedArrivalAt())).append("\n");
             }
-            sb.append("   Journey Status: ").append(activeJourney.getStatus()).append("\n\n");
+            sb.append("   Journey Status: ").append(activeJourney.getStatus()).append("\n");
+            if (activeJourney.getTrackingToken() != null && !activeJourney.getTrackingToken().isBlank()) {
+                sb.append("   Live Reverse Tracking: ").append(frontendUrl).append("/track/").append(activeJourney.getTrackingToken()).append("\n");
+            }
+            sb.append("\n");
         }
 
         sb.append("⚠️ The user may need immediate assistance.\n");
@@ -321,6 +326,9 @@ public class NotificationService {
     }
 
     private String buildOverdueEmailBody(String userName, Journey journey, String mapsUrl, String expectedArrival) {
+        String trackingLine = (journey.getTrackingToken() != null && !journey.getTrackingToken().isBlank())
+                ? "🛡️ Live Reverse Tracking & Last Safe Moment:\n" + frontendUrl + "/track/" + journey.getTrackingToken() + "\n\n"
+                : "";
         return "⚠️ SAFEHER SMART JOURNEY ALERT\n\n"
                 + userName + " started a Smart Journey but has NOT reached the destination within the expected time!\n\n"
                 + "📍 Starting Location: " + safeAddress(journey.getStartLocation()) + "\n"
@@ -329,6 +337,7 @@ public class NotificationService {
                 + "🕐 Current Time: " + TIME_FMT.format(Instant.now()) + "\n"
                 + "⚠️ Journey Status: OVERDUE\n\n"
                 + "📍 Last Known Location:\n" + mapsUrl + "\n\n"
+                + trackingLine
                 + "Please contact " + userName + " immediately or call emergency services (112).\n\n"
                 + "— SafeHer Safety Platform";
     }

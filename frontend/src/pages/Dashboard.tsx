@@ -173,11 +173,11 @@ export const Dashboard: React.FC = () => {
     const finalize = (result: SOSResponse) => {
       setActiveSOS(result);
       if (type === 'SILENT') {
-        info("🤫 Silent SOS beacon active. Location covertly broadcast to emergency contacts.");
+        info("🤫 Silent SOS recorded. Check Emergency Dispatch Status for provider delivery results.");
       } else if (type === 'HIDDEN') {
-        info("🔒 Hidden SOS beacon dispatched covertly.");
+        info("🔒 Hidden SOS recorded. Check Emergency Dispatch Status for provider delivery results.");
       } else {
-        toastError(`🚨 ${type.replace('_', ' ')} SOS BEACON ACTIVE: High-accuracy GPS coordinates broadcast to your emergency contacts.`);
+        toastError(`🚨 ${type.replace('_', ' ')} SOS INCIDENT ACTIVE: Check Emergency Dispatch Status below for provider delivery confirmation.`);
       }
       fetchData();
       setIsActivating(false);
@@ -188,7 +188,7 @@ export const Dashboard: React.FC = () => {
       navigator.geolocation.getCurrentPosition(
         async (position) => {
           try {
-            setLocationStatus('Coordinates locked. Dispatching SOS distress beacon...');
+            setLocationStatus('Coordinates locked. Sending SOS incident to server...');
             const result = await sosService.activateSOS({
               ...payloadBase,
               latitude: position.coords.latitude,
@@ -197,18 +197,18 @@ export const Dashboard: React.FC = () => {
             });
             finalize(result);
           } catch (e: any) {
-            toastError("Emergency beacon recorded locally. Contacts notification dispatched.");
+            toastError(e.response?.data?.error || "Failed to send SOS to server. Please call Emergency 112 immediately!");
             setIsActivating(false);
             setLocationStatus('Ready');
           }
         },
         async () => {
           try {
-            setLocationStatus('Location access timed out. Triggering fallback distress signal...');
+            setLocationStatus('Location unavailable. Sending SOS incident without GPS...');
             const result = await sosService.activateSOS(payloadBase);
             finalize(result);
           } catch (e: any) {
-            toastError("Emergency beacon recorded.");
+            toastError(e.response?.data?.error || "Failed to send SOS to server. Please call Emergency 112 immediately!");
             setIsActivating(false);
             setLocationStatus('Ready');
           }
@@ -218,8 +218,8 @@ export const Dashboard: React.FC = () => {
     } else {
       sosService.activateSOS(payloadBase)
         .then(finalize)
-        .catch(() => {
-          toastError("Emergency alert recorded.");
+        .catch((e: any) => {
+          toastError(e.response?.data?.error || "Failed to send SOS to server. Please call Emergency 112 immediately!");
           setIsActivating(false);
           setLocationStatus('Ready');
         });
