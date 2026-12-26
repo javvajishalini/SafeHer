@@ -26,6 +26,7 @@ import { SafetyTips } from './pages/SafetyTips';
 import { IncidentReports } from './pages/IncidentReports';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { GuardianTrackPage } from './pages/GuardianTrackPage';
+import { SupportHub } from './pages/SupportHub';
 
 const HomeRoute: React.FC = () => {
   const { isAuthenticated } = useAuth();
@@ -61,6 +62,7 @@ export const App: React.FC = () => {
                 <Route path="/audio-recording" element={<ProtectedRoute><AudioRecording /></ProtectedRoute>} />
                 <Route path="/emergency-services" element={<ProtectedRoute><EmergencyServices /></ProtectedRoute>} />
                 <Route path="/safety-tips" element={<ProtectedRoute><SafetyTips /></ProtectedRoute>} />
+                <Route path="/support-hub" element={<ProtectedRoute><SupportHub /></ProtectedRoute>} />
                 <Route path="/reports" element={<ProtectedRoute><IncidentReports /></ProtectedRoute>} />
                 <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
                 <Route path="/admin/dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />

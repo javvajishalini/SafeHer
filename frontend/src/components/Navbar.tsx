@@ -17,7 +17,8 @@ import {
   X,
   LayoutDashboard,
   Sun,
-  Moon
+  Moon,
+  Users
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
@@ -126,6 +127,14 @@ export const Navbar: React.FC = () => {
               >
                 <Lightbulb size={15} />
                 <span>Tips</span>
+              </Link>
+
+              <Link 
+                to="/support-hub" 
+                className={`navbar-nav-item ${isActive('/support-hub') ? 'active' : ''}`}
+              >
+                <Users size={15} />
+                <span>Support Hub</span>
               </Link>
 
               {user?.role === 'ADMIN' && (
@@ -296,6 +305,10 @@ export const Navbar: React.FC = () => {
                     <Link to="/safety-tips" className={`mobile-nav-link ${isActive('/safety-tips') ? 'active' : ''}`}>
                       <Lightbulb size={18} />
                       <span>Safety Guides & Tips</span>
+                    </Link>
+                    <Link to="/support-hub" className={`mobile-nav-link ${isActive('/support-hub') ? 'active' : ''}`}>
+                      <Users size={18} />
+                      <span>Volunteer Support Hub</span>
                     </Link>
 
                     {user?.role === 'ADMIN' && (

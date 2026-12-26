@@ -1382,6 +1382,27 @@ export const Dashboard: React.FC = () => {
             </div>
           </div>
 
+          {/* 10. Volunteer Support Hub & Checklists */}
+          <div className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                <div style={{ background: 'var(--success-soft)', color: 'var(--success)', border: '1px solid var(--success-border)', padding: '0.75rem', borderRadius: '12px' }}>
+                  <ShieldCheck size={22} />
+                </div>
+                <span className="badge badge-success">Network</span>
+              </div>
+              <h4 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.35rem' }}>Volunteer Support Hub</h4>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.5 }}>
+                Dispatch pings to verified volunteers, safe businesses, institutional security, and manage emergency checklists.
+              </p>
+            </div>
+            <div style={{ marginTop: '1.5rem' }}>
+              <Link to="/support-hub" className="btn btn-success" style={{ fontSize: '0.9rem', gap: '0.4rem' }}>
+                Open Support Hub <ArrowRight size={15} />
+              </Link>
+            </div>
+          </div>
+
         </div>
       </div>
 

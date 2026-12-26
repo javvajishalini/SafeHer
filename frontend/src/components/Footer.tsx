@@ -52,6 +52,9 @@ export const Footer: React.FC = () => {
               <li>
                 <Link to="/audio-recording" className="footer-link">Audio Evidence Recorder</Link>
               </li>
+              <li>
+                <Link to="/support-hub" className="footer-link">Volunteer Support Hub</Link>
+              </li>
             </ul>
           </div>
 

@@ -5,6 +5,7 @@ import com.safeher.repository.EmergencyContactRepository;
 import com.safeher.repository.SafetyTipRepository;
 import com.safeher.repository.SafetyZoneRepository;
 import com.safeher.repository.UserRepository;
+import com.safeher.repository.VolunteerResponderRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
@@ -22,6 +23,7 @@ public class DataInitializer implements CommandLineRunner {
     private final EmergencyContactRepository contactRepository;
     private final SafetyTipRepository safetyTipRepository;
     private final SafetyZoneRepository safetyZoneRepository;
+    private final VolunteerResponderRepository volunteerResponderRepository;
     private final PasswordEncoder passwordEncoder;
 
     public DataInitializer(
@@ -29,12 +31,14 @@ public class DataInitializer implements CommandLineRunner {
             EmergencyContactRepository contactRepository,
             SafetyTipRepository safetyTipRepository,
             SafetyZoneRepository safetyZoneRepository,
+            VolunteerResponderRepository volunteerResponderRepository,
             PasswordEncoder passwordEncoder
     ) {
         this.userRepository = userRepository;
         this.contactRepository = contactRepository;
         this.safetyTipRepository = safetyTipRepository;
         this.safetyZoneRepository = safetyZoneRepository;
+        this.volunteerResponderRepository = volunteerResponderRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -43,6 +47,7 @@ public class DataInitializer implements CommandLineRunner {
         seedUsersAndContacts();
         seedSafetyTips();
         seedSafetyZones();
+        seedVolunteers();
     }
 
     private void seedUsersAndContacts() {
@@ -170,5 +175,54 @@ public class DataInitializer implements CommandLineRunner {
         z.setVerified(true);
         z.setDescription("Verified " + type.replace('_', ' ').toLowerCase() + " zone in " + city);
         return z;
+    }
+
+    private void seedVolunteers() {
+        if (volunteerResponderRepository.count() == 0) {
+            List<VolunteerResponder> responders = List.of(
+                    buildResponder("Ananya Reddy — Certified First-Aid Volunteer", "VERIFIED_VOLUNTEER",
+                            "Hyderabad", "Madhapur / Hitech City", 17.448294, 78.391487,
+                            "+91-9848011223", "ananya.volunteer@safeher.org", "VLT-1042", "06:00 - 23:00",
+                            "Trained rapid-escort & CPR-certified community guardian."),
+                    buildResponder("Divya Sharma — Night Shift Transit Buddy", "VERIFIED_VOLUNTEER",
+                            "Hyderabad", "Gachibowli / Financial District", 17.440081, 78.348915,
+                            "+91-9848099887", "divya.volunteer@safeher.org", "VLT-1089", "18:00 - 04:00",
+                            "Verified corporate shuttle safety volunteer."),
+                    buildResponder("Apollo 24x7 Safe Pharmacy & Refuge Point", "SAFE_BUSINESS",
+                            "Hyderabad", "Jubilee Hills Checkpost", 17.428800, 78.412600,
+                            "+91-40-23556677", "refuge-jh@safeher-partners.org", "SBZ-201", "24/7",
+                            "Well-lit 24-hour refuge storefront with CCTV and trained staff."),
+                    buildResponder("Metro Rail Institutional Security Control", "INSTITUTIONAL_SECURITY",
+                            "Hyderabad", "Ameerpet Interchange", 17.437500, 78.448300,
+                            "+91-40-23332555", "security@hydmetro-safeher.org", "INS-405", "05:30 - 23:45",
+                            "Dedicated women's security booth at concourse level."),
+                    buildResponder("IIIT / Campus Institutional Patrol Desk", "INSTITUTIONAL_SECURITY",
+                            "Hyderabad", "Gachibowli Main Gate", 17.444900, 78.349800,
+                            "+91-40-66531000", "campus-security@safeher-partners.org", "INS-412", "24/7",
+                            "24x7 campus quick-response security escort vehicle.")
+            );
+            volunteerResponderRepository.saveAll(responders);
+            log.info("Seeded {} verified community responders and safe businesses.", responders.size());
+        }
+    }
+
+    private VolunteerResponder buildResponder(
+            String name, String type, String city, String area, double lat, double lng,
+            String phone, String email, String badge, String hours, String notes) {
+        VolunteerResponder v = new VolunteerResponder();
+        v.setFullName(name);
+        v.setResponderType(type);
+        v.setCity(city);
+        v.setArea(area);
+        v.setLatitude(lat);
+        v.setLongitude(lng);
+        v.setPhoneNumber(phone);
+        v.setEmail(email);
+        v.setBadgeNumber(badge);
+        v.setOperatingHours(hours);
+        v.setNotes(notes);
+        v.setAvailable(true);
+        v.setVerified(true);
+        return v;
     }
 }
