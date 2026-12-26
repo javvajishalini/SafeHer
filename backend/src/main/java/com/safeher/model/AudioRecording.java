@@ -1,5 +1,6 @@
 package com.safeher.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.time.Instant;
 
@@ -28,6 +29,10 @@ public class AudioRecording {
     @Column(name = "sos_incident_id")
     private Long sosIncidentId;
 
+    @JsonIgnore
+    @Column(name = "audio_data", columnDefinition = "BYTEA")
+    private byte[] audioData;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -50,6 +55,8 @@ public class AudioRecording {
     public void setMimeType(String mimeType) { this.mimeType = mimeType; }
     public Long getSosIncidentId() { return sosIncidentId; }
     public void setSosIncidentId(Long sosIncidentId) { this.sosIncidentId = sosIncidentId; }
+    public byte[] getAudioData() { return audioData; }
+    public void setAudioData(byte[] audioData) { this.audioData = audioData; }
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
 }
