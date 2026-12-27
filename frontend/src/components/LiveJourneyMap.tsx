@@ -112,9 +112,9 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
         zoomControl: true
       });
 
-      // CartoDB Positron or OpenStreetMap tiles (clean, modern, high-contrast)
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      // OpenStreetMap public street tiles (no API key required)
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         maxZoom: 19
       }).addTo(map);
 
