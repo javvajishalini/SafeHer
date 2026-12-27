@@ -45,6 +45,7 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
   const trailLayerRef = useRef<any>(null);
   const safetyZoneLayerRef = useRef<any>(null);
   const [safetyZones, setSafetyZones] = useState<SafetyZone[]>([]);
+  const [mapReady, setMapReady] = useState(false);
 
   const [routeStats, setRouteStats] = useState<{ distanceKm: string; durationMins: number } | null>(null);
   const [loadingRoute, setLoadingRoute] = useState<boolean>(false);
@@ -60,7 +61,7 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
   // Render Safety Zone Geofence Circles
   useEffect(() => {
     const map = mapInstanceRef.current;
-    if (!map || typeof L === 'undefined') return;
+    if (!mapReady || !map || !(map as any)._panes || typeof L === 'undefined') return;
 
     if (safetyZoneLayerRef.current) {
       map.removeLayer(safetyZoneLayerRef.current);
@@ -92,7 +93,7 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
     });
     layer.addTo(map);
     safetyZoneLayerRef.current = layer;
-  }, [safetyZones, showSafetyZones]);
+  }, [safetyZones, showSafetyZones, mapReady]);
 
   // Initialize Map
   useEffect(() => {
@@ -118,6 +119,12 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
       }).addTo(map);
 
       mapInstanceRef.current = map;
+      setMapReady(true);
+      setTimeout(() => {
+        if (mapInstanceRef.current === map) {
+          map.invalidateSize();
+        }
+      }, 150);
 
       // Handle interactive destination click
       if (interactive && onDestinationSelect) {
@@ -147,13 +154,23 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
         mapInstanceRef.current.remove();
         mapInstanceRef.current = null;
       }
+      routeLayerRef.current = null;
+      currentMarkerRef.current = null;
+      startMarkerRef.current = null;
+      destMarkerRef.current = null;
+      trailLayerRef.current = null;
+      safetyZoneLayerRef.current = null;
+      setMapReady(false);
     };
   }, []);
 
   // Update Markers and Route when coordinates change
   useEffect(() => {
     const map = mapInstanceRef.current;
-    if (!map || typeof L === 'undefined') return;
+    if (!mapReady || !map || !(map as any)._panes || typeof L === 'undefined') return;
+
+    let cancelled = false;
+    const abortController = new AbortController();
 
     // Helper: Custom HTML marker icons
     const createPulseIcon = (label: string, color: string) => {
@@ -259,9 +276,10 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
 
       const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${lng1},${lat1};${lng2},${lat2}?overview=full&geometries=geojson`;
 
-      fetch(osrmUrl)
+      fetch(osrmUrl, { signal: abortController.signal })
         .then((res) => res.json())
         .then((data) => {
+          if (cancelled || mapInstanceRef.current !== map || !(map as any)._panes) return;
           if (data && data.routes && data.routes.length > 0) {
             const route = data.routes[0];
             const coordinates = route.geometry.coordinates.map((c: [number, number]) => [c[1], c[0]]); // Swap [lng,lat] to [lat,lng]
@@ -283,7 +301,9 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
             routeLayerRef.current = polyline;
 
             // Fit map view to show both points and the route
-            map.fitBounds(polyline.getBounds(), { padding: [40, 40] });
+            try {
+              map.fitBounds(polyline.getBounds(), { padding: [40, 40] });
+            } catch { /* ignore bounds error on edge cases */ }
 
             // Calculate metrics
             const distanceKm = (route.distance / 1000).toFixed(1);
@@ -295,11 +315,14 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
           }
         })
         .catch((err) => {
+          if (cancelled || err?.name === 'AbortError') return;
           console.warn('OSRM routing API error, falling back to straight path:', err);
           fallbackStraightLine(map, origin, destCoords);
         })
         .finally(() => {
-          setLoadingRoute(false);
+          if (!cancelled) {
+            setLoadingRoute(false);
+          }
         });
     } else if (livePos) {
       map.setView(livePos, 14);
@@ -307,10 +330,18 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
       const last = breadcrumbs[breadcrumbs.length - 1];
       map.setView([last.latitude, last.longitude], 14);
     }
-  }, [startCoords, destCoords, currentCoords, breadcrumbs]);
+
+    return () => {
+      cancelled = true;
+      abortController.abort();
+    };
+  }, [startCoords, destCoords, currentCoords, breadcrumbs, mapReady]);
 
   const fallbackStraightLine = (map: any, origin: [number, number], dest: [number, number]) => {
-    if (routeLayerRef.current) map.removeLayer(routeLayerRef.current);
+    if (!map || mapInstanceRef.current !== map || !(map as any)._panes) return;
+    if (routeLayerRef.current) {
+      try { map.removeLayer(routeLayerRef.current); } catch { /* ignore */ }
+    }
     const line = L.polyline([origin, dest], {
       color: '#2b5b84',
       weight: 3,
@@ -318,7 +349,9 @@ export const LiveJourneyMap: React.FC<LiveJourneyMapProps> = ({
       opacity: 0.85
     }).addTo(map);
     routeLayerRef.current = line;
-    map.fitBounds(line.getBounds(), { padding: [40, 40] });
+    try {
+      map.fitBounds(line.getBounds(), { padding: [40, 40] });
+    } catch { /* ignore zero-area bounds */ }
     setRouteStats(null);
   };
 
